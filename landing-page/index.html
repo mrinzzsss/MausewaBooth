@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="a">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAUSEWABOOTH - Sewa Booth & Backdrop Online 24/7</title>
+  <meta name="description" content="Sewa booth modular, booth meja, dan backdrop panggung secara mandiri tanpa chat berulang. Cek ketersediaan stok real-time, anti double booking, invoice otomatis.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Drawer Backdrop (Mobile) -->
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+
+  <!-- ==========================================================================
+       4.1 NAVBAR (STICKY)
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo">
+        <div class="brand-icon">
+          <!-- Booth / tent SVG icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span>MAUSEWABOOTH</span>
+      </a>
+
+      <!-- Navigation Menu / Mobile Off-Canvas Drawer -->
+      <div class="nav-drawer" id="mainNavMenu" role="navigation">
+        <!-- Drawer Header (Mobile Only) -->
+        <div class="drawer-header">
+          <div class="brand-logo" style="font-size: 1.15rem; gap: 8px;">
+            <div class="brand-icon" style="width: 28px; height: 28px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <span>MAUSEWABOOTH</span>
+          </div>
+          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Tutup Menu">&times;</button>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-menu">
+          <li><a href="#katalog" class="nav-link">Katalog</a></li>
+          <li><a href="#kalender-stok" class="nav-link">Kalender Stok</a></li>
+          <li><a href="#keunggulan" class="nav-link">Keunggulan</a></li>
+          <li><a href="#cara-sewa" class="nav-link">Cara Sewa</a></li>
+          <li><a href="#portofolio" class="nav-link">Portofolio</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+
+        <!-- Drawer Footer (Mobile Only CTA: Cek Ketersediaan Masuk Sidebar) -->
+        <div class="drawer-footer">
+          <a href="#kalender-stok" class="btn btn-primary drawer-cta" style="width: 100%; justify-content: center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Cek Ketersediaan
+          </a>
+        </div>
+      </div>
+
+      <!-- Nav Actions (Desktop CTA & Mobile Hamburger) -->
+      <div class="nav-actions">
+        <!-- Primary CTA: Desktop Only (Sesuai analisa: di mobile masuk ke sidebar) -->
+        <a href="#kalender-stok" class="btn btn-primary btn-sm desktop-nav-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Cek Ketersediaan
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="nav-toggle" id="navToggleBtn" aria-label="Buka Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       4.2 HERO SECTION
+       ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <!-- Left: Copy & Quick Check Form -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="dot-status available"></span>
+          Platform Sewa Booth Mandiri #1 Tanpa Ribet
+        </div>
+
+        <h1 class="hero-title">
+          Sewa Booth & Backdrop, <span class="text-highlight">Cek Stok & Pesan</span> Online 24/7
+        </h1>
+
+        <p class="hero-subtitle">
+          Tanpa chat berulang. Pilih tanggal, booking langsung, invoice terbit otomatis dalam hitungan detik. Bebas drama double-booking!
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta-group">
+          <a href="#kalender-stok" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Cek Ketersediaan Sekarang
+          </a>
+          <a href="https://wa.me/6281234567890?text=Halo%20MAUSEWABOOTH,%20saya%20ingin%20konsultasi%20sewa%20booth" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            Chat WhatsApp
+          </a>
+        </div>
+
+        <!-- Quick Check Form Box (F01) -->
+        <div class="quick-check-card">
+          <div class="quick-check-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Quick Check Ketersediaan Real-Time
+          </div>
+          <form id="quickCheckForm" class="quick-check-grid">
+            <div class="form-group">
+              <label for="quickStartDate" class="form-label">Tanggal Mulai</label>
+              <input type="date" id="quickStartDate" class="form-control" value="2026-11-14" required>
+            </div>
+            <div class="form-group">
+              <label for="quickEndDate" class="form-label">Tanggal Selesai</label>
+              <input type="date" id="quickEndDate" class="form-control" value="2026-11-16" required>
+            </div>
+            <div class="form-group">
+              <label for="quickCategory" class="form-label">Jenis Perlengkapan</label>
+              <select id="quickCategory" class="form-control">
+                <option value="booth-modular">Booth Modular 2 × 2 m</option>
+                <option value="booth-meja">Booth Meja Portable 1.5 m</option>
+                <option value="backdrop">Backdrop Panggung 3 × 2.5 m</option>
+                <option value="tenda">Tenda Kerucut 3 × 3 m</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary" style="height: 44px; width: 100%;">
+                Cek Jadwal Ketersediaan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Hero Visual Mockup (Sesuai DESIGN-landing-page.md Bagian 3 & 4.2) -->
+      <div class="hero-visual">
+        <div class="hero-card-preview">
+          <!-- Bagian Atas: Foto booth rasio 4:3 dengan status ketersediaan -->
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=900&auto=format&fit=crop&q=80" alt="Booth Modular MAUSEWABOOTH">
+            <div class="hero-badge-float">
+              <span class="dot-status available"></span>
+              <span>12 Unit Siap Kirim Hari Ini</span>
+            </div>
+            <span class="badge badge-primary hero-badge-category">Paling Populer</span>
+          </div>
+
+          <!-- Bagian Bawah: Info card yang menyatu secara utuh (tidak mengambang menutupi teks) -->
+          <div class="hero-card-body">
+            <div class="hero-card-header">
+              <div>
+                <span class="hero-card-code">UNIT BTH-001</span>
+                <h3 class="hero-card-title">Booth Modular 2 × 2 m</h3>
+              </div>
+              <div class="hero-card-price">
+                <span class="price-val">Rp350.000</span>
+                <span class="price-lbl">/ hari</span>
+              </div>
+            </div>
+            <p class="hero-card-desc">
+              Rangka aluminium solid, panel partisi putih siap pasang banner, termasuk meja kasir & lampu sorot LED.
+            </p>
+            <div class="hero-card-footer">
+              <div class="hero-card-feature">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Invoice Otomatis Terbit</span>
+              </div>
+              <div class="hero-card-feature">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Anti Double Booking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.3 TRUST BAR
+       ========================================================================== */
+  ========================================================================== -->
+  <section class="trust-section">
+    <div class="container">
+      <!-- 4 Core Metrics -->
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3>500+</h3>
+          <p>Event Kampus & Pameran</p>
+        </div>
+        <div class="stat-item">
+          <h3>50+</h3>
+          <p>Unit Booth & Backdrop Siap</p>
+        </div>
+        <div class="stat-item">
+          <h3>15+</h3>
+          <p>Kota Terjangkau Jabodetabek</p>
+        </div>
+        <div class="stat-item">
+          <h3>4.9 ★</h3>
+          <p>Rating dari 1.200+ Penyewa</p>
+        </div>
+      </div>
+
+      <!-- Trust Badges Bar -->
+      <div class="trust-clients">
+        <span class="trust-clients-label">Dipercaya oleh:</span>
+        <span class="client-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Panitia Kampus & BEM
+        </span>
+        <span class="client-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Event Organizer (EO & WO)
+        </span>
+        <span class="client-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          UMKM & Tenant Bazar
+        </span>
+        <span class="client-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Instansi & BUMN
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.4 KATALOG PRODUK
+       ========================================================================== -->
+  <section class="catalog-section" id="katalog">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Katalog Perlengkapan Acara</span>
+        <h2 class="section-title">Pilih Booth & Backdrop Sesuai Kebutuhan</h2>
+        <p class="section-desc">Peralatan berkualitas tinggi, bersih, dan kokoh untuk memastikan tampilan pameran dan bazar Anda terlihat profesional.</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Semua Produk</button>
+        <button class="filter-btn" data-filter="booth">Booth Modular</button>
+        <button class="filter-btn" data-filter="backdrop">Backdrop Panggung</button>
+        <button class="filter-btn" data-filter="paket">Paket Bazar & Tenda</button>
+      </div>
+
+      <!-- Catalog Grid (Dynamically rendered via script.js for full interactivity) -->
+      <div class="catalog-grid" id="catalogGrid">
+        <!-- Rendered by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.5 KALENDER KETERSEDIAAN REAL-TIME (PEMBEDA UTAMA)
+       ========================================================================== -->
+  <section class="calendar-section" id="kalender-stok">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Pembeda Utama MAUSEWABOOTH</span>
+        <h2 class="section-title">Kalender Ketersediaan Real-Time</h2>
+        <p class="section-desc">Pilih unit dan cek ketersediaan tanggal langsung tanpa menunggu balasan chat. Tanggal yang sudah terkunci dijamin bebas double-booking.</p>
+      </div>
+
+      <div class="calendar-card">
+        <!-- Main Calendar View -->
+        <div class="calendar-main">
+          <!-- Calendar Toolbar -->
+          <div class="calendar-toolbar">
+            <div class="calendar-unit-select-wrap">
+              <label for="calendarUnitSelect" class="form-label">Pilih Unit Perlengkapan:</label>
+              <select id="calendarUnitSelect" class="form-control">
+                <option value="bth-001">BTH-001 · Booth Modular 2 × 2 m (Rp350.000/hr)</option>
+                <option value="bth-002">BTH-002 · Booth Meja Portable 1.5 m (Rp200.000/hr)</option>
+                <option value="bdp-001">BDP-001 · Backdrop Panggung 3 × 2.5 m (Rp400.000/hr)</option>
+                <option value="bdp-002">BDP-002 · Backdrop Custom 4 × 3 m (Rp650.000/hr)</option>
+                <option value="tnd-001">TND-001 · Tenda Kerucut 3 × 3 m (Rp450.000/hr)</option>
+                <option value="pkt-001">PKT-001 · Paket Bazar Hemat (Rp120.000/hr)</option>
+              </select>
+            </div>
+
+            <div class="calendar-nav">
+              <button class="calendar-nav-btn" id="prevMonthBtn" title="Bulan Sebelumnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <span class="calendar-month-label" id="calendarMonthLabel">November 2026</span>
+              <button class="calendar-nav-btn" id="nextMonthBtn" title="Bulan Berikutnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Color Status Legend (Sesuai Bagian 2 Dokumen Desain) -->
+          <div class="calendar-legend">
+            <div class="legend-item">
+              <div class="legend-color-box legend-available"></div>
+              <span>Tersedia (&gt;2 unit)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color-box legend-warning"></div>
+              <span>Sisa Sedikit (1-2 unit)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color-box legend-danger"></div>
+              <span>Penuh (Terkunci)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color-box legend-selected"></div>
+              <span>Tanggal Pilihan Anda</span>
+            </div>
+          </div>
+
+          <!-- Day names -->
+          <div class="calendar-table-header">
+            <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+          </div>
+
+          <!-- Skeleton Loading Placeholder (NFQ01: 2-3 sec target feedback) -->
+          <div class="calendar-skeleton" id="calendarSkeleton">
+            <div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div>
+            <div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div>
+            <div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div>
+            <div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div><div class="skeleton-cell"></div>
+          </div>
+
+          <!-- Actual Interactive Grid Dates -->
+          <div class="calendar-grid-dates" id="calendarGridDates">
+            <!-- Dynamically populated by script.js -->
+          </div>
+        </div>
+
+        <!-- Sidebar: Instant Booking Summary -->
+        <div class="calendar-sidebar">
+          <div>
+            <div class="summary-header">
+              <h3 class="summary-title">Ringkasan Estimasi</h3>
+              <p class="summary-subtitle">Pilih tanggal mulai & selesai untuk menghitung biaya.</p>
+            </div>
+
+            <div class="summary-details-box">
+              <div class="summary-row">
+                <span style="color: var(--text-muted);">Unit Terpilih:</span>
+                <strong id="summaryUnitName">Booth Modular 2 × 2 m</strong>
+              </div>
+              <div class="summary-row">
+                <span style="color: var(--text-muted);">Tarif Sewa:</span>
+                <span id="summaryDailyRate">Rp350.000 / hari</span>
+              </div>
+              <div class="summary-row">
+                <span style="color: var(--text-muted);">Rentang Tanggal:</span>
+                <strong id="summaryDates">14 - 16 November 2026</strong>
+              </div>
+              <div class="summary-row">
+                <span style="color: var(--text-muted);">Durasi Sewa:</span>
+                <span id="summaryDuration">3 Hari</span>
+              </div>
+              <div class="summary-row total-row">
+                <span>Total Estimasi:</span>
+                <span id="summarySubtotal">Rp1.050.000</span>
+              </div>
+              <div class="summary-row" style="font-size: 0.8125rem; color: var(--text-muted);">
+                <span>Estimasi DP (50%):</span>
+                <strong id="summaryDp" style="color: var(--text-main);">Rp525.000</strong>
+              </div>
+            </div>
+
+            <div class="summary-security-notice">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--status-available); flex-shrink: 0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Tanggal sewa akan langsung di-hold dan invoice resmi terbit otomatis setelah konfirmasi data pemesan.</span>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <button id="btnBookNow" class="btn btn-primary btn-lg" style="width: 100%;">
+            Lanjut Pesan Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.6 KENAPA MAUSEWABOOTH (4 PILAR KEUNGGULAN)
+       ========================================================================== -->
+  <section class="features-section" id="keunggulan">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nilai Tambah Kami</span>
+        <h2 class="section-title">Kenapa Sewa di MAUSEWABOOTH?</h2>
+        <p class="section-desc">Kami mentransformasi proses penyewaan booth yang lambat dan manual menjadi pengalaman digital yang cepat, transparan, dan terpercaya.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="feature-title">Pesan Mandiri 24/7</h3>
+          <p class="feature-desc">Cek ketersediaan stok fisik dan buat pesanan kapan saja tanpa harus menunggu balasan WhatsApp berjam-jam dari admin.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="feature-title">Anti Double Booking</h3>
+          <p class="feature-desc">Sistem inventori terintegrasi mengunci tanggal sewa seketika. Tidak ada risiko jadwal acara bentrok dengan penyewa lain.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3 class="feature-title">Invoice & Surat Jalan Otomatis</h3>
+          <p class="feature-desc">Dokumen penagihan resmi, rincian item, dan surat tugas tim logistik lapangan terbit rapi otomatis tanpa salah ketik nominal.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7.5" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+          </div>
+          <h3 class="feature-title">Tim Setup & Teardown Handal</h3>
+          <p class="feature-desc">Penyewa tinggal pakai. Tim operasional kami mengantar, merakit rapi sebelum acara dimulai, dan membongkar setelah selesai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.7 CARA SEWA (5 LANGKAH STEPPER - NFQ04)
+       ========================================================================== -->
+  <section class="how-it-works-section" id="cara-sewa">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Alur Cepat Maksimal 5 Langkah</span>
+        <h2 class="section-title">Cara Sewa Mudah & Mandiri</h2>
+        <p class="section-desc">Dirancang sesuai standar NFQ04 agar proses pemesanan tuntas tidak lebih dari 5 langkah mudah.</p>
+      </div>
+
+      <div class="stepper-container">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-number-badge">1</div>
+          <h4 class="step-title">Pilih Booth</h4>
+          <p class="step-desc">Tentukan model booth modular, meja bazar, atau backdrop sesuai konsep acara.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-number-badge">2</div>
+          <h4 class="step-title">Cek & Kunci Tanggal</h4>
+          <p class="step-desc">Pilih rentang tanggal acara di kalender real-time untuk mengamankan slot unit.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-number-badge">3</div>
+          <h4 class="step-title">Isi Data & Lokasi</h4>
+          <p class="step-desc">Lengkapi formulir singkat nama panitia, kontak, dan alamat detail venue acara.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+          <div class="step-number-badge">4</div>
+          <h4 class="step-title">Unggah Bukti Transfer</h4>
+          <p class="step-desc">Bayar DP 50% atau lunas via transfer bank, lalu unggah bukti bayar di sistem.</p>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card">
+          <div class="step-number-badge">5</div>
+          <h4 class="step-title">Terima Invoice & Pasang</h4>
+          <p class="step-desc">Invoice resmi terbit, surat jalan terkirim, dan tim kami tiba tepat waktu di venue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.8 PORTOFOLIO GALERI
+       ========================================================================== -->
+  <section class="portfolio-section" id="portofolio">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Dokumentasi Acara Nyata</span>
+        <h2 class="section-title">Portofolio & Pengalaman Acara</h2>
+        <p class="section-desc">Mulai dari festival kampus bergengsi, bazar kuliner UMKM, hingga pameran korporat telah sukses bersama MAUSEWABOOTH.</p>
+      </div>
+
+      <!-- Portfolio Category Filter -->
+      <div class="filter-bar">
+        <button class="filter-btn portfolio-filter-btn active" data-portfolio-filter="all">Semua Acara</button>
+        <button class="filter-btn portfolio-filter-btn" data-portfolio-filter="kampus">Kampus & Sekolah</button>
+        <button class="filter-btn portfolio-filter-btn" data-portfolio-filter="bazar">Bazar UMKM</button>
+        <button class="filter-btn portfolio-filter-btn" data-portfolio-filter="wedding">Wedding / Intimate</button>
+        <button class="filter-btn portfolio-filter-btn" data-portfolio-filter="instansi">Instansi & Korporat</button>
+      </div>
+
+      <!-- Portfolio Gallery Grid -->
+      <div class="portfolio-grid">
+        <!-- Item 1 -->
+        <div class="portfolio-item" data-category="kampus">
+          <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80" alt="Dies Natalis Kampus UI">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Kampus</span>
+            <h4 class="portfolio-title">Dies Natalis & Expo Inovasi BEM UI</h4>
+            <span class="portfolio-meta">16 Unit Booth Modular · Balairung UI</span>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="portfolio-item" data-category="bazar">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80" alt="Festival Kuliner Nusantara">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Bazar UMKM</span>
+            <h4 class="portfolio-title">Festival Kuliner & Kopi Nusantara</h4>
+            <span class="portfolio-meta">24 Booth Portable Meja · Senayan Park</span>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="portfolio-item" data-category="instansi">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80" alt="Tech Expo BUMN 2026">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Instansi</span>
+            <h4 class="portfolio-title">National Tech Summit & Expo BUMN</h4>
+            <span class="portfolio-meta">Backdrop 4x3m + 10 Booth Modular · JCC</span>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="portfolio-item" data-category="wedding">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop&q=80" alt="Wedding Exhibition & Photobooth">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Wedding</span>
+            <h4 class="portfolio-title">Intimate Garden Wedding & Photobooth</h4>
+            <span class="portfolio-meta">Backdrop Custom 3x2.5m · Plataran Cilandak</span>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="portfolio-item" data-category="kampus">
+          <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&auto=format&fit=crop&q=80" alt="Seminar Karir Nasional ITB">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Kampus</span>
+            <h4 class="portfolio-title">Career Days & Job Fair Nasional</h4>
+            <span class="portfolio-meta">Backdrop Panggung Standar · Sasana Budaya Ganesha</span>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="portfolio-item" data-category="bazar">
+          <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&auto=format&fit=crop&q=80" alt="Festival Musik & Street Food">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Bazar UMKM</span>
+            <h4 class="portfolio-title">Weekend Youth Fest & Tenda Bazar</h4>
+            <span class="portfolio-meta">12 Tenda Kerucut & Paket Kursi · Cibubur Junction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.9 TESTIMONI KLIEN
+       ========================================================================== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Kepuasan Klien</span>
+        <h2 class="section-title">Apa Kata Mereka yang Sudah Sewa?</h2>
+        <p class="section-desc">Pengalaman nyata dari panitia kampus, event organizer, dan pelaku usaha yang menghemat waktu bersama MAUSEWABOOTH.</p>
+      </div>
+
+      <div class="testimonials-carousel-wrap">
+        <div class="testimonials-grid">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "Biasanya panitia kampus pusing ngechat vendor berhari-hari cuma buat tanya stok kosong atau nggak. Di MAUSEWABOOTH kita tinggal klik tanggal di kalender, invoice langsung terbit buat diajukan ke dekanat. Mantap banget!"
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Dina Pratama" class="author-avatar">
+              <div>
+                <h5 class="author-name">Dina Pratama</h5>
+                <span class="author-role">Ketua Divisi Logistik BEM UI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "Sebagai EO festival kuliner, musuh terbesar kami adalah vendor yang mendadak double-booking. Dengan sistem ini, slot terkunci pasti. Tim setup-nya juga on-time 4 jam sebelum gate dibuka!"
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="Reza Firmansyah" class="author-avatar">
+              <div>
+                <h5 class="author-name">Reza Firmansyah</h5>
+                <span class="author-role">Project Director Senayan Foodfest</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "Backdrop panggung 4x3 meter kokoh banget, lampunya terang, dan finishing kayunya rapi. Pengantin dan keluarga sangat puas foto di depannya. Layanan mandirinya sangat memanjakan vendor WO!"
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80" alt="Maya Anggraini" class="author-avatar">
+              <div>
+                <h5 class="author-name">Maya Anggraini</h5>
+                <span class="author-role">Founder Maya Wedding Organizer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.10 FAQ (ACCORDION)
+       ========================================================================== -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Pertanyaan Umum</span>
+        <h2 class="section-title">Sering Ditanyakan (FAQ)</h2>
+        <p class="section-desc">Punya pertanyaan seputar teknis pemesanan, pembayaran, atau perakitan? Temukan jawabannya di bawah ini.</p>
+      </div>
+
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item active">
+          <button class="faq-question">
+            <span>Bagaimana sistem pembayaran DP dan pelunasannya?</span>
+            <div class="faq-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>Untuk mengamankan slot ketersediaan di kalender, penyewa cukup membayar Down Payment (DP) sebesar 50% melalui transfer bank virtual/manual. Sisa pelunasan 50% dapat diselesaikan H-1 sebelum tim logistik kami melakukan setup di lokasi acara.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Jam berapa tim MAUSEWABOOTH melakukan setup dan teardown di lokasi?</span>
+            <div class="faq-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>Setup standar dilakukan H-1 atau paling lambat 4-6 jam sebelum jam mulai acara Anda sesuai izin venue (loading in). Untuk proses pembongkaran (teardown), tim kami akan mulai bekerja 1-2 jam setelah acara resmi selesai (loading out).</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Di mana saja area jangkauan pengiriman booth dan backdrop?</span>
+            <div class="faq-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>Layanan kami mencakup seluruh wilayah Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi). Untuk acara luar kota (seperti Bandung, Serang, Karawang), silakan konsultasikan melalui tombol WhatsApp CS kami untuk penyesuaian biaya logistik.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Bagaimana kebijakan pembatalan (cancel) atau reschedule tanggal sewa?</span>
+            <div class="faq-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>Perubahan tanggal (reschedule) dapat dilakukan tanpa biaya tambahan jika diinformasikan maksimal H-7 sebelum tanggal sewa, selama unit masih tersedia di kalender. Untuk pembatalan sepihak, DP 50% dapat dikonversi menjadi deposit acara berikutnya.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Bagaimana cara mengecek status pesanan dan mendapatkan invoice?</span>
+            <div class="faq-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>Setelah form dikirim, Anda akan menerima Kode Booking dan Invoice PDF resmi otomatis. Anda juga dapat memantau status pesanan (Verifikasi, Disetujui, Dalam Pengiriman, Selesai) langsung di laman lacak pesanan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4.11 CTA PENUTUP & FOOTER
+       ========================================================================== -->
+  <section class="closing-cta-section">
+    <div class="container">
+      <div class="cta-banner-card">
+        <div class="cta-banner-content">
+          <span class="badge badge-primary" style="margin-bottom: 14px;">Slot Terbatas Per Tanggal</span>
+          <h2 class="cta-banner-title">Amankan Tanggal Acaramu Sekarang!</h2>
+          <p class="cta-banner-desc">
+            Jangan tunggu hingga unit kehabisan disewa pihak lain. Cek kalender real-time sekarang dan pastikan stan bazar serta panggung acara Anda siap tampil prima.
+          </p>
+          <div class="cta-banner-actions">
+            <a href="#kalender-stok" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Cek Ketersediaan Unit
+            </a>
+            <a href="https://wa.me/6281234567890?text=Halo%20MAUSEWABOOTH,%20saya%20butuh%20bantuan%20sewa%20booth" target="_blank" rel="noopener" class="btn btn-secondary btn-lg" style="color: #fff; border-color: rgba(255,255,255,0.4);">
+              Hubungi CS WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand Info -->
+        <div class="footer-brand">
+          <div class="brand-logo" style="color: #FFFFFF; margin-bottom: 14px;">
+            <div class="brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <span>MAUSEWABOOTH</span>
+          </div>
+          <p>
+            Platform digital mandiri untuk penyewaan booth modular, booth meja portable, dan backdrop panggung acara di Jabodetabek. Bebas double booking, invoice instan 24/7.
+          </p>
+          <div style="font-size: 0.8125rem; color: #64748B;">
+            Proyek Perangkat Lunak (PPL) - Kelompok Agen Mossad · Sistem Informasi 2026/2027
+          </div>
+        </div>
+
+        <!-- Col 2: Navigasi Cepat -->
+        <div class="footer-col">
+          <h5>Tautan Cepat</h5>
+          <ul class="footer-links">
+            <li><a href="#katalog">Katalog Produk</a></li>
+            <li><a href="#kalender-stok">Cek Ketersediaan</a></li>
+            <li><a href="#keunggulan">Kenapa Kami</a></li>
+            <li><a href="#cara-sewa">5 Langkah Sewa</a></li>
+            <li><a href="#portofolio">Portofolio Acara</a></li>
+            <li><a href="#faq">Tanya Jawab (FAQ)</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Produk Populer -->
+        <div class="footer-col">
+          <h5>Produk Utama</h5>
+          <ul class="footer-links">
+            <li><a href="#kalender-stok">Booth Modular 2 × 2 m</a></li>
+            <li><a href="#kalender-stok">Booth Meja Portable 1.5 m</a></li>
+            <li><a href="#kalender-stok">Backdrop Standar 3 × 2.5 m</a></li>
+            <li><a href="#kalender-stok">Backdrop Custom 4 × 3 m</a></li>
+            <li><a href="#kalender-stok">Tenda Kerucut 3 × 3 m</a></li>
+            <li><a href="#kalender-stok">Paket Meja Kursi Bazar</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Kontak & Alamat -->
+        <div class="footer-col">
+          <h5>Hubungi Kami</h5>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Workshop & Gudang: Jl. Margonda Raya No. 88, Kota Depok, Jawa Barat</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>WhatsApp CS: +62 812-3456-7890</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Email: halo@mausewabooth.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 MAUSEWABOOTH. Hak Cipta Dilindungi Undang-Undang.
+        </div>
+        <div>
+          <!-- Admin Portal Link (Kecil, sesuai spesifikasi wireframe) -->
+          <a href="#" class="admin-link" onclick="alert('Area simulasi autentikasi Admin & Logistik (RBAC F03-F06).'); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Portal Login Admin (RBAC)
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       EXTRA REQUIREMENT: FLOATING PALETTE SWITCHER BUTTON
+       "sediakan 1 tambahan button yang berfungsi ganti warna sesuai opsi palet warna"
+       ========================================================================== -->
+  <button class="floating-palette-btn trigger-palette-modal" id="floatingPaletteBtn" aria-label="Ganti Palet Warna">
+    <div class="palette-swatches-preview">
+      <span class="swatch-mini active-primary-dot" style="background-color: var(--primary);"></span>
+      <span class="swatch-mini active-accent-dot" style="background-color: var(--accent);"></span>
+    </div>
+    <span class="label-text">🎨 Ganti Palet Warna</span>
+  </button>
+
+  <!-- ==========================================================================
+       MODAL 1: COLOR PALETTE SWITCHER MODAL (OPSI A, B, C, D)
+       ========================================================================== -->
+  <div class="palette-modal-backdrop" id="paletteModalBackdrop">
+    <div class="palette-modal" role="dialog" aria-modal="true">
+      <div class="palette-modal-header">
+        <div>
+          <h3 class="palette-modal-title">Pilih Tema Palet Warna</h3>
+          <p style="font-size: 0.8125rem; color: var(--text-muted); margin-top: 4px;">
+            Sesuai dokumen spesifikasi <strong>DESIGN-landing-page.md Bagian 2</strong>
+          </p>
+        </div>
+        <button class="modal-close-btn" id="paletteModalClose" aria-label="Tutup Modal">&times;</button>
+      </div>
+
+      <div class="palette-options-grid">
+        <!-- Opsi A (Terpilih/Default) -->
+        <div class="palette-option-card active" data-theme-val="a">
+          <div class="palette-info">
+            <span class="palette-name">
+              <span>Opsi A: Bold Event</span>
+              <span class="badge badge-primary" style="font-size: 0.7rem;">TERPILIH</span>
+            </span>
+            <span class="palette-character">Energik, kreatif (Oranye #F97316 · Navy #1E1B4B · Putih Hangat)</span>
+          </div>
+          <div class="palette-colors-row">
+            <span class="color-circle" style="background-color: #F97316;" title="Primary Oranye"></span>
+            <span class="color-circle" style="background-color: #1E1B4B;" title="Accent Navy"></span>
+            <span class="color-circle" style="background-color: #FFFBF5; border-color: #CBD5E1;" title="Background Hangat"></span>
+          </div>
+        </div>
+
+        <!-- Opsi B -->
+        <div class="palette-option-card" data-theme-val="b">
+          <div class="palette-info">
+            <span class="palette-name">Opsi B: Modern Trust</span>
+            <span class="palette-character">Profesional, bersih (Biru #2563EB · Kuning #FACC15 · Abu Muda)</span>
+          </div>
+          <div class="palette-colors-row">
+            <span class="color-circle" style="background-color: #2563EB;" title="Primary Biru"></span>
+            <span class="color-circle" style="background-color: #FACC15;" title="Accent Kuning"></span>
+            <span class="color-circle" style="background-color: #F8FAFC; border-color: #CBD5E1;" title="Background Abu"></span>
+          </div>
+        </div>
+
+        <!-- Opsi C -->
+        <div class="palette-option-card" data-theme-val="c">
+          <div class="palette-info">
+            <span class="palette-name">Opsi C: Fresh Creative</span>
+            <span class="palette-character">Fun, UMKM-friendly (Teal #0D9488 · Coral #FB7185 · Putih Bersih)</span>
+          </div>
+          <div class="palette-colors-row">
+            <span class="color-circle" style="background-color: #0D9488;" title="Primary Teal"></span>
+            <span class="color-circle" style="background-color: #FB7185;" title="Accent Coral"></span>
+            <span class="color-circle" style="background-color: #FFFFFF; border-color: #CBD5E1;" title="Background Putih"></span>
+          </div>
+        </div>
+
+        <!-- Opsi D -->
+        <div class="palette-option-card" data-theme-val="d">
+          <div class="palette-info">
+            <span class="palette-name">Opsi D: Premium Dark</span>
+            <span class="palette-character">Eksklusif, wedding/korporat (Emas #D4A017 · Hitam #111827 · Off-White)</span>
+          </div>
+          <div class="palette-colors-row">
+            <span class="color-circle" style="background-color: #D4A017;" title="Primary Emas"></span>
+            <span class="color-circle" style="background-color: #111827;" title="Accent Hitam"></span>
+            <span class="color-circle" style="background-color: #FAFAF9; border-color: #CBD5E1;" title="Background Off-White"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: FAST BOOKING MODAL (SIMULASI ALUR PEMESANAN F02)
+       ========================================================================== -->
+  <div class="order-modal-backdrop" id="orderModalBackdrop">
+    <div class="order-modal">
+      <div class="palette-modal-header">
+        <div>
+          <h3 class="palette-modal-title">Form Pemesanan Cepat</h3>
+          <p style="font-size: 0.8125rem; color: var(--text-muted); margin-top: 4px;">
+            Langkah 3 dari 5: Lengkapi identitas acara untuk menerbitkan invoice.
+          </p>
+        </div>
+        <button class="modal-close-btn" id="orderModalClose">&times;</button>
+      </div>
+
+      <!-- Prefilled Booking Summary -->
+      <div class="summary-details-box" style="margin-bottom: 20px;">
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Unit Pilihan:</span>
+          <strong id="modalOrderUnit">-</strong>
+        </div>
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Jadwal Sewa:</span>
+          <strong id="modalOrderDates">-</strong>
+        </div>
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Estimasi Total:</span>
+          <strong id="modalOrderTotal" style="color: var(--primary);">-</strong>
+        </div>
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Uang Muka (DP 50%):</span>
+          <strong id="modalOrderDp">-</strong>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <form id="orderForm" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="orderClientName">Nama Lengkap Pemesan / PIC</label>
+          <input type="text" id="orderClientName" class="form-control" placeholder="Contoh: Dina Pratama" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="orderEventName">Nama Acara / Penyelenggara</label>
+          <input type="text" id="orderEventName" class="form-control" placeholder="Contoh: Festival Dies Natalis UI 2026" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="orderClientWa">Nomor WhatsApp Aktif</label>
+          <input type="tel" id="orderClientWa" class="form-control" placeholder="0812-3456-7890" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="orderEventLocation">Alamat Lokasi Acara (Venue)</label>
+          <textarea id="orderEventLocation" class="form-control" rows="2" style="height: auto; padding: 10px;" placeholder="Gedung Balairung Kampus UI, Depok" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="margin-top: 10px;">
+          Kirim & Buat Invoice Otomatis
+        </button>
+      </form>
+
+      <!-- Success Confirmation Box -->
+      <div id="orderSuccessBox" style="display: none; text-align: center; padding: 24px 0;">
+        <div style="width: 60px; height: 60px; border-radius: 50%; background-color: var(--status-available-bg); color: var(--status-available); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 1.8rem;">
+          ✓
+        </div>
+        <h4 style="font-size: 1.35rem; margin-bottom: 8px;">Pesanan Berhasil Disimpan!</h4>
+        <p style="color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 16px;">
+          Halo <strong id="successClientName"></strong>, tanggal sewa untuk acara <strong id="successEventName"></strong> telah berhasil dikunci di kalender.
+        </p>
+        <div style="background-color: var(--surface-alt); padding: 14px; border-radius: var(--radius-md); font-family: monospace; font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 20px;">
+          Nomor Invoice: <span id="successInvCode">INV-202611-0089</span>
+        </div>
+        <p style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 24px;">
+          Surat jalan dan rincian rekening DP 50% telah disiapkan otomatis. Tim admin akan segera memverifikasi bukti bayar Anda.
+        </p>
+        <button class="btn btn-secondary" onclick="document.getElementById('orderModalBackdrop').classList.remove('active');">
+          Tutup Jendela
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 3: PORTFOLIO LIGHTBOX
+       ========================================================================== -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="modal-close-btn" id="lightboxClose" style="position: absolute; top: 14px; right: 14px; color: #fff; background: rgba(0,0,0,0.5); z-index: 10;">&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Pratinjau Portofolio">
+      </div>
+      <div class="lightbox-caption">
+        <span id="lightboxCategory" class="portfolio-tag" style="display: block; margin-bottom: 6px;">KAMPUS</span>
+        <h3 id="lightboxTitle" style="color: #fff; font-size: 1.3rem;">Judul Acara</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-notification" id="toastNotification">
+    <span style="color: #38BDF8;">🎨</span>
+    <span id="toastText">Palet warna diubah</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
