@@ -39,15 +39,51 @@ const TASKS_ONLY = args.has('--tasks-only');
 const SYNC_LINKS = args.has('--sync-links');
 
 const LABELS = [
-    { name: 'W0', color: '1D76DB', description: 'Workstream 0: Setup proyek, auth, skema, dan dokumen' },
-    { name: 'W1', color: '0E8A16', description: 'Workstream 1: Portal penyewa, pemesanan, dan laporan' },
-    { name: 'W2', color: '5319E7', description: 'Workstream 2: Kalender stok, validasi, dan dokumen PDF' },
-    { name: 'P0', color: 'B60205', description: 'Prioritas wajib (Must Have / mendesak)' },
-    { name: 'P1', color: 'D93F0B', description: 'Prioritas menengah (Should Have)' },
-    { name: 'P2', color: 'FBCA04', description: 'Prioritas tambahan (Nice to Have)' },
-    { name: 'open-issue', color: 'C5DEF5', description: 'Keputusan terbuka (OI-xx di docs/PRD.md)' },
-    { name: 'qa', color: '006B75', description: 'Pengujian, NFR lintas workstream, dan QA' },
-    { name: 'blocked', color: 'E11D48', description: 'Tertahan task lain atau Open Issue yang belum diputuskan' },
+    {
+        name: 'W0',
+        color: '1D76DB',
+        description: 'Workstream 0: Setup proyek, auth, skema, dan dokumen',
+    },
+    {
+        name: 'W1',
+        color: '0E8A16',
+        description: 'Workstream 1: Portal penyewa, pemesanan, dan laporan',
+    },
+    {
+        name: 'W2',
+        color: '5319E7',
+        description: 'Workstream 2: Kalender stok, validasi, dan dokumen PDF',
+    },
+    {
+        name: 'P0',
+        color: 'B60205',
+        description: 'Prioritas wajib (Must Have / mendesak)',
+    },
+    {
+        name: 'P1',
+        color: 'D93F0B',
+        description: 'Prioritas menengah (Should Have)',
+    },
+    {
+        name: 'P2',
+        color: 'FBCA04',
+        description: 'Prioritas tambahan (Nice to Have)',
+    },
+    {
+        name: 'open-issue',
+        color: 'C5DEF5',
+        description: 'Keputusan terbuka (OI-xx di docs/PRD.md)',
+    },
+    {
+        name: 'qa',
+        color: '006B75',
+        description: 'Pengujian, NFR lintas workstream, dan QA',
+    },
+    {
+        name: 'blocked',
+        color: 'E11D48',
+        description: 'Tertahan task lain atau Open Issue yang belum diputuskan',
+    },
 ];
 
 const MILESTONES = [
@@ -64,7 +100,8 @@ const MILESTONES = [
     {
         title: 'P1 Should Have',
         due_on: '2026-12-25T23:59:59Z',
-        description: 'Dashboard, laporan keuangan, pembatalan, dan tandai selesai',
+        description:
+            'Dashboard, laporan keuangan, pembatalan, dan tandai selesai',
     },
     {
         title: 'QA & UAT',
@@ -81,7 +118,8 @@ const OPEN_ISSUES = [
         labels: ['open-issue', 'P0'],
         milestone: 'P0 Must Have',
         boardStatus: 'Todo',
-        question: 'Menentukan paket PDF dan ekspor Excel final yang kompatibel dengan Laravel 13 (stack `SETUP-02`).',
+        question:
+            'Menentukan paket PDF dan ekspor Excel final yang kompatibel dengan Laravel 13 (stack `SETUP-02`).',
         assumption:
             '- PDF: `barryvdh/laravel-dompdf`\n- Excel: `maatwebsite/excel` (alternatif `phpoffice/phpspreadsheet` bila `maatwebsite/excel` belum mendukung Laravel 13)',
         blocks: '`FR-17` (Invoice digital), `FR-18` (Surat jalan), `FR-22` (Laporan keuangan & ekspor)',
@@ -96,7 +134,8 @@ const OPEN_ISSUES = [
         boardStatus: 'Todo',
         question:
             'Memastikan cara pembuatan akun Admin/Owner: lewat seeder (`README.md`, `FR-03`) atau registrasi yang dilindungi kode otorisasi (catatan Sequence di `db-schema.md`).',
-        assumption: '`FR-03` memakai **seeder** sebagai asumsi saat ini; tidak ada registrasi publik untuk peran `admin`.',
+        assumption:
+            '`FR-03` memakai **seeder** sebagai asumsi saat ini; tidak ada registrasi publik untuk peran `admin`.',
         blocks: '`FR-03` (Akun Admin/Owner lewat seeder), `SETUP-06`',
         deadline: 'Sebelum `SETUP-06`',
         refs: '`docs/PRD.md` bagian 9 (`OI-08`), `docs/catatan.md` bagian 7 (`K-10`), `docs/db-schema.md` (tabel `users`)',
@@ -109,7 +148,8 @@ const OPEN_ISSUES = [
         boardStatus: 'Todo',
         question:
             'Menentukan kebijakan jika ada permintaan pembatalan atau perubahan jadwal pada pesanan yang sudah berstatus `approved` (stok sudah terkunci di `stock_locks`).',
-        assumption: 'Belum ada di proposal, UML, maupun skema; **tidak didukung di MVP** (masuk Out of Scope PRD bagian 10).',
+        assumption:
+            'Belum ada di proposal, UML, maupun skema; **tidak didukung di MVP** (masuk Out of Scope PRD bagian 10).',
         blocks: 'Edge case validasi (`PRD` bagian 8) dan skenario UAT (`QA-03`)',
         deadline: 'Sebelum 22 Desember 2026',
         refs: '`docs/PRD.md` bagian 9 (`OI-07`) & bagian 10, `docs/catatan.md` bagian 7 (`K-08`)',
@@ -122,7 +162,8 @@ const OPEN_ISSUES = [
         boardStatus: 'Todo',
         question:
             'Menentukan siapa yang menandai pesanan `completed` dan bagaimana tim logistik melaporkan bahwa pembongkaran (*teardown*) sudah selesai.',
-        assumption: 'Asumsi `FR-16`: Admin/Owner menandai manual menjadi `completed` setelah menerima laporan dari tim logistik (di luar sistem, karena tim logistik tanpa akun).',
+        assumption:
+            'Asumsi `FR-16`: Admin/Owner menandai manual menjadi `completed` setelah menerima laporan dari tim logistik (di luar sistem, karena tim logistik tanpa akun).',
         blocks: '`FR-16` (Tandai pesanan selesai)',
         deadline: 'Sebelum 25 Desember 2026',
         refs: '`docs/PRD.md` bagian 9 (`OI-11`), `docs/catatan.md` bagian 7 (`K-12`)',
@@ -135,7 +176,8 @@ const OPEN_ISSUES = [
         boardStatus: 'Todo',
         question:
             'Mengonfirmasi aturan bisnis `BR-04` (pesanan/pembayaran tidak dihapus), `BR-05` (batas konfirmasi 1×24 jam), `BR-06` (pembatalan penyewa hanya saat `pending_confirmation`), `BR-07` (tolak wajib beralasan), dan `BR-08` (tim logistik tanpa akun) dengan Owner MAU SEWA BOOTH.',
-        assumption: 'Berstatus sementara mengikuti keputusan perancangan di `docs/catatan.md` dan `docs/PRD.md` bagian 3.',
+        assumption:
+            'Berstatus sementara mengikuti keputusan perancangan di `docs/catatan.md` dan `docs/PRD.md` bagian 3.',
         blocks: 'Semua FR terkait sebelum UAT (`QA-03`)',
         deadline: 'Sebelum UAT (26 Desember 2026)',
         refs: '`docs/PRD.md` bagian 3 & bagian 9 (`OI-05`), `docs/catatan.md` bagian 7 (`K-07`)',
@@ -148,7 +190,8 @@ const OPEN_ISSUES = [
         boardStatus: 'Todo',
         question:
             'Menentukan kebijakan dan prosedur pengembalian dana apabila pesanan ditolak (`rejected`) atau kedaluwarsa (`expired`) setelah penyewa terlanjur melakukan transfer.',
-        assumption: 'Dilakukan di luar sistem secara manual oleh Owner; perlu dipastikan dan dicantumkan di SOP operasional.',
+        assumption:
+            'Dilakukan di luar sistem secara manual oleh Owner; perlu dipastikan dan dicantumkan di SOP operasional.',
         blocks: 'SOP manual operasional di `QA-05`',
         deadline: 'Sebelum 29 Desember 2026',
         refs: '`docs/PRD.md` bagian 9 (`OI-06`), `docs/catatan.md` bagian 7 (`K-09`) & bagian 8.1 (`K-25`)',
@@ -161,7 +204,8 @@ const OPEN_ISSUES = [
         boardStatus: 'Todo',
         question:
             'Memastikan penanganan relasi surat jalan (`delivery_notes`) ke tim logistik (`logistics_crews`), karena surat jalan terbit otomatis saat persetujuan sebelum tim ditugaskan.',
-        assumption: 'Pilihan A: kolom `delivery_notes.logistics_crew_id` boleh kosong (`NULL`) dan diisi Admin/Owner saat menyerahkan surat jalan (`db-schema.md` v1.0 sudah memakai pilihan A).',
+        assumption:
+            'Pilihan A: kolom `delivery_notes.logistics_crew_id` boleh kosong (`NULL`) dan diisi Admin/Owner saat menyerahkan surat jalan (`db-schema.md` v1.0 sudah memakai pilihan A).',
         blocks: '`FR-20` (Data tim logistik dan penugasan, P2)',
         deadline: 'Bila `FR-20` dikerjakan',
         refs: '`docs/PRD.md` bagian 9 (`OI-04`), `docs/catatan.md` bagian 2 (`DB-OI-04`) & bagian 7 (`K-06`), `docs/db-schema.md` bagian 5',
@@ -174,7 +218,8 @@ const OPEN_ISSUES = [
         boardStatus: 'Backlog',
         question:
             'Menentukan apakah fitur lupa/reset password bawaan Laravel Fortify dipertahankan (membutuhkan konfigurasi email) atau dipangkas pada MVP.',
-        assumption: '**Di-hold per 11 Desember 2026:** belum diputuskan apakah dipertahankan atau dipangkas saat `SETUP-03`/`FR-02`. Status papan: `Backlog`.',
+        assumption:
+            '**Di-hold per 11 Desember 2026:** belum diputuskan apakah dipertahankan atau dipangkas saat `SETUP-03`/`FR-02`. Status papan: `Backlog`.',
         blocks: '`SETUP-03` (Pangkas starter kit), `FR-02` (Login & akses berbasis peran)',
         deadline: 'Di-hold (sebelum `FR-02`)',
         refs: '`docs/PRD.md` bagian 9 (`OI-09`), `docs/catatan.md` bagian 7 (`K-11`)',
@@ -199,7 +244,8 @@ const OPEN_ISSUES = [
         labels: ['open-issue', 'P2'],
         milestone: null,
         boardStatus: 'Backlog',
-        question: 'Menentukan frekuensi, penyimpanan, dan retensi backup database serta berkas bukti transfer untuk memenuhi `NFR-04`.',
+        question:
+            'Menentukan frekuensi, penyimpanan, dan retensi backup database serta berkas bukti transfer untuk memenuhi `NFR-04`.',
         assumption:
             '**Ditangguhkan/opsional per 11 Desember 2026** bersamaan `OI-02` selama memakai localhost jaringan (LAN); tidak menahan `SETUP-02`. Status papan: `Backlog`.',
         blocks: 'Opsional — `SETUP-07`, `NFR-04` (bersamaan `OI-02`)',
@@ -216,7 +262,10 @@ function sleep(ms) {
 }
 
 function runGh(ghArgs) {
-    return execFileSync('gh', ghArgs, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }).trim();
+    return execFileSync('gh', ghArgs, {
+        encoding: 'utf8',
+        stdio: ['pipe', 'pipe', 'pipe'],
+    }).trim();
 }
 
 function getRepoSlug() {
@@ -256,17 +305,17 @@ function parseTasks(markdown) {
             subsection = null;
             continue;
         }
-        if (/^## Lintas modul/.test(line)) {
+        if (line.startsWith('## Lintas modul')) {
             section = 'QA';
             subsection = null;
             continue;
         }
-        if (/^## Perbaikan/.test(line)) {
+        if (line.startsWith('## Perbaikan')) {
             section = 'FIX';
             subsection = null;
             continue;
         }
-        if (/^## Riwayat versi/.test(line)) {
+        if (line.startsWith('## Riwayat versi')) {
             section = null;
             subsection = null;
             continue;
@@ -281,13 +330,15 @@ function parseTasks(markdown) {
                 subsection = 'W2';
                 continue;
             }
-            if (/^### Semua workstream/.test(line)) {
+            if (line.startsWith('### Semua workstream')) {
                 subsection = 'ALL';
                 continue;
             }
         }
 
-        const taskMatch = line.match(/^- \[([ xX])\] \*\*([A-Z]+-\d+)\*\* — (.+)$/);
+        const taskMatch = line.match(
+            /^- \[([ xX])\] \*\*([A-Z]+-\d+)\*\* — (.+)$/,
+        );
         if (taskMatch && section) {
             if (current) {
                 tasks.push(current);
@@ -382,7 +433,9 @@ function parseTasks(markdown) {
         }
 
         if (current) {
-            const fieldMatch = line.match(/^\s{2,4}- (Acceptance|Depends on|Catatan):\s*(.+)$/);
+            const fieldMatch = line.match(
+                /^\s{2,4}- (Acceptance|Depends on|Catatan):\s*(.+)$/,
+            );
             if (fieldMatch) {
                 if (fieldMatch[1] === 'Acceptance') {
                     current.acceptance = fieldMatch[2].trim();
@@ -393,7 +446,7 @@ function parseTasks(markdown) {
                 }
                 continue;
             }
-            if (/^---/.test(line)) {
+            if (line.startsWith('---')) {
                 tasks.push(current);
                 current = null;
             }
@@ -468,13 +521,20 @@ function buildTaskBody(task, idToNumber = new Map()) {
         }
     }
 
-    lines.push('', '### Rencana', '- [ ] Baca acceptance criteria di `docs/PRD.md` dan isi checklist rencana saat mulai dikerjakan');
+    lines.push(
+        '',
+        '### Rencana',
+        '- [ ] Baca acceptance criteria di `docs/PRD.md` dan isi checklist rencana saat mulai dikerjakan',
+    );
 
     return lines.join('\n');
 }
 
 function editIssueBodyViaGh(number, body) {
-    const tmpFile = path.join(os.tmpdir(), `mausewabooth-edit-${number}-${Date.now()}.md`);
+    const tmpFile = path.join(
+        os.tmpdir(),
+        `mausewabooth-edit-${number}-${Date.now()}.md`,
+    );
     fs.writeFileSync(tmpFile, body, 'utf8');
 
     try {
@@ -487,11 +547,21 @@ function editIssueBodyViaGh(number, body) {
 }
 
 function createIssueViaGh({ title, labels, milestone, body }) {
-    const tmpFile = path.join(os.tmpdir(), `mausewabooth-issue-${Date.now()}-${Math.random().toString(36).slice(2)}.md`);
+    const tmpFile = path.join(
+        os.tmpdir(),
+        `mausewabooth-issue-${Date.now()}-${Math.random().toString(36).slice(2)}.md`,
+    );
     fs.writeFileSync(tmpFile, body, 'utf8');
 
     try {
-        const ghArgs = ['issue', 'create', '--title', title, '--body-file', tmpFile];
+        const ghArgs = [
+            'issue',
+            'create',
+            '--title',
+            title,
+            '--body-file',
+            tmpFile,
+        ];
         if (labels.length > 0) {
             ghArgs.push('--label', labels.join(','));
         }
@@ -526,7 +596,9 @@ function main() {
     const tasksMarkdown = fs.readFileSync(TASKS_PATH, 'utf8');
     const tasks = parseTasks(tasksMarkdown);
 
-    console.log(`Parsed ${tasks.length} tasks from docs/TASKS.md and ${OPEN_ISSUES.length} Open Issues.`);
+    console.log(
+        `Parsed ${tasks.length} tasks from docs/TASKS.md and ${OPEN_ISSUES.length} Open Issues.`,
+    );
 
     if (DRY_RUN) {
         console.log('\n=== [DRY RUN] Labels ===');
@@ -540,9 +612,13 @@ function main() {
         }
 
         if (!TASKS_ONLY) {
-            console.log(`\n=== [DRY RUN] Open Issues (${OPEN_ISSUES.length}) ===`);
+            console.log(
+                `\n=== [DRY RUN] Open Issues (${OPEN_ISSUES.length}) ===`,
+            );
             for (const oi of OPEN_ISSUES) {
-                console.log(`  - ${oi.title} | labels=[${oi.labels.join(', ')}] | milestone=${oi.milestone ?? '-'} | board=${oi.boardStatus}`);
+                console.log(
+                    `  - ${oi.title} | labels=[${oi.labels.join(', ')}] | milestone=${oi.milestone ?? '-'} | board=${oi.boardStatus}`,
+                );
             }
         }
 
@@ -553,7 +629,9 @@ function main() {
                     console.log(`  - SKIP ${t.id}: ${t.skipReason}`);
                     continue;
                 }
-                console.log(`  - ${t.title} | labels=[${t.labels.join(', ')}] | milestone=${t.milestone ?? '-'} | depends=${t.dependsOn || '-'}`);
+                console.log(
+                    `  - ${t.title} | labels=[${t.labels.join(', ')}] | milestone=${t.milestone ?? '-'} | depends=${t.dependsOn || '-'}`,
+                );
             }
         }
         return;
@@ -563,7 +641,16 @@ function main() {
     console.log(`Target repo: ${repoSlug}`);
 
     // Load existing issues (including body for --sync-links comparison).
-    const existingIssuesRaw = runGh(['issue', 'list', '--state', 'all', '--limit', '500', '--json', 'number,title,state,body']);
+    const existingIssuesRaw = runGh([
+        'issue',
+        'list',
+        '--state',
+        'all',
+        '--limit',
+        '500',
+        '--json',
+        'number,title,state,body',
+    ]);
     const existingIssues = JSON.parse(existingIssuesRaw);
     const idToNumber = new Map();
     const numberToBody = new Map();
@@ -582,14 +669,28 @@ function main() {
         // 1. Ensure labels exist.
         console.log('\n[1/5] Creating/updating labels...');
         for (const label of LABELS) {
-            runGh(['label', 'create', label.name, '--color', label.color, '--description', label.description, '--force']);
+            runGh([
+                'label',
+                'create',
+                label.name,
+                '--color',
+                label.color,
+                '--description',
+                label.description,
+                '--force',
+            ]);
             console.log(`  OK label: ${label.name}`);
         }
 
         // 2. Ensure milestones exist.
         console.log('\n[2/5] Creating missing milestones...');
-        const existingMilestonesRaw = runGh(['api', `repos/${repoSlug}/milestones?state=all&per_page=100`]);
-        const existingMilestones = new Set(JSON.parse(existingMilestonesRaw).map((m) => m.title));
+        const existingMilestonesRaw = runGh([
+            'api',
+            `repos/${repoSlug}/milestones?state=all&per_page=100`,
+        ]);
+        const existingMilestones = new Set(
+            JSON.parse(existingMilestonesRaw).map((m) => m.title),
+        );
 
         for (const m of MILESTONES) {
             if (existingMilestones.has(m.title)) {
@@ -611,10 +712,14 @@ function main() {
 
         // 3. Create Open Issues first so tasks can cross-link their #number.
         if (!TASKS_ONLY) {
-            console.log(`\n[3/5] Creating Open Issues (${OPEN_ISSUES.length})...`);
+            console.log(
+                `\n[3/5] Creating Open Issues (${OPEN_ISSUES.length})...`,
+            );
             for (const oi of OPEN_ISSUES) {
                 if (idToNumber.has(oi.id)) {
-                    console.log(`  SKIP ${oi.id} (already exists as #${idToNumber.get(oi.id)})`);
+                    console.log(
+                        `  SKIP ${oi.id} (already exists as #${idToNumber.get(oi.id)})`,
+                    );
                     continue;
                 }
                 const body = buildOpenIssueBody(oi, idToNumber);
@@ -643,7 +748,9 @@ function main() {
                     continue;
                 }
                 if (idToNumber.has(task.id)) {
-                    console.log(`  SKIP ${task.id} (already exists as #${idToNumber.get(task.id)})`);
+                    console.log(
+                        `  SKIP ${task.id} (already exists as #${idToNumber.get(task.id)})`,
+                    );
                     continue;
                 }
                 const body = buildTaskBody(task, idToNumber);
@@ -665,18 +772,32 @@ function main() {
     }
 
     // 5. Second pass: link forward-referenced IDs in Open Issues and Tasks.
-    const oiTargets = SYNC_LINKS ? (TASKS_ONLY ? [] : OPEN_ISSUES) : createdOpenIssues;
-    const taskTargets = SYNC_LINKS ? (OPEN_ISSUES_ONLY ? [] : tasks.filter((t) => !t.skipReason)) : createdTasks;
+    const oiTargets = SYNC_LINKS
+        ? TASKS_ONLY
+            ? []
+            : OPEN_ISSUES
+        : createdOpenIssues;
+    const taskTargets = SYNC_LINKS
+        ? OPEN_ISSUES_ONLY
+            ? []
+            : tasks.filter((t) => !t.skipReason)
+        : createdTasks;
 
     if (oiTargets.length > 0 || taskTargets.length > 0) {
-        console.log('\n[5/5] Second pass: linking cross-referenced issue numbers...');
+        console.log(
+            '\n[5/5] Second pass: linking cross-referenced issue numbers...',
+        );
         let updatedCount = 0;
 
         for (const oi of oiTargets) {
             const num = idToNumber.get(oi.id);
             if (!num) continue;
             const nextBody = buildOpenIssueBody(oi, idToNumber);
-            if (normalizeNewlines(numberToBody.get(num)) === normalizeNewlines(nextBody)) continue;
+            if (
+                normalizeNewlines(numberToBody.get(num)) ===
+                normalizeNewlines(nextBody)
+            )
+                continue;
             editIssueBodyViaGh(num, nextBody);
             numberToBody.set(num, nextBody);
             updatedCount++;
@@ -688,7 +809,11 @@ function main() {
             const num = idToNumber.get(task.id);
             if (!num) continue;
             const nextBody = buildTaskBody(task, idToNumber);
-            if (normalizeNewlines(numberToBody.get(num)) === normalizeNewlines(nextBody)) continue;
+            if (
+                normalizeNewlines(numberToBody.get(num)) ===
+                normalizeNewlines(nextBody)
+            )
+                continue;
             editIssueBodyViaGh(num, nextBody);
             numberToBody.set(num, nextBody);
             updatedCount++;
