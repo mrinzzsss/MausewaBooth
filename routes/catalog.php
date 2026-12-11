@@ -2,12 +2,13 @@
 
 use App\Http\Controllers\Catalog\CategoryController;
 use App\Http\Controllers\Catalog\ItemController;
+use App\Http\Controllers\Catalog\PublicCatalogController;
 use Illuminate\Support\Facades\Route;
 
 // Module route pattern (SETUP-10, ADR-002): catalog routes live here, not in routes/web.php.
 
 // Public catalog routes (no authentication middleware required — FR-02, FR-05).
-Route::inertia('katalog', 'catalog/index')->name('catalog.index');
+Route::get('katalog', [PublicCatalogController::class, 'index'])->name('catalog.index');
 
 // Admin/Owner catalog management routes (FR-04, SETUP-10).
 Route::middleware(['auth', 'can:access-admin'])

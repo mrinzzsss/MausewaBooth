@@ -26,6 +26,21 @@ class CategoryService
     }
 
     /**
+     * List categories ordered alphabetically with counts of active public items (FR-05).
+     *
+     * @return Collection<int, Category>
+     */
+    public function listPublic(): Collection
+    {
+        return Category::query()
+            ->withCount([
+                'items' => fn ($query) => $query->where('is_active', true),
+            ])
+            ->orderBy('name')
+            ->get();
+    }
+
+    /**
      * Create a new category from validated data.
      *
      * @param  array{name: string}  $data

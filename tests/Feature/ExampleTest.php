@@ -11,11 +11,11 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guests_visiting_home_are_redirected_to_login(): void
+    public function test_guests_visiting_home_are_redirected_to_catalog(): void
     {
         $response = $this->get(route('home'));
 
-        $response->assertRedirect(route('login'));
+        $response->assertRedirect(route('catalog.index'));
     }
 
     public function test_tenant_visiting_home_is_redirected_to_catalog(): void
