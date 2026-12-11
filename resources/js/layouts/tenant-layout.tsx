@@ -2,7 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { login, register } from '@/routes';
 import { index as catalogIndex } from '@/routes/catalog';
-import { create as createOrder } from '@/routes/orders';
+import { create as createOrder, index as ordersIndex } from '@/routes/orders';
 import type { Auth } from '@/types';
 
 type TenantLayoutProps = {
@@ -52,6 +52,12 @@ export default function TenantLayout({
                         </Link>
                         {auth.user ? (
                             <>
+                                <Link
+                                    href={ordersIndex()}
+                                    className="text-muted-foreground transition-colors hover:text-foreground"
+                                >
+                                    Pesanan Saya
+                                </Link>
                                 <Link
                                     href={createOrder()}
                                     className="text-muted-foreground transition-colors hover:text-foreground"

@@ -70,7 +70,7 @@ class PaymentController extends Controller
             'message' => __('order.messages.payment_uploaded'),
         ]);
 
-        return to_route('orders.payment.create', $order);
+        return to_route('orders.show', $order);
     }
 
     public function proof(Order $order): StreamedResponse
