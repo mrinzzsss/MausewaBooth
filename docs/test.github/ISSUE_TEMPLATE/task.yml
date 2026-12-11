@@ -1,0 +1,36 @@
+name: Task
+description: Task baru yang belum ada di docs/TASKS.md (task dari TASKS.md dibuat lewat scripts/create-issues.mjs)
+title: "<ID> <judul singkat>"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gunakan template ini hanya untuk task baru. Bila task menambah atau mengubah requirement, bahas dulu dengan PM agar PRD dan TASKS.md ikut diperbarui.
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement terkait
+      description: ID di docs/PRD.md (FR, NFR, BR) atau "baru" bila belum ada.
+      placeholder: FR-16
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: Kondisi yang harus terpenuhi agar task dianggap selesai.
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Depends on
+      description: Issue lain yang harus selesai dulu, misal "#23, #24".
+  - type: textarea
+    id: plan
+    attributes:
+      label: Rencana
+      description: Diisi saat mulai dikerjakan, dalam bentuk checklist.
+      value: |
+        - [ ]

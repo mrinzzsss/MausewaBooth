@@ -1,0 +1,54 @@
+name: Bug
+description: Perilaku aplikasi tidak sesuai PRD atau error
+title: "Bug: <ringkasan singkat>"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Apa yang terjadi
+      description: Jelaskan singkat, sertakan screenshot bila ada.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah reproduksi
+      placeholder: |
+        1. Login sebagai Kasir toko demo
+        2. Tambah Kopi Susu dengan modifier Large
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Yang seharusnya terjadi
+      description: Rujuk ID requirement bila ada (misal FR-14).
+    validations:
+      required: true
+  - type: dropdown
+    id: env
+    attributes:
+      label: Lingkungan
+      options:
+        - Lokal
+        - Staging
+        - Produksi
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Perangkat dan browser
+      placeholder: HP Android, Chrome 1xx, lebar 360 px
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Dampak
+      options:
+        - Menghambat alur demo atau ada data bocor antar toko (P0)
+        - Fitur tidak berjalan benar tapi ada jalan lain (P1)
+        - Kosmetik atau minor (P2)
+    validations:
+      required: true

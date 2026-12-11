@@ -3,13 +3,13 @@
 - **Status:** Proposed
 - **Tanggal:** 3 Desember 2026
 - **Pengambil keputusan:** Tim PPL MAUSEWABOOTH (Agen Mossad)
-- **Terkait:** [PPL - Agen Mossad.md](../PPL%20-%20Agen%20Mossad.md) (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [db-schema.md](../db-schema.md), [catatan.md](../catatan.md) (OI-02, OI-03)
+- **Terkait:** [PPL - Agen Mossad.md](../PPL%20-%20Agen%20Mossad.md) (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [db-schema.md](../db-schema.md), [catatan.md](../catatan.md) (OI-02, OI-03), [PRD.md](../PRD.md) (OI-02, OI-03, OI-04, OI-10)
 
 ## Konteks
 
 MAUSEWABOOTH adalah sistem penyewaan booth dan backdrop berbasis web untuk satu usaha (MAU SEWA BOOTH). Batasan yang memengaruhi arsitektur:
 
-- Tim 4 mahasiswa Semester 5 dengan waktu pengembangan 4 bulan, dan kemampuan yang belum tentu seragam.
+- Tim 4 mahasiswa Semester 5 dengan waktu pengembangan satu bulan (1–30 Desember 2026, lihat [PRD bagian 11](../PRD.md#11-timeline)), dan kemampuan yang belum tentu seragam.
 - Pemesanan serentak tidak boleh menghasilkan *double booking* (NFQ03). Ini risiko teknis terbesar.
 - Antarmuka harus responsif untuk HP penyewa dan nyaman di laptop Owner (NFT01).
 - Pembayaran lewat transfer manual dengan bukti foto. Tidak ada payment gateway.
@@ -79,7 +79,7 @@ Dilakukan sekali saat setup, sebelum fitur dikerjakan:
 
 ### Laravel Rust (Laravel versi Rust)
 
-Ditolak untuk MVP. Kebutuhan performa proyek kecil (query ketersediaan 2–3 detik, trafik satu usaha), sedangkan Rust menambah kurva belajar yang curam bagi tim dengan waktu 4 bulan. Adapter Inertia untuk Rust belum ditemukan, sehingga frontend React harus menjadi SPA terpisah dengan API, token, dan dua deployment. Ekosistem PDF dan Excel juga lebih terbatas dibanding PHP. Informasi tentang framework ini belum diverifikasi langsung dari dokumentasinya.
+Ditolak untuk MVP. Kebutuhan performa proyek kecil (query ketersediaan 2–3 detik, trafik satu usaha), sedangkan Rust menambah kurva belajar yang curam bagi tim dengan waktu satu bulan. Adapter Inertia untuk Rust belum ditemukan, sehingga frontend React harus menjadi SPA terpisah dengan API, token, dan dua deployment. Ekosistem PDF dan Excel juga lebih terbatas dibanding PHP. Informasi tentang framework ini belum diverifikasi langsung dari dokumentasinya.
 
 ### API terpisah + SPA
 
@@ -109,14 +109,15 @@ Ditolak. Logika penguncian stok yang harus atomik akan tersebar di database func
 
 ## Belum diputuskan
 
-- Lokasi hosting staging dan produksi (VPS atau hosting PHP). Vercel tidak cocok untuk Laravel, dan proposal perlu dikoreksi.
-- Paket PDF dan Excel final, setelah dicek kompatibilitas dengan versi Laravel yang dipakai.
+- Lokasi hosting staging dan produksi (VPS atau hosting PHP). Vercel tidak cocok untuk Laravel, dan proposal perlu dikoreksi (OI-02 di PRD).
+- Paket PDF dan Excel final, setelah dicek kompatibilitasnya dengan versi Laravel yang dipakai (OI-10).
 - Penugasan logistik di surat jalan (OI-04).
-- Kebijakan backup database dan berkas bukti transfer.
-- Palet warna dan font final untuk token desain.
+- Kebijakan backup database dan berkas bukti transfer (OI-03).
+- Font final dan token desain di kode. Palet warna sudah terpilih (Opsi A "Bold Event", lihat [DESIGN-landing-page.md](../DESIGN-landing-page.md)); token CSS ditetapkan di SETUP-04 pada [TASKS.md](../TASKS.md).
 
 ## Referensi
 
 - [PPL - Agen Mossad.md](../PPL%20-%20Agen%20Mossad.md)
 - [db-schema.md](../db-schema.md) dan [catatan.md](../catatan.md)
-- ADR-001 Colab POS sebagai acuan struktur: `docs reference/adr/ADR-001-arsitektur.md`
+- [PRD.md](../PRD.md) dan [TASKS.md](../TASKS.md)
+- ADR-001 Colab POS sebagai acuan struktur dokumen: `docrefrenceori/adr/ADR-001-arsitektur.md` (hanya bentuk, bukan isi)

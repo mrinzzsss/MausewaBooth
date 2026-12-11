@@ -6,9 +6,9 @@ Penyewa mengecek ketersediaan unit lewat kalender, memesan, dan mengunggah bukti
 
 ## Status proyek
 
-Proyek masih di tahap perancangan. Yang sudah ada: proposal PPL, skema database ([db-schema.md](db-schema.md)), [ADR-001](adr/ADR-001-arsitektur.md), diagram UML, mockup, dan prototipe landing page. Kode aplikasi Laravel **belum dibuat**, dan modul katalog, pemesanan, pembayaran, serta laporan belum diimplementasikan.
+Proyek masih di tahap perancangan. Yang sudah ada: proposal PPL, [PRD](PRD.md), rencana task ([TASKS.md](TASKS.md)), skema database ([db-schema.md](db-schema.md)), [ADR-001](adr/ADR-001-arsitektur.md), aturan kontribusi ([CONTRIBUTING.md](CONTRIBUTING.md)), aturan untuk AI agent ([AGENTS.md](AGENTS.md)), diagram UML, mockup, dan prototipe landing page. Kode aplikasi Laravel **belum dibuat**, dan modul katalog, pemesanan, pembayaran, serta laporan belum diimplementasikan.
 
-Dokumen perencanaan menjadi acuan kebenaran, dan kode menyusul.
+Dokumen perencanaan menjadi acuan kebenaran, dan kode menyusul. Jadwal pengembangan: **1–30 Desember 2026**, code freeze 30 Desember (rincian di [PRD bagian 11](PRD.md#11-timeline) dan [TASKS.md](TASKS.md)).
 
 ## Latar belakang
 
@@ -115,7 +115,7 @@ Ringkasan pola arsitektur:
 
 ## Memulai
 
-Prasyarat: PHP 8.3+, Composer, Node 22+, dan MySQL 8. Repo aplikasi belum dibuat. Langkah awalnya:
+Prasyarat: PHP 8.3+, Composer, Node 22+, dan MySQL 8. Repo aplikasi belum dibuat. Langkah awalnya (urutan dan acceptance rinci ada di task SETUP-01 sampai SETUP-10 di [TASKS.md](TASKS.md)):
 
 1. Buat proyek dari starter kit React resmi Laravel.
 2. Atur `.env`: `DB_CONNECTION=mysql`, `DB_DATABASE=mausewabooth`, `APP_TIMEZONE=Asia/Jakarta`, `APP_LOCALE=id`.
@@ -141,12 +141,16 @@ Sebagian folder baru dibuat ketika fitur yang membutuhkannya dikerjakan.
 
 ```
 app/
-  Enums/                 # Role, OrderStatus
-  Http/Controllers/      # per modul: Catalog/, Order/, Admin/, Report/
+  Enums/                 # Role, OrderStatus, PaymentStatus
+  Http/Controllers/      # per modul: Auth/, Catalog/, Order/, Admin/, Report/
   Http/Requests/         # Form Request per aksi
+  Http/Resources/        # API Resource untuk memfilter data ke Inertia
   Models/
-  Services/              # OrderService, StockLockService, DocumentService, ReportService
+  Services/              # OrderService, StockLockService, DocumentNumberService,
+                         # DocumentService, ReportService
   Policies/
+routes/
+  <modul>.php            # satu file route per modul
 resources/js/
   pages/                 # halaman Inertia, satu folder per modul
   components/ui/         # komponen shadcn/ui yang dipakai
@@ -163,12 +167,17 @@ Teks untuk pengguna ditulis dalam bahasa Indonesia di `lang/id`, tidak di-hardco
 
 ### Urutan pengerjaan yang disarankan
 
-1. Setup proyek, auth, dan peran.
-2. Manajemen barang dan katalog (F03, F01).
-3. Kalender stok dan penguncian tanggal (F01, F04). Ini bagian paling berisiko, jadi dikerjakan dan diuji lebih awal.
-4. Pemesanan dan unggah bukti transfer (F02).
-5. Validasi pesanan, invoice, dan surat jalan (F04, F05).
-6. Dashboard dan laporan (F06).
+Tanggal mengikuti [PRD bagian 11](PRD.md#11-timeline); task per langkah ada di [TASKS.md](TASKS.md).
+
+| # | Langkah | Tanggal |
+| --- | --- | --- |
+| 1 | Setup proyek, auth, dan peran | 4–5 Des |
+| 2 | Manajemen barang dan katalog (F03, F01) | 6–7 Des |
+| 3 | Kalender stok dan penguncian tanggal (F01, F04). Bagian paling berisiko, jadi dikerjakan dan diuji lebih awal | 8–14 Des |
+| 4 | Pemesanan dan unggah bukti transfer (F02) | 15–17 Des |
+| 5 | Validasi pesanan, invoice, dan surat jalan (F04, F05) | 18–22 Des |
+| 6 | Dashboard dan laporan (F06) | 23–25 Des |
+| 7 | Pengujian, perbaikan, dan laporan akhir | 26–30 Des |
 
 ## Database
 
@@ -187,10 +196,17 @@ Catatan penting:
 | Dokumen | Isi |
 | --- | --- |
 | [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md) | Proposal PPL: latar belakang, ruang lingkup, kebutuhan, risiko, timeline |
+| [PRD.md](PRD.md) | Requirement ber-ID (FR, NFR, BR), acceptance criteria, edge case, open issue, timeline |
+| [TASKS.md](TASKS.md) | Task per ID, workstream, dependensi, kontrak antar workstream |
 | [db-schema.md](db-schema.md) | Tabel, kolom, tipe, index, relasi |
-| [catatan.md](catatan.md) | Keputusan, asumsi, dan pertanyaan terbuka perancangan database |
+| [catatan.md](catatan.md) | Keputusan, asumsi, dan pertanyaan terbuka perancangan |
 | [adr/](adr/) | Keputusan arsitektur dan alasannya ([ADR-001](adr/ADR-001-arsitektur.md): tech stack, penguncian stok, alternatif yang ditolak) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Alur Git, branch, commit, PR, review, konflik |
+| [AGENTS.md](AGENTS.md) | Aturan wajib untuk AI coding agent dan anggota tim |
+| [LARAVEL-UNTUK-NEXTJS.md](LARAVEL-UNTUK-NEXTJS.md) | Pola fitur CRUD dan padanan konsep Next.js untuk anggota yang baru di Laravel |
 | [DESIGN-landing-page.md](DESIGN-landing-page.md) | Desain landing page |
+| [PANDUAN-ISSUE-DAN-PR.md](PANDUAN-ISSUE-DAN-PR.md) | Peta folder `docs/` dan langkah mengerjakan issue sampai PR ter-merge |
+| [PANDUAN-AGENT-DOKUMEN.md](PANDUAN-AGENT-DOKUMEN.md) | Aturan agent untuk meneruskan penyusunan dokumen |
 
 Dokumen lain di luar folder ini:
 
@@ -203,7 +219,7 @@ Dokumen lain di luar folder ini:
 
 ## Tim dan jadwal
 
-Pengerjaan 4 bulan: analisis kebutuhan, perancangan (UML, ERD, UI/UX), implementasi, pengujian (*black-box*, *concurrency*, UAT), lalu laporan akhir.
+Pengembangan MVP berjalan **1–30 Desember 2026**: analisis dan perancangan (1–3 Des), setup (4–5 Des), implementasi per modul (6–25 Des), pengujian (*black-box*, *concurrency*, UAT) pada 26–28 Des, lalu perbaikan, laporan akhir, dan code freeze pada 29–30 Des. Proposal menyebut 4 bulan; PRD memakai jadwal Desember (OI-12).
 
 | Peran kerja | Anggota |
 | --- | --- |
@@ -211,8 +227,13 @@ Pengerjaan 4 bulan: analisis kebutuhan, perancangan (UML, ERD, UI/UX), implement
 | Desain, basis data, dan back-end | Tegar, Joel |
 | Pengujian dan laporan | Semua anggota |
 
+Pembagian task di [TASKS.md](TASKS.md) memakai dua workstream (W1 dan W2) di samping setup bersama (W0). Penanggung jawab per task diisi di GitHub Issues/Projects.
+
 ## Kontribusi
 
+Alur kerja lengkap (issue, branch, commit, PR, review, konflik) ada di [CONTRIBUTING.md](CONTRIBUTING.md); aturan menulis kode ada di [AGENTS.md](AGENTS.md). Ringkasannya:
+
+- Ambil satu task dari [TASKS.md](TASKS.md) lewat GitHub Issues, buat branch dari `dev`, lalu buka PR ke `dev`. Issue dibuat dari `TASKS.md` lewat `node scripts/create-issues.mjs`.
 - Perubahan skema mengupdate [db-schema.md](db-schema.md) di perubahan yang sama, termasuk baris di bagian "Riwayat Perubahan".
 - Keputusan teknis baru dicatat sebagai ADR di [adr/](adr/), dan pertanyaan terbuka di [catatan.md](catatan.md).
 - Fitur penguncian stok wajib punya *concurrency test*.

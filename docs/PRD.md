@@ -1,6 +1,6 @@
 # MAUSEWABOOTH
 
-Versi 1.0 · 3 Desember 2026 · Draf awal. Struktur mengikuti `docs reference/PRD.md` (Colab POS). Isi bersumber dari [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md), [db-schema.md](db-schema.md), [catatan.md](catatan.md), [ADR-001](adr/ADR-001-arsitektur.md), dan [DESIGN-landing-page.md](DESIGN-landing-page.md).
+Versi 1.1 · 8 Desember 2026 · Perubahan terakhir: OI-12 diputuskan (jadwal pengembangan mengikuti PRD, 1–30 Desember 2026) dan rujukan ke [TASKS.md](TASKS.md). Isi bersumber dari [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md), [db-schema.md](db-schema.md), [catatan.md](catatan.md), [ADR-001](adr/ADR-001-arsitektur.md), dan [DESIGN-landing-page.md](DESIGN-landing-page.md). Pemecahan task ada di [TASKS.md](TASKS.md). Riwayat versi ada di [bagian 12](#12-riwayat-versi).
 
 > **Ringkasan Eksekutif**
 > MAUSEWABOOTH adalah sistem informasi penyewaan *booth* dan *backdrop* berbasis web dengan konsep *self-service* (B2C) untuk usaha MAU SEWA BOOTH. Penyewa melihat katalog, mengecek ketersediaan unit lewat kalender, memesan, membayar lunas lewat transfer bank manual, dan mengunggah bukti transfer tanpa chat WhatsApp. Admin/Owner memvalidasi pesanan dan pembayaran. Saat pesanan disetujui, sistem mengunci stok per tanggal lalu menerbitkan invoice dan surat jalan (PDF) secara otomatis. Tim logistik tidak punya akun dan hanya menerima surat jalan.
@@ -319,7 +319,7 @@ users (admin) 1—N financial_reports
 | OI-09 | Reset password yang lupa | Open | Fitur bawaan Fortify perlu dikonfigurasi, tetapi belum ada di proposal. |
 | OI-10 | Paket PDF dan Excel final dan kompatibilitasnya dengan versi Laravel | Open | Kandidat: `barryvdh/laravel-dompdf` dan `maatwebsite/excel`. |
 | OI-11 | Siapa yang menandai `completed` dan bagaimana teardown dilaporkan logistik | Open | Asumsi FR-16: Admin/Owner menandai manual setelah laporan dari logistik. |
-| OI-12 | Jadwal proposal (4 bulan) berbeda dengan timeline pengembangan MVP 1–30 Desember | Open | PRD ini memakai timeline Desember. Proposal perlu disinkronkan. |
+| OI-12 | Jadwal proposal (4 bulan) berbeda dengan timeline pengembangan MVP 1–30 Desember | Resolved (8 Des) | Diputuskan pengguna: jadwal mengikuti PRD (1–30 Desember 2026). `TASKS.md` memakai jadwal ini. Proposal tidak diubah dan perbedaannya dicatat di sini. |
 
 ## 10. Out of Scope / Future Work
 
@@ -350,3 +350,10 @@ Periode 1–30 Desember 2026. Hari kerja tiap tahap disesuaikan dengan tingkat k
 | 9 | Perbaikan temuan, laporan akhir, dan manual operasional. Code freeze 30 Des | 29–30 Des | Mudah | Semua | Semua anggota |
 
 > **Catatan:** tahap 4 sengaja dikerjakan lebih awal karena penguncian stok adalah risiko teknis terbesar (ADR-001). Bila tahap 4 mundur, FR-20 (P2) dan FR-22 (ekspor PDF) menjadi kandidat untuk ditunda.
+
+Pemecahan tahap ini menjadi task, workstream (W0, W1, W2), dan dependensi ada di [TASKS.md](TASKS.md). Penanggung jawab per task diisi di GitHub Issues/Projects, bukan di dokumen.
+
+## 12. Riwayat Versi
+
+- Versi 1.1 · 8 Desember 2026: OI-12 diputuskan (jadwal pengembangan mengikuti PRD, 1–30 Desember 2026); rujukan ke [TASKS.md](TASKS.md) di header dan bagian 11; header tidak lagi merujuk dokumen acuan proyek lain; bagian Riwayat Versi ditambahkan.
+- Versi 1.0 · 3 Desember 2026: draf awal, disusun dari proposal PPL (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [db-schema.md](db-schema.md), [catatan.md](catatan.md), dan [ADR-001](adr/ADR-001-arsitektur.md).

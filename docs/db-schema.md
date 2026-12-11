@@ -1,6 +1,6 @@
 # Database Schema — MAUSEWABOOTH
 
-Versi 0.3 (draf) · 3 Desember 2026 · Acuan: [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md) (F01–F06, NFT01–NFT04, NFQ01–NFQ04), file diagram `UML` (ERD, Use Case UC01–UC15, Activity 2, Sequence, Class), format mengikuti `docs reference/db-schema.md`. Temuan dan asumsi yang perlu dibahas ada di [catatan.md](catatan.md). Riwayat perubahan ada di bagian 6.
+Versi 0.4 (draf) · 9 Desember 2026 · Acuan: [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md) (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [PRD.md](PRD.md) v1.1, file diagram `UML` (ERD, Use Case UC01–UC15, Activity 2, Sequence, Class). Dokumen ini disiapkan sebagai baseline migrasi (SETUP-05) dan naik ke v1.0 setelah disetujui tim (SETUP-09). Temuan dan asumsi yang perlu dibahas ada di [catatan.md](catatan.md). Riwayat perubahan ada di bagian 6.
 
 ## 1. Deskripsi Singkat Project
 
@@ -289,7 +289,7 @@ Dirinci di [catatan.md](catatan.md). Ringkasan:
 | OI-02 | Selesai | Laravel (starter kit React) + MySQL 8 |
 | OI-03 | Selesai | Kunci stok memakai rentang `setup_date`–`teardown_date` |
 | OI-04 | Terbuka | Penugasan logistik di surat jalan |
-| G-01 – G-09 | Dicatat | Perbedaan antara UML dan skema ini |
+| G-01 – G-10 | Dicatat | Perbedaan antara UML dan skema ini |
 
 ## 6. Riwayat Perubahan
 
@@ -300,3 +300,4 @@ Setiap perubahan skema setelah v1.0 wajib menambah satu baris di tabel ini, bers
 | 0.1 | 2 Des 2026 | Draf awal dari UML: 12 tabel aplikasi. Alur pembayaran mengikuti Activity 2 | Semua | File `UML`, [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md) |
 | 0.2 | 3 Des 2026 | Akun digabung ke `users` dengan kolom `role` (tabel `admins` dihapus). Tipe data disesuaikan ke MySQL 8. Format nomor dokumen ditetapkan. Total 11 tabel aplikasi | `users`, `orders`, `financial_reports`, semua tabel (tipe UNSIGNED) | [catatan.md](catatan.md) |
 | 0.3 | 3 Des 2026 | Keputusan OI-03: `stock_locks` mengunci `setup_date` sampai `teardown_date`. Struktur tabel tidak berubah, hanya rentang yang diisi | `stock_locks` | [catatan.md](catatan.md) |
+| 0.4 | 9 Des 2026 | Penyelarasan dokumen: struktur 11 tabel tidak berubah dari 0.3. Acuan diselaraskan ke PRD v1.1; format tidak lagi merujuk dokumen acuan proyek lain. Naik ke v1.0 setelah disetujui tim (SETUP-09). Perubahan skema setelah v1.0 wajib menambah baris di tabel ini | Semua (tanpa perubahan struktur) | [PRD.md](PRD.md) v1.1, [TASKS.md](TASKS.md) (SETUP-05, SETUP-09) |
