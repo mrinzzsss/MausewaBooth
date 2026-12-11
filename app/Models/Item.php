@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use Database\Factories\ItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -23,6 +26,20 @@ use Illuminate\Support\Carbon;
 #[Fillable(['category_id', 'name', 'description', 'price_per_day', 'total_stock', 'photo_path', 'is_active'])]
 class Item extends Model
 {
+    /** @use HasFactory<ItemFactory> */
+    use HasFactory;
+
+    /**
+     * Scope query to only active items visible in the public catalog (FR-04, FR-05).
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('is_active', true);
+    }
+
     /**
      * @return array<string, string>
      */
