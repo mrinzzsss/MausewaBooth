@@ -30,7 +30,7 @@ Misalnya task **FR-14 (setujui pesanan dan kunci stok)**:
 3. `db-schema.md`: lihat tabel `orders` dan `stock_locks` beserta index-nya.
 4. `adr/ADR-001-arsitektur.md`: baca bagian penguncian stok.
 5. `AGENTS.md`: ikuti aturan (stok hanya ditulis lewat `StockLockService`, wajib concurrency test).
-6. `catatan.md`: cek keputusan yang sudah diambil (misalnya OI-03: kunci dari `setup_date` sampai `teardown_date`).
+6. `catatan.md`: cek keputusan yang sudah diambil (misalnya `DB-OI-03`: kunci dari `setup_date` sampai `teardown_date`).
 
 ## 2. Alur satu task (ringkas)
 

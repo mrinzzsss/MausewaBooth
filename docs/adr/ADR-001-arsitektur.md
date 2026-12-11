@@ -3,7 +3,7 @@
 - **Status:** Accepted (11 Desember 2026)
 - **Tanggal:** 3 Desember 2026
 - **Pengambil keputusan:** Tim PPL MAUSEWABOOTH (Agen Mossad)
-- **Terkait:** [PPL - Agen Mossad.md](../PPL%20-%20Agen%20Mossad.md) (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [db-schema.md](../db-schema.md), [catatan.md](../catatan.md) (OI-02, OI-03), [PRD.md](../PRD.md) (OI-02, OI-03, OI-04, OI-10)
+- **Terkait:** [PPL - Agen Mossad.md](../PPL%20-%20Agen%20Mossad.md) (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [db-schema.md](../db-schema.md), [catatan.md](../catatan.md) (DB-OI-02, DB-OI-03), [PRD.md](../PRD.md) (OI-01, OI-02, OI-03, OI-04, OI-10)
 
 ## Konteks
 
@@ -38,7 +38,7 @@ Versi pasti ditentukan saat setup proyek dan dicatat di README.
 ### 2. Penguncian stok anti *double booking*
 
 - Stok **tidak** dikunci saat checkout. Penguncian terjadi saat Admin/Owner menyetujui pesanan (F04), lewat tabel `stock_locks`.
-- Rentang yang dikunci adalah `setup_date` sampai `teardown_date` (OI-03, pilihan B), karena unit masih terpasang di lokasi sampai dibongkar. Harga tetap dihitung dari `start_date` sampai `end_date`.
+- Rentang yang dikunci adalah `setup_date` sampai `teardown_date` (`DB-OI-03` pilihan B di [catatan.md](../catatan.md)), karena unit masih terpasang di lokasi sampai dibongkar. Harga tetap dihitung dari `start_date` sampai `end_date`.
 - Penguncian dilakukan di dalam `DB::transaction()`. Baris `items` yang dipesan dikunci dengan `lockForUpdate()`, diurutkan menurut `id` agar tidak *deadlock*. Setelah itu sisa stok per tanggal dihitung ulang dan baris `stock_locks` disisipkan.
 - Baris `items` yang dikunci, bukan baris `stock_locks`, karena tanggal yang belum punya baris kunci tidak bisa dikunci.
 - Logika ini berada di satu service (`StockLockService`) dan tidak boleh diduplikasi di controller.
@@ -109,10 +109,10 @@ Ditolak. Logika penguncian stok yang harus atomik akan tersebar di database func
 
 ## Belum diputuskan
 
-- Lokasi hosting staging dan produksi (VPS atau hosting PHP). Vercel tidak cocok untuk Laravel, dan proposal perlu dikoreksi (OI-02 di PRD).
-- Paket PDF dan Excel final, setelah dicek kompatibilitasnya dengan versi Laravel yang dipakai (OI-10).
-- Penugasan logistik di surat jalan (OI-04).
-- Kebijakan backup database dan berkas bukti transfer (OI-03).
+- Lokasi hosting staging dan produksi (VPS atau hosting PHP). Vercel tidak cocok untuk Laravel, dan proposal perlu dikoreksi (OI-02 di PRD). **Ditangguhkan/opsional (11 Des 2026):** selama aplikasi dipakai lewat localhost jaringan (LAN), hosting belum diperlukan dan tidak menahan `SETUP-02` (lihat [catatan.md](../catatan.md) K-01).
+- Paket PDF dan Excel final, setelah dicek kompatibilitasnya dengan Laravel 13 yang dipakai (`OI-10` di PRD; alternatif `phpoffice/phpspreadsheet` bila `maatwebsite/excel` belum mendukung Laravel 13, lihat [catatan.md](../catatan.md) K-05).
+- Penugasan logistik di surat jalan (OI-04 di PRD; asumsi sementara pilihan A: `logistics_crew_id` boleh kosong).
+- Kebijakan backup database dan berkas bukti transfer (OI-03 di PRD). **Ditangguhkan/opsional (11 Des 2026)** bersamaan OI-02 selama memakai localhost jaringan (LAN) dan tidak menahan `SETUP-02` (lihat [catatan.md](../catatan.md) K-02).
 - Font final dan token desain di kode. Palet warna sudah terpilih (Opsi A "Bold Event", lihat [DESIGN-landing-page.md](../DESIGN-landing-page.md)); token CSS ditetapkan di SETUP-04 pada [TASKS.md](../TASKS.md).
 
 ## Referensi

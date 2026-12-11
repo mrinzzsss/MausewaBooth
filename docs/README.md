@@ -6,7 +6,7 @@ Penyewa mengecek ketersediaan unit lewat kalender, memesan, dan mengunggah bukti
 
 ## Status proyek
 
-Proyek masih di tahap perancangan. Yang sudah ada: proposal PPL, [PRD](PRD.md), rencana task ([TASKS.md](TASKS.md)), skema database ([db-schema.md](db-schema.md)), [ADR-001](adr/ADR-001-arsitektur.md), aturan kontribusi ([CONTRIBUTING.md](CONTRIBUTING.md)), aturan untuk AI agent ([AGENTS.md](AGENTS.md)), diagram UML, mockup, dan prototipe landing page. Kode aplikasi Laravel **belum dibuat**, dan modul katalog, pemesanan, pembayaran, serta laporan belum diimplementasikan.
+Tahap perancangan dokumen sudah selesai dan proyek masuk tahap setup awal (W0). Yang sudah ada: proposal PPL, [PRD](PRD.md) v1.2, rencana task ([TASKS.md](TASKS.md) v1.2), skema database ([db-schema.md](db-schema.md) v1.0, disetujui), [ADR-001](adr/ADR-001-arsitektur.md) dan [ADR-002](adr/ADR-002-file-bersama-per-modul.md) (Accepted), aturan kontribusi ([CONTRIBUTING.md](CONTRIBUTING.md)), aturan untuk AI agent ([AGENTS.md](AGENTS.md)), diagram UML, mockup, prototipe landing page, serta inisialisasi starter kit React resmi Laravel (`SETUP-02`). Pemangkasan starter kit (`SETUP-03`), migrasi 11 tabel (`SETUP-05`), dan modul katalog, pemesanan, pembayaran, validasi, serta laporan **belum diimplementasikan**.
 
 Dokumen perencanaan menjadi acuan kebenaran, dan kode menyusul. Jadwal pengembangan: **1–30 Desember 2026**, code freeze 30 Desember (rincian di [PRD bagian 11](PRD.md#11-timeline) dan [TASKS.md](TASKS.md)).
 
@@ -21,7 +21,7 @@ Pola kerja manual ini menimbulkan lima kendala:
 | Beban kerja terpusat di Owner, respons lambat | Calon penyewa pindah ke vendor lain |
 | Risiko *double booking* karena jadwal dicek manual | Jadwal bentrok, reputasi usaha turun |
 | Data pelanggan, bukti transfer, dan tagihan tercecer di chat | Sulit dilacak, waktu habis untuk administrasi |
-| Invoice dan surat jalan manual rawan salah ketik | Selisih pencatatan DP/pelunasan dengan mutasi rekening |
+| Invoice dan surat jalan manual rawan salah ketik | Selisih pencatatan pembayaran dengan mutasi rekening |
 | Rekap laporan keuangan dikumpulkan satu per satu | Evaluasi bisnis bias dan tidak berbasis data |
 
 MAUSEWABOOTH dibuat untuk mengatasi kendala itu. Uraian lengkap ada di [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md).
@@ -93,17 +93,17 @@ Alasan setiap pilihan, alternatif yang ditolak, dan risikonya ada di [ADR-001](a
 
 | Lapisan | Pilihan |
 | --- | --- |
-| Backend | Laravel (monolith), PHP 8.3 |
-| Frontend | Inertia + React + TypeScript, Tailwind, shadcn/ui |
-| Autentikasi | Laravel Fortify (login email, registrasi publik untuk penyewa) |
+| Backend | Laravel 13 (monolith), PHP 8.3+ |
+| Frontend | Inertia 3 + React 19 + TypeScript 5.7, Tailwind CSS 4, shadcn/ui, Wayfinder |
+| Autentikasi | Laravel Fortify 1.45 (login email, registrasi publik untuk penyewa) |
 | Otorisasi | Kolom `users.role` (`tenant`, `admin`) + Gate/Policy |
 | Database | MySQL 8 (InnoDB, utf8mb4) |
-| Testing | Pest |
-| PDF | `barryvdh/laravel-dompdf` (invoice dan surat jalan) |
-| Export laporan | `maatwebsite/excel` (dipastikan kompatibel saat task laporan dikerjakan) |
-| Build | Vite |
+| Testing & kualitas | Pest 4, Laravel Pint, Larastan (PHPStan) |
+| PDF | `barryvdh/laravel-dompdf` (invoice dan surat jalan; konfirmasi final di K-05) |
+| Export laporan | `maatwebsite/excel` (alternatif `phpoffice/phpspreadsheet` bila belum mendukung Laravel 13; lihat K-05) |
+| Build | Vite+ (`vp`) |
 | Zona waktu | `Asia/Jakarta` |
-| Deployment | VPS atau hosting PHP yang mendukung cron. Vercel kurang cocok untuk Laravel |
+| Deployment | Localhost jaringan (LAN) untuk kebutuhan saat ini; opsi VPS atau hosting PHP ber-cron bila nanti dipindah (K-01 di [catatan.md](catatan.md)) |
 
 Ringkasan pola arsitektur:
 
@@ -115,18 +115,19 @@ Ringkasan pola arsitektur:
 
 ## Memulai
 
-Prasyarat: PHP 8.3+, Composer, Node 22+, dan MySQL 8. Repo aplikasi belum dibuat. Langkah awalnya (urutan dan acceptance rinci ada di task SETUP-01 sampai SETUP-10 di [TASKS.md](TASKS.md)):
+Prasyarat: PHP 8.3+, Composer, Node 22+, dan MySQL 8. Starter kit React resmi Laravel sudah terpasang (`SETUP-02`); langkah setup dan implementasi rinci ada di `SETUP-01` sampai `SETUP-10` di [TASKS.md](TASKS.md):
 
-1. Buat proyek dari starter kit React resmi Laravel.
-2. Atur `.env`: `DB_CONNECTION=mysql`, `DB_DATABASE=mausewabooth`, `APP_TIMEZONE=Asia/Jakarta`, `APP_LOCALE=id`.
-3. Pangkas starter kit sesuai poin 3 di [ADR-001](adr/ADR-001-arsitektur.md): matikan 2FA dan verifikasi email, hapus halaman contoh, pertahankan registrasi untuk penyewa.
-4. Buat migrasi sesuai [db-schema.md](db-schema.md), lalu seeder untuk akun Admin/Owner dan data barang awal.
-5. Pindahkan [mockup](../mockup/) dan [landing page](../landing-page/) ke halaman Inertia + komponen React.
+1. Jalankan `composer setup` (install dependensi, salin `.env`, generate key, migrasi, `npm install`, dan build) lalu pastikan `.env` mengarah ke MySQL 8 (`DB_CONNECTION=mysql`, `DB_DATABASE=mausewabooth`, `APP_TIMEZONE=Asia/Jakarta`, `APP_LOCALE=id`).
+2. Pangkas starter kit sesuai poin 3 di [ADR-001](adr/ADR-001-arsitektur.md) (`SETUP-03`): matikan 2FA, passkeys, dan verifikasi email, hapus halaman contoh, pertahankan registrasi untuk penyewa.
+3. Buat migrasi sesuai [db-schema.md](db-schema.md) v1.0 (`SETUP-05`), lalu seeder untuk akun Admin/Owner dan data barang awal (`SETUP-06`).
+4. Pindahkan [mockup](../mockup/) dan [landing page](../landing-page/) ke halaman Inertia + komponen React (`SETUP-04` dan modul terkait).
 
-Perintah yang akan sering dipakai setelah proyek dibuat (mengikuti starter kit Laravel, dicek ulang saat setup):
+Perintah yang sering dipakai (selengkapnya di [AGENTS.md](AGENTS.md)):
 
 ```bash
+composer setup             # setup awal lokal sekaligus
 composer run dev           # server, queue, dan Vite sekaligus
+composer ci:check          # cek lint/tipe frontend, Pint, PHPStan, dan Pest sekaligus
 php artisan test           # test Pest
 php artisan migrate        # migrasi (tambahkan --seed bila seeder sudah ada)
 php artisan schedule:work  # scheduler (pesanan kedaluwarsa) di lokal

@@ -8,7 +8,7 @@ MAUSEWABOOTH adalah sistem informasi penyewaan *booth* dan *backdrop* berbasis w
 
 ## 2. Konvensi Tabel
 
-Stack: Laravel (starter kit React resmi) + MySQL 8, InnoDB, utf8mb4. Lihat OI-02 di [catatan.md](catatan.md).
+Stack: Laravel (starter kit React resmi) + MySQL 8, InnoDB, utf8mb4. Lihat `DB-OI-02` di [catatan.md](catatan.md) (setara `OI-01` di [PRD.md](PRD.md)).
 
 - **Nama tabel:** bahasa Inggris, `snake_case`, jamak (`orders`, `order_items`).
 - **Primary key:** `id` BIGINT UNSIGNED auto-increment.
@@ -160,7 +160,7 @@ Kalender stok. Satu baris = jumlah unit satu barang yang terkunci oleh satu pesa
 - Index: (`item_id`, `lock_date`) untuk cek ketersediaan (NFQ01).
 - Rumus ketersediaan: `sisa = items.total_stock − SUM(locked_qty)` per tanggal; barang tersedia bila `sisa ≥ qty` untuk **setiap** tanggal dalam rentang.
 - Mekanisme anti *double booking* (NFQ03): di dalam `DB::transaction()`, baris `items` yang dipesan dikunci dengan `lockForUpdate()` (diurutkan berdasarkan `id` agar tidak *deadlock*), lalu sisa stok dihitung ulang dan baris `stock_locks` disisipkan. Mengunci baris `items` dipakai karena tanggal yang belum punya baris `stock_locks` tidak bisa dikunci.
-- Rentang tanggal yang dikunci: `setup_date` sampai `teardown_date` (keputusan OI-03, pilihan B), agar unit tidak bisa dipesan selama masih terpasang di lokasi. Harga tetap dihitung dari `start_date` sampai `end_date` (`rental_days`). Cek ketersediaan saat checkout juga memakai rentang `setup_date`–`teardown_date`.
+- Rentang tanggal yang dikunci: `setup_date` sampai `teardown_date` (keputusan `DB-OI-03` pilihan B di [catatan.md](catatan.md)), agar unit tidak bisa dipesan selama masih terpasang di lokasi. Harga tetap dihitung dari `start_date` sampai `end_date` (`rental_days`). Cek ketersediaan saat checkout juga memakai rentang `setup_date`–`teardown_date`.
 
 ### Tabel: `payments` (mendukung F02, F04, UC05, UC10)
 
@@ -219,7 +219,7 @@ Surat jalan / surat tugas untuk tim logistik. Dibuat otomatis saat pesanan diset
 |---|---|---|---|
 | id | BIGINT UNSIGNED | PK, auto-increment | |
 | order_id | BIGINT UNSIGNED | FK → orders.id, NOT NULL, UNIQUE, restrict on delete | Satu pesanan maksimal satu surat jalan |
-| logistics_crew_id | BIGINT UNSIGNED | FK → logistics_crews.id, NULL, restrict on delete | Tim penerima. NULL sampai ditugaskan (OI-04) |
+| logistics_crew_id | BIGINT UNSIGNED | FK → logistics_crews.id, NULL, restrict on delete | Tim penerima. NULL sampai ditugaskan (`DB-OI-04` / `PRD OI-04`) |
 | note_number | VARCHAR(30) | NOT NULL, UNIQUE | Format `SJ-YYMMDD-NNN` |
 | setup_date | DATE | NOT NULL | Salinan `orders.setup_date` |
 | teardown_date | DATE | NOT NULL | Salinan `orders.teardown_date` |
@@ -281,14 +281,14 @@ erDiagram
 
 ## 5. Catatan / Gap terhadap UML
 
-Dirinci di [catatan.md](catatan.md). Ringkasan:
+Dirinci di [catatan.md](catatan.md). Prefiks `DB-OI-` dipakai untuk isu perancangan database (sebelumnya tertulis `OI-01`–`OI-04`) agar tidak bentrok dengan `OI-01`–`OI-12` di [PRD.md](PRD.md). Ringkasan:
 
 | ID | Status | Topik |
 | --- | --- | --- |
-| OI-01 | Selesai | Satu tabel `users` dengan kolom `role` |
-| OI-02 | Selesai | Laravel (starter kit React) + MySQL 8 |
-| OI-03 | Selesai | Kunci stok memakai rentang `setup_date`–`teardown_date` |
-| OI-04 | Terbuka | Penugasan logistik di surat jalan |
+| DB-OI-01 | Selesai | Satu tabel `users` dengan kolom `role` |
+| DB-OI-02 | Selesai | Laravel (starter kit React) + MySQL 8 *(setara PRD OI-01)* |
+| DB-OI-03 | Selesai | Kunci stok memakai rentang `setup_date`–`teardown_date` |
+| DB-OI-04 | Terbuka | Penugasan logistik di surat jalan *(setara PRD OI-04)* |
 | G-01 – G-10 | Dicatat | Perbedaan antara UML dan skema ini |
 
 ## 6. Riwayat Perubahan
@@ -299,6 +299,6 @@ Setiap perubahan skema setelah v1.0 wajib menambah satu baris di tabel ini, bers
 | --- | --- | --- | --- | --- |
 | 0.1 | 2 Des 2026 | Draf awal dari UML: 12 tabel aplikasi. Alur pembayaran mengikuti Activity 2 | Semua | File `UML`, [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md) |
 | 0.2 | 3 Des 2026 | Akun digabung ke `users` dengan kolom `role` (tabel `admins` dihapus). Tipe data disesuaikan ke MySQL 8. Format nomor dokumen ditetapkan. Total 11 tabel aplikasi | `users`, `orders`, `financial_reports`, semua tabel (tipe UNSIGNED) | [catatan.md](catatan.md) |
-| 0.3 | 3 Des 2026 | Keputusan OI-03: `stock_locks` mengunci `setup_date` sampai `teardown_date`. Struktur tabel tidak berubah, hanya rentang yang diisi | `stock_locks` | [catatan.md](catatan.md) |
+| 0.3 | 3 Des 2026 | Keputusan `DB-OI-03` (sebelumnya `OI-03`): `stock_locks` mengunci `setup_date` sampai `teardown_date`. Struktur tabel tidak berubah, hanya rentang yang diisi | `stock_locks` | [catatan.md](catatan.md) |
 | 0.4 | 9 Des 2026 | Penyelarasan dokumen: struktur 11 tabel tidak berubah dari 0.3. Acuan diselaraskan ke PRD v1.1; format tidak lagi merujuk dokumen acuan proyek lain. Naik ke v1.0 setelah disetujui tim (SETUP-09). Perubahan skema setelah v1.0 wajib menambah baris di tabel ini | Semua (tanpa perubahan struktur) | [PRD.md](PRD.md) v1.1, [TASKS.md](TASKS.md) (SETUP-05, SETUP-09) |
 | 1.0 | 11 Des 2026 | Disetujui tim sebagai baseline migrasi (SETUP-09, K-03). Struktur 11 tabel tidak berubah dari 0.4 | Semua (tanpa perubahan struktur) | [catatan.md](catatan.md) (K-03), [TASKS.md](TASKS.md) (SETUP-09) |

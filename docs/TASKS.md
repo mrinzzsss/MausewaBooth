@@ -107,7 +107,7 @@ Semua task W0 memblokir tim. Prioritas P0.
   - Depends on: SETUP-01
 
 - [ ] **SETUP-09** — Finalisasi db-schema.md (Module: Database)
-  - Acceptance: semua tabel MVP terdefinisi beserta kolom, tipe, index, dan relasi; keputusan di `catatan.md` (OI-03, OI-04, G-01 sampai G-10) sudah tercermin; versi dokumen naik ke 1.0 dan disepakati tim sebelum migrasi dibuat.
+  - Acceptance: semua tabel MVP terdefinisi beserta kolom, tipe, index, dan relasi; keputusan di `catatan.md` (`DB-OI-03`, `DB-OI-04`, G-01 sampai G-10) sudah tercermin; versi dokumen naik ke 1.0 dan disepakati tim sebelum migrasi dibuat.
   - Depends on: PRD.md bagian 7
 
 - [ ] **SETUP-10** — Fitur contoh sebagai pola acuan: Kelola Kategori (Module: Katalog) · FR-04

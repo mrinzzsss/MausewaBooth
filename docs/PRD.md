@@ -1,6 +1,6 @@
 # MAUSEWABOOTH
 
-Versi 1.1 · 8 Desember 2026 · Perubahan terakhir: OI-12 diputuskan (jadwal pengembangan mengikuti PRD, 1–30 Desember 2026) dan rujukan ke [TASKS.md](TASKS.md). Isi bersumber dari [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md), [db-schema.md](db-schema.md), [catatan.md](catatan.md), [ADR-001](adr/ADR-001-arsitektur.md), dan [DESIGN-landing-page.md](DESIGN-landing-page.md). Pemecahan task ada di [TASKS.md](TASKS.md). Riwayat versi ada di [bagian 12](#12-riwayat-versi).
+Versi 1.2 · 11 Desember 2026 · Perubahan terakhir: sinkronisasi status Open Issues bagian 9 (`OI-01`, `OI-02`, `OI-03`, `OI-09`, `OI-10`) serta NFR-03/NFR-04 dengan keputusan 11 Desember 2026 di [catatan.md](catatan.md) dan status Accepted [ADR-001](adr/ADR-001-arsitektur.md) & [ADR-002](adr/ADR-002-file-bersama-per-modul.md). Isi bersumber dari [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md), [db-schema.md](db-schema.md), [catatan.md](catatan.md), [ADR-001](adr/ADR-001-arsitektur.md), [ADR-002](adr/ADR-002-file-bersama-per-modul.md), dan [DESIGN-landing-page.md](DESIGN-landing-page.md). Pemecahan task ada di [TASKS.md](TASKS.md). Riwayat versi ada di [bagian 12](#12-riwayat-versi).
 
 > **Ringkasan Eksekutif**
 > MAUSEWABOOTH adalah sistem informasi penyewaan *booth* dan *backdrop* berbasis web dengan konsep *self-service* (B2C) untuk usaha MAU SEWA BOOTH. Penyewa melihat katalog, mengecek ketersediaan unit lewat kalender, memesan, membayar lunas lewat transfer bank manual, dan mengunggah bukti transfer tanpa chat WhatsApp. Admin/Owner memvalidasi pesanan dan pembayaran. Saat pesanan disetujui, sistem mengunci stok per tanggal lalu menerbitkan invoice dan surat jalan (PDF) secara otomatis. Tim logistik tidak punya akun dan hanya menerima surat jalan.
@@ -71,7 +71,7 @@ Hal berikut eksplisit TIDAK dikerjakan di versi ini:
 Pembayaran dilakukan lunas saat checkout lewat transfer bank. Penyewa mengunggah bukti transfer. Owner mencocokkan mutasi rekening sebelum menyetujui pesanan.
 
 ### BR-02 — Stok dikunci saat disetujui
-Stok tidak dikunci saat checkout. Penguncian terjadi saat Admin/Owner menyetujui pesanan, untuk rentang `setup_date` sampai `teardown_date` (keputusan OI-03 pilihan B di catatan.md).
+Stok tidak dikunci saat checkout. Penguncian terjadi saat Admin/Owner menyetujui pesanan, untuk rentang `setup_date` sampai `teardown_date` (keputusan `DB-OI-03` pilihan B di [catatan.md](catatan.md)).
 
 ### BR-03 — Harga dihitung dari tanggal sewa
 Harga dihitung dari `start_date` sampai `end_date` (`rental_days = end_date − start_date + 1`). Tanggal setup dan teardown tidak menambah biaya.
@@ -230,10 +230,10 @@ Halaman penyewa nyaman di smartphone (tanpa scroll horizontal pada lebar 360 px)
 Aplikasi berjalan di Chrome, Safari, Firefox, dan Edge versi terbaru.
 
 ### NFR-03 — Hosting (NFT03)
-Aplikasi di-host pada server yang dapat diakses publik 24/7 dan mendukung cron untuk scheduler. Lokasi hosting belum diputuskan (OI-02).
+Aplikasi di-host pada server yang dapat diakses publik 24/7 dan mendukung cron untuk scheduler. Lokasi hosting belum diputuskan (OI-02; per 11 Desember 2026 ditangguhkan/opsional selama aplikasi dijalankan di localhost jaringan/LAN, lihat [catatan.md](catatan.md) K-01).
 
 ### NFR-04 — Backup (NFT04)
-Database dan berkas bukti transfer dicadangkan berkala dan dapat dipulihkan. Kebijakan frekuensi dan retensi belum diputuskan (OI-03).
+Database dan berkas bukti transfer dicadangkan berkala dan dapat dipulihkan. Kebijakan frekuensi dan retensi belum diputuskan (OI-03; per 11 Desember 2026 ditangguhkan/opsional bersamaan OI-02 selama memakai localhost jaringan/LAN, lihat [catatan.md](catatan.md) K-02).
 
 ### NFR-05 — Performa ketersediaan (NFQ01)
 Pengecekan ketersediaan stok pada tanggal tertentu merespons maksimal 2–3 detik.
@@ -308,16 +308,16 @@ users (admin) 1—N financial_reports
 
 | ID | Pertanyaan/Isu | Status | Catatan |
 | --- | --- | --- | --- |
-| OI-01 | Tech stack dan arsitektur | Resolved (3 Des) | Laravel + Inertia React + MySQL 8. Lihat [ADR-001](adr/ADR-001-arsitektur.md), status ADR masih Proposed. |
-| OI-02 | Lokasi hosting staging dan produksi (VPS atau hosting PHP dengan cron) | Open | Proposal menyebut Vercel/Railway, padahal Vercel kurang cocok untuk Laravel. Proposal perlu dikoreksi. |
-| OI-03 | Kebijakan backup database dan bukti transfer | Open | Menentukan cara memenuhi NFR-04. |
-| OI-04 | Penugasan logistik di surat jalan | Open | Asumsi pilihan A: `logistics_crew_id` boleh kosong (catatan.md OI-04). Menentukan FR-20. |
+| OI-01 | Tech stack dan arsitektur | Resolved (3 Des) | Laravel + Inertia React + MySQL 8. Lihat [ADR-001](adr/ADR-001-arsitektur.md) (Accepted, 11 Des 2026) dan [ADR-002](adr/ADR-002-file-bersama-per-modul.md) (Accepted, 11 Des 2026). |
+| OI-02 | Lokasi hosting staging dan produksi (VPS atau hosting PHP dengan cron) | Open (Ditangguhkan / Opsional, 11 Des) | Proposal menyebut Vercel/Railway, padahal Vercel kurang cocok untuk Laravel. Per 11 Des 2026 dibiarkan menggantung/opsional selama memakai localhost jaringan (LAN); tidak menahan `SETUP-02` (`SETUP-07` dan `deploy.yml` ikut opsional). Lihat [catatan.md](catatan.md) (K-01). |
+| OI-03 | Kebijakan backup database dan bukti transfer | Open (Ditangguhkan / Opsional, 11 Des) | Menentukan cara memenuhi NFR-04. Per 11 Des 2026 dibiarkan menggantung/opsional bersamaan OI-02 selama memakai localhost jaringan (LAN); tidak menahan `SETUP-02` (`SETUP-07` ikut opsional). Lihat [catatan.md](catatan.md) (K-02). |
+| OI-04 | Penugasan logistik di surat jalan | Open | Asumsi pilihan A: `logistics_crew_id` boleh kosong ([catatan.md](catatan.md) `DB-OI-04`). Menentukan FR-20. |
 | OI-05 | Finalisasi business rule BR-04 sampai BR-08 | Open | Perlu konfirmasi Owner MAU SEWA BOOTH. |
 | OI-06 | Kebijakan pengembalian dana bila pesanan ditolak atau kedaluwarsa setelah penyewa sudah transfer | Open | Di luar sistem (dilakukan manual oleh Owner), perlu dipastikan dan dicantumkan di SOP. |
 | OI-07 | Pembatalan atau perubahan pesanan yang sudah `approved` (stok sudah terkunci) | Open | Belum ada di proposal, UML, maupun skema. Saat ini tidak didukung. |
 | OI-08 | Cara pembuatan akun Admin/Owner: seeder (README) atau registrasi dilindungi kode otorisasi (catatan Sequence di db-schema.md) | Open | FR-03 memakai seeder sebagai asumsi. |
-| OI-09 | Reset password yang lupa | Open | Fitur bawaan Fortify perlu dikonfigurasi, tetapi belum ada di proposal. |
-| OI-10 | Paket PDF dan Excel final dan kompatibilitasnya dengan versi Laravel | Open | Kandidat: `barryvdh/laravel-dompdf` dan `maatwebsite/excel`. |
+| OI-09 | Reset password yang lupa | Open (On Hold, 11 Des) | Fitur bawaan Fortify belum ada di proposal. Per 11 Des 2026 dicatat **di-hold** dulu sebelum diputuskan apakah dipertahankan atau dipangkas saat `SETUP-03`/`FR-02`. Lihat [catatan.md](catatan.md) (K-11). |
+| OI-10 | Paket PDF dan Excel final dan kompatibilitasnya dengan versi Laravel | Open | Kandidat: `barryvdh/laravel-dompdf` dan `maatwebsite/excel` (alternatif `phpoffice/phpspreadsheet` bila `maatwebsite/excel` belum mendukung Laravel 13). Lihat [catatan.md](catatan.md) (K-05). |
 | OI-11 | Siapa yang menandai `completed` dan bagaimana teardown dilaporkan logistik | Open | Asumsi FR-16: Admin/Owner menandai manual setelah laporan dari logistik. |
 | OI-12 | Jadwal proposal (4 bulan) berbeda dengan timeline pengembangan MVP 1–30 Desember | Resolved (8 Des) | Diputuskan pengguna: jadwal mengikuti PRD (1–30 Desember 2026). `TASKS.md` memakai jadwal ini. Proposal tidak diubah dan perbedaannya dicatat di sini. |
 
@@ -355,5 +355,6 @@ Pemecahan tahap ini menjadi task, workstream (W0, W1, W2), dan dependensi ada di
 
 ## 12. Riwayat Versi
 
+- Versi 1.2 · 11 Desember 2026: sinkronisasi Open Issues bagian 9 (`OI-01` merujuk [ADR-001](adr/ADR-001-arsitektur.md) & [ADR-002](adr/ADR-002-file-bersama-per-modul.md) berstatus Accepted; `OI-02` & `OI-03` ditangguhkan/opsional untuk pemakaian localhost jaringan/LAN beserta catatan pada NFR-03 & NFR-04; `OI-09` berstatus On Hold sebelum `SETUP-03`/`FR-02`; `OI-10` mencatat alternatif `phpoffice/phpspreadsheet` untuk Laravel 13) mengikuti keputusan 11 Desember 2026 di [catatan.md](catatan.md), serta penyelarasan rujukan `DB-OI-03`/`DB-OI-04` agar tidak bentrok dengan `OI-01`–`OI-12` PRD.
 - Versi 1.1 · 8 Desember 2026: OI-12 diputuskan (jadwal pengembangan mengikuti PRD, 1–30 Desember 2026); rujukan ke [TASKS.md](TASKS.md) di header dan bagian 11; header tidak lagi merujuk dokumen acuan proyek lain; bagian Riwayat Versi ditambahkan.
 - Versi 1.0 · 3 Desember 2026: draf awal, disusun dari proposal PPL (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [db-schema.md](db-schema.md), [catatan.md](catatan.md), dan [ADR-001](adr/ADR-001-arsitektur.md).
