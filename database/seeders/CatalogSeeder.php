@@ -4,19 +4,18 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use App\Models\Item;
-use App\Models\LogisticsCrew;
 use Illuminate\Database\Seeder;
 
 class CatalogSeeder extends Seeder
 {
     /**
-     * Seed categories, booth/backdrop items with varied stock, and logistics crews.
+     * Seed categories and booth/backdrop items with varied stock levels.
      */
     public function run(): void
     {
-        $booth = Category::firstOrCreate(['name' => 'Booth']);
-        $backdrop = Category::firstOrCreate(['name' => 'Backdrop']);
-        $accessories = Category::firstOrCreate(['name' => 'Aksesoris Event']);
+        $booth = Category::updateOrCreate(['name' => 'Booth']);
+        $backdrop = Category::updateOrCreate(['name' => 'Backdrop']);
+        $accessories = Category::updateOrCreate(['name' => 'Aksesoris Event']);
 
         $items = [
             [
@@ -78,20 +77,10 @@ class CatalogSeeder extends Seeder
         ];
 
         foreach ($items as $item) {
-            Item::firstOrCreate(
+            Item::updateOrCreate(
                 ['name' => $item['name']],
                 $item,
             );
         }
-
-        LogisticsCrew::firstOrCreate(
-            ['name' => 'Tim Logistik Alpha'],
-            ['phone' => '081311110001'],
-        );
-
-        LogisticsCrew::firstOrCreate(
-            ['name' => 'Tim Logistik Bravo'],
-            ['phone' => '081311110002'],
-        );
     }
 }

@@ -36,8 +36,9 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password',
         ]);
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(route('catalog.index', absolute: false));
+        $this->assertGuest();
+        $response->assertRedirect(route('login', absolute: false));
+        $response->assertSessionHas('status', __('auth.registered'));
 
         $user = User::where('email', 'test@example.com')->firstOrFail();
         $this->assertSame(Role::Tenant, $user->role);
@@ -84,8 +85,9 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password',
         ]);
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(route('catalog.index', absolute: false));
+        $this->assertGuest();
+        $response->assertRedirect(route('login', absolute: false));
+        $response->assertSessionHas('status', __('auth.registered'));
 
         $user = User::where('email', 'sneaky@example.com')->firstOrFail();
         $this->assertSame(Role::Tenant, $user->role);

@@ -1,6 +1,6 @@
 # Tasks — MAUSEWABOOTH
 
-Versi 1.2 · 9 Desember 2026
+Versi 1.4 · 12 Desember 2026
 
 Reference: [PRD.md](PRD.md). Setiap task merujuk ID requirement di sana (FR/NFR/BR). Kalau ID di PRD berubah, update juga di sini. Task yang bergantung pada Open Issue yang masih "Open" di PRD mencantumkan ID-nya (misal "OI-02") di kolom Depends on; bagian yang terdampak dikerjakan setelah isu itu diputuskan. Keputusan teknis ada di [ADR-001](adr/ADR-001-arsitektur.md), keputusan dan asumsi skema di [catatan.md](catatan.md), dan kebutuhan awal di [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md).
 
@@ -84,8 +84,8 @@ Semua task W0 memblokir tim. Prioritas P0.
   - Acceptance: verifikasi email, 2FA, dan Teams tidak aktif; registrasi publik hanya membuat peran `tenant`; halaman welcome dan dashboard contoh terhapus beserta referensi route-nya; halaman ganti password tetap ada; `npm run build` dan `php artisan test` lulus.
   - Depends on: SETUP-02
 
-- [ ] **SETUP-04** — Token desain dan dua layout dasar (Module: UI) · NFR-01
-  - Acceptance: token warna, font, dan radius mengikuti palet "Bold Event" di `DESIGN-landing-page.md`, didefinisikan di satu file, dan menggantikan default shadcn/ui; layout penyewa mobile-first (lebar 360 px tanpa scroll horizontal) dan layout dashboard Admin/Owner untuk PC/laptop tersedia sebagai kerangka kosong.
+- [ ] **SETUP-04** — Token desain dan kerangka layout dasar (Module: UI) · NFR-01
+  - Acceptance: seluruh token warna Light & Dark Mode (monokrom netral), token semantik status (`success`, `warning`, `destructive`, `info`), font (`Plus Jakarta Sans` + `--font-mono`), skala `--text-2xs`, dan radius (`sm`–`2xl`) mengikuti `DESIGN.md` di satu file (`resources/css/app.css`); komponen `Badge` menyediakan 7 varian resmi (`default`, `secondary`, `outline`, `destructive`, `success`, `warning`, `info`); tiga layout resmi tersedia dan adaptif Light/Dark Mode: `tenant-layout.tsx` (publik & penyewa, pola sidebar `variant="inset"` tanpa footer, mobile-first 360 px tanpa scroll horizontal, menu terpisah dari Admin + slot akun/logout & Masuk/Daftar), `app-layout.tsx` (dashboard Admin/Owner dengan `overflow-x-clip` dan `min-w-0`), dan `auth-layout.tsx`. Palet merek "Bold Event" di `docs/DESIGN-landing-page.md` bersifat opsional pasca-MVP.
   - Depends on: SETUP-03
 
 - [ ] **SETUP-05** — Migrasi skema inti, model, dan enum (Module: Database) · NFR-09, NFR-10
@@ -103,7 +103,7 @@ Semua task W0 memblokir tim. Prioritas P0.
   - Catatan: target paling lambat 8 Des agar FR-12 dan unggah bukti transfer bisa dites di server nyata. Bila OI-02 belum diputuskan, mulai dengan staging sementara.
 
 - [ ] **SETUP-08** — Dokumen di repo (Module: Docs)
-  - Acceptance: `docs/PRD.md`, `docs/TASKS.md`, `docs/db-schema.md`, `docs/catatan.md`, `docs/adr/`, `docs/DESIGN-landing-page.md`, `docs/README.md`, `docs/CONTRIBUTING.md`, `docs/AGENTS.md`, dan `docs/LARAVEL-UNTUK-NEXTJS.md` ada di repo; setiap task di file ini sudah menjadi GitHub Issue lewat `scripts/create-issues.mjs`.
+  - Acceptance: `DESIGN.md` (root repo), `docs/PRD.md`, `docs/TASKS.md`, `docs/db-schema.md`, `docs/catatan.md`, `docs/adr/`, `docs/DESIGN-landing-page.md`, `docs/README.md`, `docs/CONTRIBUTING.md`, `docs/AGENTS.md`, dan `docs/LARAVEL-UNTUK-NEXTJS.md` ada di repo; setiap task di file ini sudah menjadi GitHub Issue lewat `scripts/create-issues.mjs`.
   - Depends on: SETUP-01
 
 - [ ] **SETUP-09** — Finalisasi db-schema.md (Module: Database)
@@ -112,17 +112,17 @@ Semua task W0 memblokir tim. Prioritas P0.
 
 - [ ] **SETUP-10** — Fitur contoh sebagai pola acuan: Kelola Kategori (Module: Katalog) · FR-04
   - Acceptance: kategori bisa dibuat, diurutkan, diganti nama, dan dihapus (kategori berisi barang tidak bisa dihapus), selesai dari ujung ke ujung dengan seluruh lapisan yang menjadi pola tim: migrasi, model, Form Request, controller tipis, service, Policy, route per modul, halaman Inertia di layout dashboard, dan test Pest (alur utama + akses ditolak). Setiap file punya komentar singkat (bahasa Inggris) yang menjelaskan perannya dalam pola. Dirujuk dari `docs/LARAVEL-UNTUK-NEXTJS.md`.
-  - Depends on: SETUP-05, SETUP-06, FR-02
+  - Depends on: SETUP-04, SETUP-05, SETUP-06, FR-02
   - Catatan: bagian kategori dari FR-04. Fitur CRUD lain (barang, tim logistik) meniru struktur ini.
 
 - [ ] **FR-01** — Registrasi penyewa (Module: Auth)
-  - Acceptance: pengunjung mengisi nama, email, nomor HP, dan password lalu akun `tenant` terbentuk; email duplikat ditolak; nomor HP wajib; `role` tidak pernah diterima dari input form (ada test).
+  - Acceptance: pengunjung mengisi nama, email, nomor HP, dan password lalu akun `tenant` terbentuk; email duplikat ditolak; nomor HP wajib; `role` tidak pernah diterima dari input form (ada test); setelah mendaftar, pengguna tidak otomatis login melainkan diarahkan kembali ke halaman login dengan pesan status berhasil.
   - Depends on: SETUP-03, SETUP-05
 
 - [ ] **FR-02** — Login dan akses berbasis peran (Module: Auth) · NFR-06
-  - Acceptance: setelah login, penyewa diarahkan ke portal penyewa dan Admin/Owner ke dashboard; penyewa yang membuka halaman dashboard mendapat 403 (diuji dengan test); katalog publik tidak ikut dilindungi middleware autentikasi.
+  - Acceptance: setelah login, penyewa diarahkan ke portal penyewa dan Admin/Owner ke dashboard; penyewa yang membuka halaman dashboard mendapat 403 (diuji dengan test); katalog publik tidak ikut dilindungi middleware autentikasi; pengguna yang login memiliki tombol keluar (logout) termasuk di halaman katalog.
   - Depends on: FR-01
-  - Catatan: reset password (OI-09) belum masuk lingkup sampai diputuskan.
+  - Catatan: reset password (OI-09) belum masuk lingkup sampai diputuskan. Sebelum FR-05 (katalog publik) selesai, route `/` untuk tamu sementara diarahkan ke `/login` (route `/katalog` tetap publik).
 
 - [ ] **FR-03** — Akun Admin/Owner lewat seeder (Module: Auth) · OI-08
   - Acceptance: setelah seeder dijalankan, akun Admin/Owner tersedia dan bisa login; tidak ada jalur registrasi publik yang menghasilkan peran `admin` (ada test).
@@ -282,6 +282,8 @@ Semua task W0 memblokir tim. Prioritas P0.
 
 ## Riwayat versi
 
+- Versi 1.4 · 12 Desember 2026: sinkronisasi W0 dengan `DESIGN.md` (root repo) — acceptance `SETUP-04` diperbarui ke sistem desain monokrom netral Light & Dark Mode, token semantik status, 7 varian `Badge`, dan 3 layout resmi (`tenant-layout.tsx`, `app-layout.tsx`, `auth-layout.tsx`); `SETUP-08` mencantumkan `DESIGN.md`; `SETUP-10` menambahkan ketergantungan pada `SETUP-04`.
+- Versi 1.3 · 11 Desember 2026: pembaruan alur auth W0 — registrasi (`FR-01`) diarahkan kembali ke `/login` dengan pesan status (tidak auto-login), tombol logout tersedia di halaman katalog (`FR-02`), dan route `/` untuk tamu sementara ke `/login` sebelum `FR-05` selesai.
 - Versi 1.2 · 9 Desember 2026: acceptance SETUP-01 dipecah menjadi (a) repo dan branch serta (b) penyesuaian `.github/` (usulan T-05 di `catatan.md`); SETUP-08 memuat `LARAVEL-UNTUK-NEXTJS.md`; SETUP-10 dirujuk dari dokumen itu. Daftar task tidak berubah (44 task).
 - Versi 1.1 · 9 Desember 2026: acceptance SETUP-08 memuat `README.md`, `CONTRIBUTING.md`, dan `AGENTS.md`; paragraf pembuka merujuk ke `CONTRIBUTING.md` dan `AGENTS.md`. Daftar task tidak berubah (44 task).
 - Versi 1.0 · 8 Desember 2026: versi awal, disusun dari PRD v1.0 (FR-01–22, NFR-01–11), `db-schema.md` v0.3, dan timeline Desember di PRD bagian 11. Dua workstream (W1, W2) ditambah W0 setup.

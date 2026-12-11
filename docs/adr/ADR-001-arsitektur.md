@@ -51,7 +51,7 @@ Dilakukan sekali saat setup, sebelum fitur dikerjakan:
 - Pertahankan registrasi publik, karena penyewa mendaftar sendiri.
 - Jangan aktifkan fitur Teams.
 - Hapus halaman contoh yang tidak dipakai. Hapus juga referensi route-nya di komponen React, karena Wayfinder membuat build gagal bila ada route yang dirujuk tapi sudah dihapus.
-- Ganti token desain default shadcn/ui dengan identitas visual MAUSEWABOOTH (lihat [DESIGN-landing-page.md](../DESIGN-landing-page.md)).
+- Terapkan token desain MAUSEWABOOTH sesuai [DESIGN.md](../../DESIGN.md) dan `resources/css/app.css` (default MVP monokrom netral Light & Dark Mode; palet merek di [DESIGN-landing-page.md](../DESIGN-landing-page.md) opsional pasca-MVP).
 - Pisahkan layout: layout publik/penyewa (mobile-first) dan layout dashboard untuk Admin/Owner.
 
 ### 4. Struktur logika bisnis
@@ -113,7 +113,7 @@ Ditolak. Logika penguncian stok yang harus atomik akan tersebar di database func
 - Paket PDF dan Excel final, setelah dicek kompatibilitasnya dengan Laravel 13 yang dipakai (`OI-10` di PRD; alternatif `phpoffice/phpspreadsheet` bila `maatwebsite/excel` belum mendukung Laravel 13, lihat [catatan.md](../catatan.md) K-05).
 - Penugasan logistik di surat jalan (OI-04 di PRD; asumsi sementara pilihan A: `logistics_crew_id` boleh kosong).
 - Kebijakan backup database dan berkas bukti transfer (OI-03 di PRD). **Ditangguhkan/opsional (11 Des 2026)** bersamaan OI-02 selama memakai localhost jaringan (LAN) dan tidak menahan `SETUP-02` (lihat [catatan.md](../catatan.md) K-02).
-- Font final dan token desain di kode. Palet warna sudah terpilih (Opsi A "Bold Event", lihat [DESIGN-landing-page.md](../DESIGN-landing-page.md)); token CSS ditetapkan di SETUP-04 pada [TASKS.md](../TASKS.md).
+- Penerapan token desain di kode (`resources/css/app.css`): spesifikasi sistem desain telah ditetapkan di [DESIGN.md](../../DESIGN.md) (default MVP monokrom netral Light & Dark Mode; palet merek "Bold Event" di [DESIGN-landing-page.md](../DESIGN-landing-page.md) opsional pasca-MVP) dan implementasinya dijadwalkan di `SETUP-04` pada [TASKS.md](../TASKS.md).
 
 ## Referensi
 

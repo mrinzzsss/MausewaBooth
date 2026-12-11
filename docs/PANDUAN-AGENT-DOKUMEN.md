@@ -51,7 +51,7 @@ Yang boleh diadopsi apa adanya: urutan bagian, format tabel, gaya acceptance (Gi
 | `PANDUAN-BUAT-ISSUE-CLI.md`                | Baru (11 Des)           | Cara membuat label, milestone, Open Issue (`OI-xx`), task, dan bug lewat `gh` CLI                                                                                                |
 | `scripts/create-issues.mjs` (di root repo) | Selesai (11 Des)        | Membuat 9 label, 4 milestone, 10 Open Issues (`#1`–`#10`), dan 44 task (`#11`–`#54`) dari `docs/TASKS.md` (idempoten, mendukung `--dry-run`)                                    |
 | `LARAVEL-UNTUK-NEXTJS.md`                  | Selesai (9 Des)         | Contoh kode adalah pola; cocokkan dengan kode nyata setelah SETUP-10                                                                                                             |
-| `DESIGN.md`                                | **Tidak dibuat**        | Keputusan pengguna. Jangan dibuat                                                                                                                                                |
+| `DESIGN.md` (di root repo)                 | Selesai (12 Des)        | Sistem desain resmi MAUSEWABOOTH (Light & Dark Mode, monokrom netral untuk MVP, palet merek opsional pasca-MVP)                                                                  |
 
 ## 4. Alur membuat atau memperbarui satu dokumen
 
@@ -103,9 +103,8 @@ Urut prioritas. Jangan membuat file yang tidak ada di daftar ini.
 
 ### 5.3 Sengaja tidak dibuat
 
-- **`DESIGN.md`**: keputusan pengguna. Jangan dibuat. Sistem desain sementara mengacu ke `DESIGN-landing-page.md`.
 - **ADR tambahan** selain ADR-001 dan ADR-002 (lihat bagian 6).
-- **`podman.md`, `riset/integrasi-pembayaran.md`, `design/`**: tidak relevan (tidak ada container, tidak ada payment gateway, desain tidak dibuat).
+- **`podman.md`, `riset/integrasi-pembayaran.md`, `design/`**: tidak relevan (tidak ada container, tidak ada payment gateway, sistem desain sudah dipusatkan di `DESIGN.md` root repo).
 
 ## 6. Kebijakan ADR
 
@@ -131,7 +130,7 @@ Keputusan lain (rentang kunci stok, pembayaran lunas, nomor dokumen) sudah terca
 | Pembagian kerja                                                          | Dua workstream (W1, W2) di samping W0; nama tidak ditulis di `TASKS.md`   |
 | Issue                                                                    | GitHub Issues dibuat lewat `scripts/create-issues.mjs`                    |
 | Label, penjadwalan SETUP-10, FR-19, NFR-03 dan NFR-04, NFR-07 dan NFR-11 | Dibiarkan; dicatat di `catatan.md` bagian 5 untuk dicek ulang             |
-| `DESIGN.md`                                                              | Tidak dibuat                                                              |
+| `DESIGN.md`                                                              | Dibuat di root repo (12 Des 2026); default monokrom netral Light & Dark Mode |
 | ADR                                                                      | ADR-001 dan ADR-002 (aturan file bersama per modul disetujui 11 Des 2026) |
 | Acuan bentuk                                                             | `docrefrenceori/`; isi proyek dari PPL                                    |
 
@@ -140,7 +139,7 @@ Keputusan lain (rentang kunci stok, pembayaran lunas, nomor dokumen) sudah terca
 - Menyalin isi domain Colab POS (toko, kasir, QRIS, antrian, modifier, shift) ke dokumen proyek ini.
 - Mengarang requirement, angka, atau keputusan yang tidak ada di PPL atau PRD.
 - Mengubah `PPL - Agen Mossad.md`.
-- Membuat `DESIGN.md` atau ADR tambahan tanpa persetujuan pengguna.
+- Membuat ADR tambahan tanpa persetujuan pengguna.
 - Mencentang checkbox di `TASKS.md` atau menandai Open Issue selesai tanpa sepengetahuan pengguna.
 - Mengubah format baris task di `TASKS.md` sehingga script tidak bisa membacanya.
 - Menghapus atau menimpa file di `docrefrenceori/` dan `docs reference/` (hanya bacaan).

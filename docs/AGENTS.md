@@ -16,7 +16,8 @@ MAUSEWABOOTH adalah sistem informasi penyewaan *booth* dan *backdrop* berbasis w
 | `docs/db-schema.md` | Tabel, kolom, tipe, index, relasi | Sebelum membuat migrasi atau model |
 | `docs/catatan.md` | Keputusan, asumsi, dan pertanyaan terbuka perancangan | Saat menemukan perbedaan antar dokumen |
 | `docs/adr/` | Keputusan arsitektur dan alasannya (ADR-001 stack & stok, ADR-002 file bersama per modul) | Sebelum mengubah sesuatu yang lintas modul |
-| `docs/DESIGN-landing-page.md` | Palet warna, tipografi, dan struktur halaman penyewa | Sebelum membuat atau mengubah halaman/komponen frontend |
+| `DESIGN.md` | Sistem desain: token warna (Light/Dark), tipografi, radius, varian komponen dasar, dan aturan layout UI | Sebelum membuat atau mengubah halaman/komponen frontend |
+| `docs/DESIGN-landing-page.md` | Rancangan struktur halaman penyewa, wireframe, dan opsi palet merek pasca-MVP | Sebelum membuat atau mengubah halaman landing/katalog publik |
 | `docs/CONTRIBUTING.md` | Alur Git, branch, commit, PR | Sebelum membuat branch atau PR |
 | `docs/LARAVEL-UNTUK-NEXTJS.md` | Pola fitur CRUD dan padanan konsep Next.js | Saat membuat fitur baru; ikuti pola fitur Kategori (SETUP-10) |
 
@@ -143,7 +144,7 @@ Penyewa hanya boleh melihat dan mengunduh data miliknya sendiri (NFR-11, NFR-06)
 ### 7. Frontend
 
 - Halaman penyewa mobile-first: nyaman di lebar 360 px tanpa scroll horizontal (NFR-01). Dashboard Admin/Owner nyaman di PC/laptop.
-- Warna, radius, dan tipografi hanya lewat token desain (palet "Bold Event" di `docs/DESIGN-landing-page.md`, didefinisikan di satu file CSS saat SETUP-04). Jangan hardcode warna hex, palet warna mentah, atau ukuran acak di komponen. Bila `DESIGN.md` sudah ada, ikuti dokumen itu.
+- Warna, radius, tipografi, dan varian komponen hanya lewat token desain yang didokumentasikan di `DESIGN.md` dan didefinisikan di `resources/css/app.css` (default MVP: monokrom netral putih/hitam dengan dukungan Light & Dark Mode; palet merek seperti "Bold Event" di `docs/DESIGN-landing-page.md` opsional pasca-MVP). Jangan hardcode warna hex, palet warna mentah, atau ukuran acak di komponen.
 - Tambahkan komponen shadcn/ui hanya saat dipakai (`npx shadcn@latest add <nama>`). Jangan menambah komponen "untuk jaga-jaga".
 - Halaman penyewa memakai layout penyewa; halaman Admin/Owner memakai layout dashboard.
 - Pengecekan ketersediaan memakai *skeleton loading*. Alur dari memilih booth sampai unggah bukti transfer maksimal 5 langkah (NFR-08).
