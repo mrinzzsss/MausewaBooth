@@ -207,6 +207,7 @@ Catatan penting:
 | [LARAVEL-UNTUK-NEXTJS.md](LARAVEL-UNTUK-NEXTJS.md) | Pola fitur CRUD dan padanan konsep Next.js untuk anggota yang baru di Laravel |
 | [DESIGN-landing-page.md](DESIGN-landing-page.md) | Desain landing page |
 | [PANDUAN-ISSUE-DAN-PR.md](PANDUAN-ISSUE-DAN-PR.md) | Peta folder `docs/` dan langkah mengerjakan issue sampai PR ter-merge |
+| [PANDUAN-BUAT-ISSUE-CLI.md](PANDUAN-BUAT-ISSUE-CLI.md) | Cara membuat label, milestone, Open Issue (`OI-xx`), task, dan bug di GitHub lewat `gh` CLI |
 | [PANDUAN-AGENT-DOKUMEN.md](PANDUAN-AGENT-DOKUMEN.md) | Aturan agent untuk meneruskan penyusunan dokumen |
 
 Dokumen lain di luar folder ini:

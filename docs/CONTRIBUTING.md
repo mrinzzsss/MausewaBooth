@@ -222,6 +222,6 @@ git push
 - [ ] Settings → General → Pull Requests: aktifkan **Allow squash merging** (untuk PR task) dan **Allow merge commits** (untuk PR rilis); matikan rebase merging; aktifkan **Automatically delete head branches**.
 - [ ] Settings → Branches: proteksi `dev` dan `main` (wajib PR, 1 approval, semua percakapan harus resolved; untuk `main`, batasi siapa yang boleh merge ke PM). Catatan: untuk repo **private**, fitur ini butuh paket GitHub Pro/Team. Bila belum tersedia, aturan ini dijalankan sebagai kesepakatan tim, atau cek benefit GitHub Education.
 - [ ] Sesuaikan isi `.github/` dengan proyek ini: template PR (hapus isi contoh), workflow `tests`, dan workflow `deploy` (jalur server dan perintahnya) setelah lokasi hosting diputuskan (OI-02).
-- [ ] Jalankan `node scripts/create-issues.mjs --dry-run`, periksa hasilnya, lalu jalankan tanpa `--dry-run` untuk membuat label, milestone, dan issue dari `docs/TASKS.md`.
+- [x] Jalankan `node scripts/create-issues.mjs --dry-run`, periksa hasilnya, lalu jalankan tanpa `--dry-run` untuk membuat label, milestone, dan issue dari `docs/TASKS.md` (selesai 11 Des 2026: 9 label, 4 milestone, Open Issues `#1`–`#10`, dan 44 task `#11`–`#54`).
 - [ ] Buat Project (papan) dengan kolom **Todo, In progress, Review, Done**. Di menu Workflows Project, aktifkan: auto-add issue dari repo ini ke Todo, item ditutup → Done, PR di-merge → Done.
 - [ ] Assign issue W0 ke anggota yang ditunjuk; issue workstream lain di-assign saat dibagikan di stand-up pertama.

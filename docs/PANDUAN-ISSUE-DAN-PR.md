@@ -17,6 +17,7 @@ Panduan praktis untuk anggota tim baru dan AI agent: dari memilih task sampai PR
 | [AGENTS.md](AGENTS.md) | Aturan kode, larangan, definisi selesai, aturan agent | Sebelum menulis kode (wajib untuk agent) |
 | [LARAVEL-UNTUK-NEXTJS.md](LARAVEL-UNTUK-NEXTJS.md) | Pola fitur CRUD Laravel dan padanan konsep Next.js | Saat membuat fitur baru |
 | [DESIGN-landing-page.md](DESIGN-landing-page.md) | Palet warna, tipografi, struktur halaman penyewa | Sebelum mengerjakan UI |
+| [PANDUAN-BUAT-ISSUE-CLI.md](PANDUAN-BUAT-ISSUE-CLI.md) | Cara membuat label, milestone, Open Issue (`OI-xx`), task, dan bug lewat `gh` CLI | Saat membuat atau mengelola issue di GitHub |
 | [PANDUAN-AGENT-DOKUMEN.md](PANDUAN-AGENT-DOKUMEN.md) | Aturan agent untuk menyusun atau meneruskan dokumen | Hanya bila mengubah dokumen |
 
 Prioritas bila dokumen bertentangan: **PRD menang**. Laporkan perbedaannya di `catatan.md` atau di komentar issue.
@@ -150,7 +151,7 @@ Bila dua PR bentrok, PR yang di-merge belakangan yang menyesuaikan. Jangan memfo
 
 - **Task baru** (belum ada di `TASKS.md`): template **Task**. Bila mengubah requirement, bahas dulu dengan PM agar PRD dan TASKS ikut diperbarui.
 - **Bug**: template **Bug**, lengkap dengan langkah reproduksi dan perangkat. Bug yang menyebabkan double booking, kebocoran data penyewa, atau menghambat alur utama diberi label `P0`.
-- Lewat CLI: `gh issue create --title "..." --body-file ... --label bug`.
+- Lewat CLI: `gh issue create --title "..." --body-file ... --label bug`. Panduan lengkap membuat label, milestone, Open Issue (`OI-xx`), task, dan bug lewat `gh` CLI ada di [PANDUAN-BUAT-ISSUE-CLI.md](PANDUAN-BUAT-ISSUE-CLI.md).
 
 ## 5. Panduan khusus AI agent
 
