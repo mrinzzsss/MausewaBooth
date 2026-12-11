@@ -15,7 +15,7 @@ MAUSEWABOOTH adalah sistem informasi penyewaan *booth* dan *backdrop* berbasis w
 | `docs/TASKS.md` | Task per ID, workstream, dependensi, kontrak antar workstream | Untuk tahu urutan dan batas task |
 | `docs/db-schema.md` | Tabel, kolom, tipe, index, relasi | Sebelum membuat migrasi atau model |
 | `docs/catatan.md` | Keputusan, asumsi, dan pertanyaan terbuka perancangan | Saat menemukan perbedaan antar dokumen |
-| `docs/adr/` | Keputusan arsitektur dan alasannya | Sebelum mengubah sesuatu yang lintas modul |
+| `docs/adr/` | Keputusan arsitektur dan alasannya (ADR-001 stack & stok, ADR-002 file bersama per modul) | Sebelum mengubah sesuatu yang lintas modul |
 | `docs/DESIGN-landing-page.md` | Palet warna, tipografi, dan struktur halaman penyewa | Sebelum membuat atau mengubah halaman/komponen frontend |
 | `docs/CONTRIBUTING.md` | Alur Git, branch, commit, PR | Sebelum membuat branch atau PR |
 | `docs/LARAVEL-UNTUK-NEXTJS.md` | Pola fitur CRUD dan padanan konsep Next.js | Saat membuat fitur baru; ikuti pola fitur Kategori (SETUP-10) |

@@ -11,7 +11,7 @@ Panduan praktis untuk anggota tim baru dan AI agent: dari memilih task sampai PR
 | [PRD.md](PRD.md) | Requirement ber-ID (FR, NFR, BR), acceptance criteria, edge case, Open Issue | **Sebelum mengerjakan task apa pun** |
 | [TASKS.md](TASKS.md) | Daftar task per ID, workstream (W0, W1, W2), dependensi, kontrak antar workstream | Untuk memilih task dan tahu urutannya |
 | [db-schema.md](db-schema.md) | Tabel, kolom, index, relasi, riwayat perubahan skema | Sebelum membuat migrasi atau model |
-| [adr/](adr/) | Keputusan arsitektur dan alasannya (saat ini ADR-001) | Sebelum mengubah hal lintas modul |
+| [adr/](adr/) | Keputusan arsitektur dan alasannya (ADR-001, ADR-002) | Sebelum mengubah hal lintas modul |
 | [catatan.md](catatan.md) | Keputusan, asumsi, pertanyaan terbuka, log pembaruan dokumen | Bila menemukan perbedaan antar dokumen |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur issue, branch, commit, PR, review, konflik | Sebelum membuat branch atau PR |
 | [AGENTS.md](AGENTS.md) | Aturan kode, larangan, definisi selesai, aturan agent | Sebelum menulis kode (wajib untuk agent) |

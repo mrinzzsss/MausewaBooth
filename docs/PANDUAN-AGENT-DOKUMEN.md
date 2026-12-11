@@ -2,7 +2,7 @@
 
 Dokumen serah-terima untuk AI agent (atau anggota tim) yang melanjutkan penyusunan dokumen di folder `docs/`. Baca seluruhnya sebelum membuat atau mengubah file `.md`. Dokumen ini hanya mengatur **pekerjaan dokumentasi**. Aturan untuk menulis kode ada di [AGENTS.md](AGENTS.md), dan alur Git ada di [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Terakhir diperbarui: 8 Desember 2026.
+Terakhir diperbarui: 11 Desember 2026.
 
 ## 1. Sumber dan hierarki kebenaran
 
@@ -39,12 +39,13 @@ Yang boleh diadopsi apa adanya: urutan bagian, format tabel, gaya acceptance (Gi
 | `PPL - Agen Mossad.md` | Selesai (sumber) | Tidak diubah |
 | `README.md` | Diperbarui 9 Des | Tabel Dokumentasi, jadwal Desember, Kontribusi, dan struktur folder sudah selaras |
 | `PRD.md` | v1.1 (8 Des) | Riwayat Versi (bagian 12) ditambahkan; OI-12 Resolved |
-| `db-schema.md` | v0.4 (draf, 9 Des) | Naik ke v1.0 setelah disetujui tim (SETUP-09, K-03 di `catatan.md`) |
-| `catatan.md` | Diperbarui 9 Des | Bagian 5 (status T-01 sampai T-10), 6 (log pembaruan), dan 7 (keputusan K-01 sampai K-16). **Perbarui log dan status setiap selesai mengerjakan sesuatu** |
+| `db-schema.md` | v1.0 (disetujui 11 Des) | Disetujui tim sebagai baseline migrasi (SETUP-09, K-03 selesai di `catatan.md`) |
+| `catatan.md` | Diperbarui 11 Des | Bagian 5 (status T-01 sampai T-10), 6 (log pembaruan), 7 (keputusan K-01 sampai K-16), dan 8 (audit kelengkapan). **Perbarui log dan status setiap selesai mengerjakan sesuatu** |
 | `TASKS.md` | v1.2 (9 Des) | 44 task; checkbox masih kosong; SETUP-01 sudah dipecah (a)/(b) |
-| `CONTRIBUTING.md` | Selesai (8 Des) | Menunggu konfirmasi T-06, T-07 |
-| `AGENTS.md` | Selesai (8 Des) | Menunggu konfirmasi T-07 |
-| `adr/ADR-001-arsitektur.md` | Proposed (diselaraskan 9 Des) | Satu-satunya ADR (lihat bagian 6). Status Accepted menunggu persetujuan pengguna |
+| `CONTRIBUTING.md` | Diperbarui 11 Des | PM ditetapkan: Joel (T-06 selesai); merujuk `ADR-002` (T-07 selesai) |
+| `AGENTS.md` | Diperbarui 11 Des | Merujuk `ADR-001` dan `ADR-002` (T-07 selesai) |
+| `adr/ADR-001-arsitektur.md` | Accepted (11 Des) | Arsitektur & tech stack disetujui (K-04 selesai) |
+| `adr/ADR-002-file-bersama-per-modul.md` | Accepted (11 Des) | Isolasi file bersama per modul disetujui (K-14, K-04 selesai) |
 | `DESIGN-landing-page.md` | Ada | Desain landing page |
 | `scripts/create-issues.mjs` (di root repo) | Selesai | Membaca `docs/TASKS.md` |
 | `LARAVEL-UNTUK-NEXTJS.md` | Selesai (9 Des) | Contoh kode adalah pola; cocokkan dengan kode nyata setelah SETUP-10 |
@@ -85,9 +86,9 @@ Urut prioritas. Jangan membuat file yang tidak ada di daftar ini.
 | --- | --- | --- | --- |
 | 1 | `README.md` | **Selesai (9 Des).** Tabel Dokumentasi, Kontribusi, "Tim dan jadwal", dan urutan pengerjaan sudah diperbarui | PRD bagian 11, TASKS.md |
 | 2 | `PRD.md` | **Selesai (9 Des), v1.1.** Riwayat Versi (bagian 12) ditambahkan, OI-12 Resolved, rujukan ke `TASKS.md`, header tidak lagi merujuk acuan proyek lain | `docrefrenceori/PRD.md` bagian 11, keputusan pengguna |
-| 3 | `db-schema.md` | **Selesai (9 Des), v1.0.** Header, status OI/G, dan Riwayat Perubahan diperbarui; struktur tabel tidak berubah | `catatan.md`, PRD bagian 7 |
+| 3 | `db-schema.md` | **Selesai (11 Des), v1.0.** Header, status OI/G, dan Riwayat Perubahan diperbarui serta disetujui tim (K-03); struktur tabel tidak berubah | `catatan.md`, PRD bagian 7 |
 | 4 | `TASKS.md` | **Selesai (9 Des), v1.2:** SETUP-08 dan paragraf pembuka diperbarui, usulan T-05 (acceptance SETUP-01 dipecah) sudah diterapkan | `catatan.md` T-05 |
-| 5 | `adr/ADR-001-arsitektur.md` | **Selesai sebagian (9 Des):** konteks 4 bulan, "Belum diputuskan", rujukan acuan, dan tautan PRD diselaraskan. Status tetap Proposed sampai tim memutuskan (K-04). Di acuan, ADR diputuskan di meeting oleh PM bersama tim lalu berstatus Accepted | PRD bagian 9 dan 11 |
+| 5 | `adr/ADR-001-arsitektur.md` | **Selesai (11 Des), Accepted.** Konteks 4 bulan, "Belum diputuskan", rujukan acuan, dan tautan PRD diselaraskan (9 Des), lalu status diubah menjadi Accepted (11 Des, K-04) | PRD bagian 9 dan 11, K-04 |
 | 6 | `db-schema.md` dan ADR-001 | **Selesai (9 Des).** Rujukan ke `docs reference/` di semua dokumen sudah dibersihkan | — |
 | 7 | `.github/pull_request_template.md` | **Selesai (9 Des).** Isi contoh proyek lain dihapus; checklist disesuaikan (akses data penyewa, concurrency test). `deploy.yml` dan `tests.yml` masih menunggu SETUP-02 dan OI-02 | `catatan.md` T-08 |
 
@@ -101,17 +102,12 @@ Urut prioritas. Jangan membuat file yang tidak ada di daftar ini.
 ### 5.3 Sengaja tidak dibuat
 
 - **`DESIGN.md`**: keputusan pengguna. Jangan dibuat. Sistem desain sementara mengacu ke `DESIGN-landing-page.md`.
-- **ADR tambahan** selain ADR-001 (lihat bagian 6).
+- **ADR tambahan** selain ADR-001 dan ADR-002 (lihat bagian 6).
 - **`podman.md`, `riset/integrasi-pembayaran.md`, `design/`**: tidak relevan (tidak ada container, tidak ada payment gateway, desain tidak dibuat).
 
-## 6. Kebijakan ADR dan satu pertimbangan ADR baru
+## 6. Kebijakan ADR
 
-Proyek ini hanya memakai **satu ADR: ADR-001**. ADR baru tidak dibuat kecuali pengguna menyetujui pertimbangan di bawah.
-
-**Pertimbangan satu-satunya: aturan "file bersama per modul"** (`routes/<modul>.php`, `resources/js/navigation/<modul>.ts`, seeder per modul, Policy per model, `lang/id/<modul>.php`).
-- *Mengapa dipertimbangkan:* aturan ini sudah dipakai di `CONTRIBUTING.md` bagian 6a dan `AGENTS.md`, serta menjadi dasar pola di SETUP-10, tetapi belum punya keputusan tertulis (T-07 di `catatan.md`). Aturan ini berdampak lintas modul dan bisa memicu konflik merge bila dilanggar.
-- *Bila disetujui:* buat `adr/ADR-002-file-bersama-per-modul.md` mengikuti format ADR-001 (Konteks, Keputusan, Alternatif, Konsekuensi, Belum diputuskan, Referensi). Acuan bentuk: `docrefrenceori/adr/ADR-003-file-bersama-per-modul.md`, dengan isi disesuaikan ke dua workstream. Rujuk dari `CONTRIBUTING.md` dan `AGENTS.md`.
-- *Bila ditolak:* hapus tabel "File bersama" di `CONTRIBUTING.md` bagian 6a, aturan `routes/<modul>.php` di `AGENTS.md`, dan hapus T-07 dari `catatan.md`.
+Proyek ini memakai dua ADR: **ADR-001** (arsitektur & tech stack) dan **ADR-002** (isolasi file bersama per modul, disetujui dan dibuat pada 11 Desember 2026). ADR baru tidak dibuat kecuali ada keputusan lintas modul baru yang disetujui PM.
 
 Keputusan lain (rentang kunci stok, pembayaran lunas, nomor dokumen) sudah tercatat di `catatan.md` dan ADR-001 dan **tidak** dijadikan ADR baru.
 
@@ -134,7 +130,7 @@ Keputusan lain (rentang kunci stok, pembayaran lunas, nomor dokumen) sudah terca
 | Issue | GitHub Issues dibuat lewat `scripts/create-issues.mjs` |
 | Label, penjadwalan SETUP-10, FR-19, NFR-03 dan NFR-04, NFR-07 dan NFR-11 | Dibiarkan; dicatat di `catatan.md` bagian 5 untuk dicek ulang |
 | `DESIGN.md` | Tidak dibuat |
-| ADR | Hanya ADR-001, kecuali pertimbangan di bagian 6 disetujui |
+| ADR | ADR-001 dan ADR-002 (aturan file bersama per modul disetujui 11 Des 2026) |
 | Acuan bentuk | `docrefrenceori/`; isi proyek dari PPL |
 
 ## 9. Yang tidak boleh dilakukan

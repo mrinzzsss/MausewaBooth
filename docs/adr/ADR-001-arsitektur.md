@@ -1,6 +1,6 @@
 # ADR-001: Arsitektur dan Tech Stack MAUSEWABOOTH
 
-- **Status:** Proposed
+- **Status:** Accepted (11 Desember 2026)
 - **Tanggal:** 3 Desember 2026
 - **Pengambil keputusan:** Tim PPL MAUSEWABOOTH (Agen Mossad)
 - **Terkait:** [PPL - Agen Mossad.md](../PPL%20-%20Agen%20Mossad.md) (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [db-schema.md](../db-schema.md), [catatan.md](../catatan.md) (OI-02, OI-03), [PRD.md](../PRD.md) (OI-02, OI-03, OI-04, OI-10)

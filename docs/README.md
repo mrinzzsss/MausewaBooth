@@ -200,7 +200,7 @@ Catatan penting:
 | [TASKS.md](TASKS.md) | Task per ID, workstream, dependensi, kontrak antar workstream |
 | [db-schema.md](db-schema.md) | Tabel, kolom, tipe, index, relasi |
 | [catatan.md](catatan.md) | Keputusan, asumsi, dan pertanyaan terbuka perancangan |
-| [adr/](adr/) | Keputusan arsitektur dan alasannya ([ADR-001](adr/ADR-001-arsitektur.md): tech stack, penguncian stok, alternatif yang ditolak) |
+| [adr/](adr/) | Keputusan arsitektur dan alasannya ([ADR-001](adr/ADR-001-arsitektur.md): tech stack & penguncian stok; [ADR-002](adr/ADR-002-file-bersama-per-modul.md): isolasi file bersama per modul) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur Git, branch, commit, PR, review, konflik |
 | [AGENTS.md](AGENTS.md) | Aturan wajib untuk AI coding agent dan anggota tim |
 | [LARAVEL-UNTUK-NEXTJS.md](LARAVEL-UNTUK-NEXTJS.md) | Pola fitur CRUD dan padanan konsep Next.js untuk anggota yang baru di Laravel |

@@ -2,7 +2,7 @@
 
 Aturan kerja tim untuk repo ini, berlaku untuk semua anggota dan AI agent yang mereka pakai. Dokumen ini mengatur alur kerja: issue, branch, commit, PR, dan review. Aturan kode untuk AI agent (`AGENTS.md`) dan sistem desain aplikasi (`DESIGN.md`) menyusul sebagai dokumen terpisah.
 
-Istilah **PM** di dokumen ini berarti anggota tim yang ditunjuk sebagai koordinator: memegang merge ke `main`, review area sensitif, dan pembaruan `PRD.md` serta `TASKS.md`. Siapa orangnya ditentukan tim.
+Istilah **PM** di dokumen ini berarti anggota tim yang ditunjuk sebagai koordinator: memegang merge ke `main`, review area sensitif, dan pembaruan `PRD.md` serta `TASKS.md`. Peran PM dipegang oleh **Joel** (ditetapkan 11 Desember 2026).
 
 ## 1. Di mana informasi disimpan
 
@@ -129,7 +129,7 @@ Tim terdiri dari dua workstream yang bekerja paralel di satu repo, jadi konflik 
 
 ### File bersama
 
-Beberapa file dipakai semua modul. Tambahkan perubahanmu di file milik modulmu, bukan di file pusatnya:
+Beberapa file dipakai semua modul. Tambahkan perubahanmu di file milik modulmu, bukan di file pusatnya (keputusan tertulis di [ADR-002](adr/ADR-002-file-bersama-per-modul.md)):
 
 | Yang ditambah | Tulis di | Jangan di |
 | --- | --- | --- |

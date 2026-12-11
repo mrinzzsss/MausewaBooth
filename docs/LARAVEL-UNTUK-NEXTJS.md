@@ -72,7 +72,7 @@ Ikuti urutan ini dan bandingkan dengan file SETUP-10 di setiap langkah. Contoh d
 | 12. Teks | edit `lang/id/catalog.php` | Teks antarmuka bahasa Indonesia |
 | 13. Test | `php artisan make:test Catalog/ItemTest --pest` | Alur utama + akses ditolak |
 
-Langkah 9, 11, dan 12 mengikuti aturan "file bersama per modul" di [CONTRIBUTING.md](CONTRIBUTING.md) bagian 6a. Aturan itu masih menunggu keputusan tim (T-07 di [catatan.md](catatan.md)).
+Langkah 9, 11, dan 12 mengikuti aturan "file bersama per modul" di [CONTRIBUTING.md](CONTRIBUTING.md) bagian 6a dan [ADR-002](adr/ADR-002-file-bersama-per-modul.md).
 
 ## 4. Potongan kode inti
 
