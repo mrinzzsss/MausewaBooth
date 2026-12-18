@@ -11,7 +11,7 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guests_visiting_home_are_redirected_to_public_catalog(): void
+    public function test_guests_visiting_home_are_redirected_to_catalog(): void
     {
         $response = $this->get(route('home'));
 

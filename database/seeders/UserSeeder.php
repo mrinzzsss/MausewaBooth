@@ -14,7 +14,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = User::firstOrNew(['email' => 'admin@mausewabooth.test']);
+        $admin = User::firstOrNew(['email' => 'admin@gmail.com']);
         $admin->fill([
             'name' => 'Owner Mau Sewa Booth',
             'phone' => '081200000001',
@@ -25,12 +25,12 @@ class UserSeeder extends Seeder
 
         $tenants = [
             [
-                'email' => 'penyewa1@mausewabooth.test',
+                'email' => 'penyewa1@gmail.com',
                 'name' => 'Panitia Expo Kampus',
                 'phone' => '081200000011',
             ],
             [
-                'email' => 'penyewa2@mausewabooth.test',
+                'email' => 'penyewa2@gmail.com',
                 'name' => 'EO Kreatif Nusantara',
                 'phone' => '081200000012',
             ],
@@ -43,6 +43,7 @@ class UserSeeder extends Seeder
                 'phone' => $data['phone'],
                 'password' => Hash::make('password'),
             ]);
+
             $tenant->role = Role::Tenant;
             $tenant->save();
         }
