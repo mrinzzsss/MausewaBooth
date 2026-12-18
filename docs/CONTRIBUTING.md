@@ -1,6 +1,6 @@
 # Panduan Kontribusi — MAUSEWABOOTH
 
-Aturan kerja tim untuk repo ini, berlaku untuk semua anggota dan AI agent yang mereka pakai. Dokumen ini mengatur alur kerja: issue, branch, commit, PR, dan review. Aturan kode untuk AI agent (`AGENTS.md`) dan sistem desain aplikasi (`DESIGN.md`) menyusul sebagai dokumen terpisah.
+Aturan kerja tim untuk repo ini, berlaku untuk semua anggota dan AI agent yang mereka pakai. Dokumen ini mengatur alur kerja: issue, branch, commit, PR, dan review. Aturan kode untuk AI agent berada di `docs/AGENTS.md` dan sistem desain aplikasi berada di `DESIGN.md` (di root repositori).
 
 Istilah **PM** di dokumen ini berarti anggota tim yang ditunjuk sebagai koordinator: memegang merge ke `main`, review area sensitif, dan pembaruan `PRD.md` serta `TASKS.md`. Peran PM dipegang oleh **Joel** (ditetapkan 11 Desember 2026).
 
@@ -92,7 +92,7 @@ npm run build
 ```
 
 - **Screenshot tampilan HP** (lebar 360 px) wajib untuk perubahan halaman penyewa. Perubahan dashboard Admin/Owner dites di lebar PC/laptop.
-- **Konsistensi UI:** ikuti token desain di `DESIGN-landing-page.md` dan `DESIGN.md` (bila sudah ada). Jangan menulis warna, ukuran font, atau radius yang tidak ada di token.
+- **Konsistensi UI:** ikuti panduan token desain dan komponen di `DESIGN.md` dan `docs/AGENTS.md` (serta struktur halaman penyewa di `docs/DESIGN-landing-page.md`). Jangan menulis warna, ukuran font, atau radius yang tidak ada di token; khusus komponen `Card`, dilarang menambahkan padding manual (`p-*`, `px-*`, `py-*`).
 - **Perubahan skema** wajib memperbarui `docs/db-schema.md` termasuk baris di Riwayat Perubahan.
 - **Dependensi baru** (Composer/npm) wajib disebut dan dijelaskan alasannya. Khusus paket PDF dan Excel, pilihan final mengikuti OI-10 di PRD.
 

@@ -7,6 +7,7 @@ use App\Actions\Fortify\ResetUserPassword;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -39,10 +40,15 @@ class FortifyServiceProvider extends ServiceProvider
         {
             public function toResponse($request)
             {
-                /** @var User $user */
-                $user = $request->user();
+                // Fortify logs in the newly registered user before invoking RegisterResponse;
+                // log them out so they sign in explicitly on the login page (FR-01).
+                Auth::guard('web')->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
 
-                return redirect()->to(route($user->role->homeRoute(), absolute: false));
+                return redirect()
+                    ->to(route('login', absolute: false))
+                    ->with('status', __('auth.registered'));
             }
         });
     }
