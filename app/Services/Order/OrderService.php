@@ -37,6 +37,21 @@ class OrderService
     }
 
     /**
+     * List orders belonging explicitly to the authenticated tenant (FR-10, NFR-11).
+     *
+     * @return Collection<int, Order>
+     */
+    public function listOrdersForTenant(User $tenant): Collection
+    {
+        return Order::query()
+            ->where('user_id', $tenant->id)
+            ->with(['items', 'payment', 'invoice'])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+    }
+
+    /**
      * List active catalog items available for tenant checkout selection (FR-07).
      *
      * @return Collection<int, Item>

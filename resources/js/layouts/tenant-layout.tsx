@@ -1,5 +1,6 @@
 ﻿import { Link, usePage } from '@inertiajs/react';
 import {
+    ClipboardList,
     LayoutDashboard,
     LogIn,
     Moon,
@@ -32,7 +33,7 @@ import { useFlashToast } from '@/hooks/use-flash-toast';
 import { login, register } from '@/routes';
 import { dashboard as adminDashboard } from '@/routes/admin';
 import { index as catalogIndex } from '@/routes/catalog';
-import { create as createOrder } from '@/routes/orders';
+import { create as createOrder, index as ordersIndex } from '@/routes/orders';
 import type { Auth, BreadcrumbItem, NavItem } from '@/types';
 
 type TenantLayoutProps = {
@@ -103,6 +104,11 @@ export default function TenantLayout({
         },
         ...(isTenant
             ? [
+                  {
+                      title: 'Pesanan Saya',
+                      href: ordersIndex(),
+                      icon: ClipboardList,
+                  },
                   {
                       title: 'Buat Pesanan',
                       href: createOrder(),
