@@ -28,7 +28,11 @@ function calculateEstimatedDays(startDate: string, endDate: string): number {
     const start = new Date(`${startDate}T00:00:00+07:00`);
     const end = new Date(`${endDate}T00:00:00+07:00`);
 
-    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end < start) {
+    if (
+        Number.isNaN(start.getTime()) ||
+        Number.isNaN(end.getTime()) ||
+        end < start
+    ) {
         return 0;
     }
 
@@ -91,7 +95,10 @@ export default function OrderCreate({ items }: CreateOrderProps) {
             return;
         }
 
-        form.setData('items', [...form.data.items, { item_id: firstItemId, qty: 1 }]);
+        form.setData('items', [
+            ...form.data.items,
+            { item_id: firstItemId, qty: 1 },
+        ]);
     };
 
     const handleRemoveRow = (index: number) => {
@@ -125,7 +132,9 @@ export default function OrderCreate({ items }: CreateOrderProps) {
             <form onSubmit={handleSubmit} className="space-y-5">
                 <Card>
                     <CardHeader className="pb-3">
-                        <CardTitle className="text-base">1. Pilih Barang</CardTitle>
+                        <CardTitle className="text-base">
+                            1. Pilih Barang
+                        </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                         {items.length === 0 ? (
@@ -148,7 +157,9 @@ export default function OrderCreate({ items }: CreateOrderProps) {
                                                 value={row.item_id}
                                                 onChange={(e) =>
                                                     handleUpdateRow(index, {
-                                                        item_id: Number(e.target.value),
+                                                        item_id: Number(
+                                                            e.target.value,
+                                                        ),
                                                     })
                                                 }
                                                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-xs focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
@@ -181,7 +192,9 @@ export default function OrderCreate({ items }: CreateOrderProps) {
                                                     handleUpdateRow(index, {
                                                         qty: Math.max(
                                                             1,
-                                                            Number(e.target.value) || 1,
+                                                            Number(
+                                                                e.target.value,
+                                                            ) || 1,
                                                         ),
                                                     })
                                                 }
@@ -250,7 +263,10 @@ export default function OrderCreate({ items }: CreateOrderProps) {
                                     type="date"
                                     value={form.data.setup_date}
                                     onChange={(e) =>
-                                        form.setData('setup_date', e.target.value)
+                                        form.setData(
+                                            'setup_date',
+                                            e.target.value,
+                                        )
                                     }
                                     required
                                 />
@@ -266,7 +282,10 @@ export default function OrderCreate({ items }: CreateOrderProps) {
                                     type="date"
                                     value={form.data.start_date}
                                     onChange={(e) =>
-                                        form.setData('start_date', e.target.value)
+                                        form.setData(
+                                            'start_date',
+                                            e.target.value,
+                                        )
                                     }
                                     required
                                 />
@@ -305,7 +324,9 @@ export default function OrderCreate({ items }: CreateOrderProps) {
                                     }
                                     required
                                 />
-                                <InputError message={form.errors.teardown_date} />
+                                <InputError
+                                    message={form.errors.teardown_date}
+                                />
                             </div>
                         </div>
 
@@ -318,13 +339,18 @@ export default function OrderCreate({ items }: CreateOrderProps) {
                                 rows={3}
                                 value={form.data.location_address}
                                 onChange={(e) =>
-                                    form.setData('location_address', e.target.value)
+                                    form.setData(
+                                        'location_address',
+                                        e.target.value,
+                                    )
                                 }
                                 placeholder="Tuliskan alamat lengkap lokasi pemasangan"
                                 required
                                 className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
                             />
-                            <InputError message={form.errors.location_address} />
+                            <InputError
+                                message={form.errors.location_address}
+                            />
                         </div>
                     </CardContent>
                 </Card>

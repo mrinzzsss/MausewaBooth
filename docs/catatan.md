@@ -130,8 +130,10 @@ Hal-hal yang diputuskan sementara saat menyusun [TASKS.md](TASKS.md) dan [CONTRI
 | 11 Des 2026 | `PANDUAN-BUAT-ISSUE-CLI.md`, `README.md`, `PANDUAN-ISSUE-DAN-PR.md`, `PANDUAN-AGENT-DOKUMEN.md`, `catatan.md` | Membuat panduan baru cara membuat label, milestone, Open Issue (`OI-xx`), task (`TASKS.md`), dan bug di GitHub lewat `gh` CLI (diselaraskan dengan pemisahan GitHub Issue Status `Backlog`/`Todo`/`In progress`/`In review`/`Done`/`Not planned`/`Duplicate` vs label proyek); memperbarui tabel indeks dokumentasi | Permintaan pengguna |
 | 11 Des 2026 | `scripts/create-issues.mjs`, `catatan.md`, `CONTRIBUTING.md`, `PANDUAN-AGENT-DOKUMEN.md`, `PANDUAN-BUAT-ISSUE-CLI.md` | Membuat `scripts/create-issues.mjs` (lulus `--dry-run`) dan mengeksekusi ke `mrinzzsss/MausewaBooth`: 9 label proyek, 4 milestone, 10 Open Issues (`#1`–`#10`), dan 44 task `TASKS.md` (`#11`–`#54`); menutup `SETUP-02` (`#12`) & `SETUP-09` (`#19`) sebagai `Done`; menyinkronkan nomor issue di bagian 7 serta checklist setup GitHub | Permintaan pengguna |
 | 11 Des 2026 | `scripts/create-issues.mjs`, `PANDUAN-BUAT-ISSUE-CLI.md`, `catatan.md` | Mengadopsi pass ke-2 (`--sync-links`), dukungan section `## Perbaikan` (`BUG-xx`, `UPD-xx`), multi `- Catatan:`, dan skip `sebagai SETUP-xx` dari `scriptsreference/create-issues.mjs` ke `scripts/create-issues.mjs`; menyinkronkan tautan silang `#nomor` dua arah pada 15 issue GitHub (`#1`–`#10`, `#15`, `#17`, `#20`, `#24`, `#29`) | Permintaan pengguna |
+| 11 Des 2026 | `TASKS.md` v1.3, `catatan.md`, `routes/web.php`, `FortifyServiceProvider.php`, `catalog/index.tsx` | Keputusan alur auth & urutan desain: `SETUP-04` (desain/layout) ditunda untuk dikerjakan paling akhir; route `/` untuk tamu sementara diarahkan ke `/login` (route `/katalog` tetap publik sesuai FR-02/FR-05); alur registrasi (`FR-01`) diarahkan kembali ke `/login` (tidak auto-login) dengan pesan status `auth.registered`; tombol Keluar (logout) ditambahkan di halaman `/katalog` | Keputusan pengguna |
+| 12 Des 2026 | `DESIGN.md`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `adr/ADR-001-arsitektur.md`, `PANDUAN-AGENT-DOKUMEN.md`, `catatan.md` | Menetapkan `DESIGN.md` (root repo) sebagai sistem desain resmi MAUSEWABOOTH: mendukung Light & Dark Mode di publik dan admin dengan default monokrom netral putih/hitam untuk MVP (palet warna merek opsional pasca-MVP); menyinkronkan rujukan `DESIGN.md` di dokumen terkait | Keputusan pengguna |
 
-Belum dibuat: `DESIGN.md` (tidak dibuat, keputusan pengguna), `CLAUDE.md` (opsional, K-16).
+Belum dibuat: `CLAUDE.md` (opsional, K-16).
 
 ## 7. Keputusan yang perlu diambil
 
@@ -177,7 +179,7 @@ Hasil pemeriksaan semua `.md` di `docs/` dan rujukan silangnya. Yang sudah lengk
 
 ### 8.2 Sengaja tidak dibuat
 
-`DESIGN.md`, `podman.md`, `riset/integrasi-pembayaran.md`, dan `design/` (keputusan pengguna dan PANDUAN bagian 5.3). `CONTRIBUTING.md` masih menyebut `DESIGN.md` "bila sudah ada"; tidak perlu diubah, tetapi bisa dihapus agar tidak membingungkan.
+`podman.md`, `riset/integrasi-pembayaran.md`, dan `design/` (keputusan pengguna dan PANDUAN bagian 5.3). (`DESIGN.md` di root repo telah dibuat dan disetujui pada 12 Des 2026.)
 
 ### 8.3 Keputusan terbuka yang paling mendesak
 

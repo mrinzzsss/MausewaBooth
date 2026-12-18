@@ -16,7 +16,8 @@ Panduan praktis untuk anggota tim baru dan AI agent: dari memilih task sampai PR
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur issue, branch, commit, PR, review, konflik | Sebelum membuat branch atau PR |
 | [AGENTS.md](AGENTS.md) | Aturan kode, larangan, definisi selesai, aturan agent | Sebelum menulis kode (wajib untuk agent) |
 | [LARAVEL-UNTUK-NEXTJS.md](LARAVEL-UNTUK-NEXTJS.md) | Pola fitur CRUD Laravel dan padanan konsep Next.js | Saat membuat fitur baru |
-| [DESIGN-landing-page.md](DESIGN-landing-page.md) | Palet warna, tipografi, struktur halaman penyewa | Sebelum mengerjakan UI |
+| [../DESIGN.md](../DESIGN.md) | Sistem desain resmi: token warna (Light/Dark Mode), tipografi, radius, varian komponen `shadcn/ui`, dan aturan layout | **Sebelum membuat atau mengubah UI** |
+| [DESIGN-landing-page.md](DESIGN-landing-page.md) | Rancangan struktur halaman penyewa, wireframe, dan opsi palet merek pasca-MVP | Sebelum mengerjakan halaman landing/katalog publik |
 | [PANDUAN-BUAT-ISSUE-CLI.md](PANDUAN-BUAT-ISSUE-CLI.md) | Cara membuat label, milestone, Open Issue (`OI-xx`), task, dan bug lewat `gh` CLI | Saat membuat atau mengelola issue di GitHub |
 | [PANDUAN-AGENT-DOKUMEN.md](PANDUAN-AGENT-DOKUMEN.md) | Aturan agent untuk menyusun atau meneruskan dokumen | Hanya bila mengubah dokumen |
 
