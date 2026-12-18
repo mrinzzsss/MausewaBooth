@@ -1,12 +1,14 @@
-import { Link, usePage } from '@inertiajs/react';
+﻿import { Link, usePage } from '@inertiajs/react';
 import {
     LayoutDashboard,
     LogIn,
     Moon,
     Package,
+    PlusCircle,
     Sun,
     UserPlus,
 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { AppContent } from '@/components/app-content';
 import AppLogo from '@/components/app-logo';
 import { AppShell } from '@/components/app-shell';
@@ -30,11 +32,15 @@ import { useFlashToast } from '@/hooks/use-flash-toast';
 import { login, register } from '@/routes';
 import { dashboard as adminDashboard } from '@/routes/admin';
 import { index as catalogIndex } from '@/routes/catalog';
+import { create as createOrder } from '@/routes/orders';
 import type { Auth, BreadcrumbItem, NavItem } from '@/types';
 
 type TenantLayoutProps = {
-    children: React.ReactNode;
+    children: ReactNode;
     breadcrumbs?: BreadcrumbItem[];
+    title?: string;
+    subtitle?: string;
+    extraNav?: ReactNode;
 };
 
 type TenantPageProps = {
@@ -76,6 +82,9 @@ function TenantGuestFooter() {
 export default function TenantLayout({
     children,
     breadcrumbs = [],
+    title,
+    subtitle,
+    extraNav,
 }: TenantLayoutProps) {
     useFlashToast();
 
@@ -83,6 +92,7 @@ export default function TenantLayout({
     const { resolvedAppearance, updateAppearance } = useAppearance();
 
     const canAccessAdmin = Boolean(auth.can?.accessAdmin);
+    const isTenant = Boolean(auth.user) && !canAccessAdmin;
     const isDark = resolvedAppearance === 'dark';
 
     const tenantNavItems: NavItem[] = [
@@ -91,6 +101,15 @@ export default function TenantLayout({
             href: catalogIndex(),
             icon: Package,
         },
+        ...(isTenant
+            ? [
+                  {
+                      title: 'Buat Pesanan',
+                      href: createOrder(),
+                      icon: PlusCircle,
+                  },
+              ]
+            : []),
         ...(canAccessAdmin
             ? [
                   {
@@ -137,27 +156,44 @@ export default function TenantLayout({
                         <Breadcrumbs breadcrumbs={breadcrumbs} />
                     </div>
 
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        onClick={toggleAppearance}
-                        aria-label={
-                            isDark
-                                ? 'Aktifkan mode terang'
-                                : 'Aktifkan mode gelap'
-                        }
-                        title={isDark ? 'Mode terang' : 'Mode gelap'}
-                    >
-                        {isDark ? (
-                            <Sun className="size-4" />
-                        ) : (
-                            <Moon className="size-4" />
-                        )}
-                    </Button>
+                    <div className="flex items-center gap-2">
+                        {extraNav}
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={toggleAppearance}
+                            aria-label={
+                                isDark
+                                    ? 'Aktifkan mode terang'
+                                    : 'Aktifkan mode gelap'
+                            }
+                            title={isDark ? 'Mode terang' : 'Mode gelap'}
+                        >
+                            {isDark ? (
+                                <Sun className="size-4" />
+                            ) : (
+                                <Moon className="size-4" />
+                            )}
+                        </Button>
+                    </div>
                 </header>
 
-                <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 md:px-6 md:py-8">
+                <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
+                    {(title || subtitle) && (
+                        <div className="space-y-1">
+                            {title && (
+                                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                                    {title}
+                                </h1>
+                            )}
+                            {subtitle && (
+                                <p className="text-sm text-muted-foreground">
+                                    {subtitle}
+                                </p>
+                            )}
+                        </div>
+                    )}
                     {children}
                 </div>
             </AppContent>
