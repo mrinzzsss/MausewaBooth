@@ -81,14 +81,14 @@ tokens:
 
 # DESIGN.md — Sistem Desain MAUSEWABOOTH
 
-Dokumen ini adalah sumber kebenaran tunggal (_single source of truth_) untuk identitas visual, token desain, varian komponen dasar, dan tata letak (layout) **MAUSEWABOOTH** — Sistem Informasi Manajemen Penyewaan Booth dan Backdrop berbasis web (*self-service* B2C). Seluruh pengembang dan AI coding agent wajib mematuhi panduan ini saat membuat atau mengubah antarmuka di `resources/js/` dan `resources/css/app.css`.
+Dokumen ini adalah sumber kebenaran tunggal (_single source of truth_) untuk identitas visual, token desain, varian komponen dasar, dan tata letak (layout) **MAUSEWABOOTH** — Sistem Informasi Manajemen Penyewaan Booth dan Backdrop berbasis web (_self-service_ B2C). Seluruh pengembang dan AI coding agent wajib mematuhi panduan ini saat membuat atau mengubah antarmuka di `resources/js/` dan `resources/css/app.css`.
 
 > [!IMPORTANT]
 > **Aturan Emas (`docs/AGENTS.md`):**
 >
 > 1. **Mobile-first 360 px:** Seluruh halaman penyewa/publik wajib nyaman digunakan pada lebar layar **360 px** tanpa scroll horizontal (NFR-01 / NFT01). Dashboard Admin/Owner diutamakan nyaman di PC/laptop dan tetap rapi di layar kecil.
 > 2. **Hanya lewat token desain:** Dilarang menulis warna hex (`#...`), fungsi `rgb()`/`oklch()` langsung, palet warna mentah Tailwind (`orange-*`, `emerald-*`, `amber-*`, `sky-*`, `slate-*`, `red-*`), atau ukuran acak (`text-[10px]`, `rounded-[10px]`) di komponen React.
-> 3. **Dukung Light & Dark Mode:** Seluruh halaman publik/penyewa dan dashboard Admin/Owner wajib adaptif terhadap mode terang (`:root`) dan mode gelap (`.dark`) lewat pengaturan *Appearance*.
+> 3. **Dukung Light & Dark Mode:** Seluruh halaman publik/penyewa dan dashboard Admin/Owner wajib adaptif terhadap mode terang (`:root`) dan mode gelap (`.dark`) lewat pengaturan _Appearance_.
 > 4. **Pemisahan layout resmi:** Halaman publik & penyewa memakai layout penyewa (`tenant-layout`); halaman back-office Admin/Owner memakai `app-layout`; halaman autentikasi memakai `auth-layout`.
 > 5. **Bahasa & Routing:** Teks antarmuka ditulis dalam bahasa Indonesia melalui `lang/id/` dan seluruh tautan memakai route dari Wayfinder (bukan string URL manual).
 
@@ -96,11 +96,11 @@ Dokumen ini adalah sumber kebenaran tunggal (_single source of truth_) untuk ide
 
 ## 1. Filosofi & Identitas Visual
 
-MAUSEWABOOTH dirancang untuk proses penyewaan *booth* dan *backdrop* mandiri 24/7 (panitia event kampus/sekolah, EO/WO, UMKM/tenant bazar, instansi) sekaligus operasional back-office Admin/Owner:
+MAUSEWABOOTH dirancang untuk proses penyewaan _booth_ dan _backdrop_ mandiri 24/7 (panitia event kampus/sekolah, EO/WO, UMKM/tenant bazar, instansi) sekaligus operasional back-office Admin/Owner:
 
-1. **Monokrom Netral untuk MVP (_Neutral Monochrome First_):** Selama pengembangan fitur utama (MVP), tampilan memprioritaskan kontras tinggi **putih dan hitam** yang bersih, profesional, dan fokus pada kejelasan foto produk, kalender, serta data pesanan di mode terang maupun gelap. Penerapan palet warna merek khusus (seperti *Bold Event* di `docs/DESIGN-landing-page.md`) bersifat **opsional setelah seluruh fitur selesai** — dan cukup mengganti variabel CSS di `resources/css/app.css` tanpa mengubah satu baris pun kode komponen.
-2. **Kejelasan Ketersediaan (_Calendar-First Clarity_):** Pembeda utama aplikasi adalah kalender ketersediaan *real-time*. Hanya elemen status (kalender, pesanan, pembayaran) yang membawa aksen warna semantik (`success`, `warning`, `destructive`, `info`) agar mata pengguna langsung menangkap tanggal tersedia vs terkunci.
-3. **Alur Mandiri Ringkas (_5-Step Self-Service_, NFQ04):** Dari memilih booth sampai mengunggah bukti transfer maksimal 5 langkah, dengan satu CTA utama yang jelas per layar dan *skeleton loading* saat mengecek stok (NFQ01).
+1. **Monokrom Netral untuk MVP (_Neutral Monochrome First_):** Selama pengembangan fitur utama (MVP), tampilan memprioritaskan kontras tinggi **putih dan hitam** yang bersih, profesional, dan fokus pada kejelasan foto produk, kalender, serta data pesanan di mode terang maupun gelap. Penerapan palet warna merek khusus (seperti _Bold Event_ di `docs/DESIGN-landing-page.md`) bersifat **opsional setelah seluruh fitur selesai** — dan cukup mengganti variabel CSS di `resources/css/app.css` tanpa mengubah satu baris pun kode komponen.
+2. **Kejelasan Ketersediaan (_Calendar-First Clarity_):** Pembeda utama aplikasi adalah kalender ketersediaan _real-time_. Hanya elemen status (kalender, pesanan, pembayaran) yang membawa aksen warna semantik (`success`, `warning`, `destructive`, `info`) agar mata pengguna langsung menangkap tanggal tersedia vs terkunci.
+3. **Alur Mandiri Ringkas (_5-Step Self-Service_, NFQ04):** Dari memilih booth sampai mengunggah bukti transfer maksimal 5 langkah, dengan satu CTA utama yang jelas per layar dan _skeleton loading_ saat mengecek stok (NFQ01).
 4. **Presisi Angka Rupiah (_Tabular Monetary Precision_):** Seluruh nominal sewa, subtotal, dan laporan keuangan disimpan sebagai bilangan bulat Rupiah (`BIGINT`, tanpa desimal) dan ditampilkan menggunakan `tabular-nums` melalui helper format rupiah di `resources/js/lib/`.
 
 ---
@@ -111,30 +111,30 @@ Seluruh token didefinisikan di satu tempat: `resources/css/app.css` melalui blok
 
 ### 2.1 Token Warna Inti & Permukaan (_Core & Surface Tokens — Neutral Monochrome_)
 
-| Token CSS              | Class Tailwind                                 | Nilai Light (`:root`)  | Nilai Dark (`.dark`)   | Kapan Dipakai                                                                                       |
-| :--------------------- | :--------------------------------------------- | :--------------------- | :--------------------- | :-------------------------------------------------------------------------------------------------- |
-| `--background`         | `bg-background`                                | `oklch(1 0 0)`         | `oklch(0.145 0 0)`     | Latar belakang utama halaman (`<body>`, kanvas publik & dashboard admin).                           |
-| `--foreground`         | `text-foreground`                              | `oklch(0.145 0 0)`     | `oklch(0.985 0 0)`     | Teks utama, judul halaman, nama unit booth/backdrop, dan nominal total.                             |
-| `--card`               | `bg-card`                                      | `oklch(1 0 0)`         | `oklch(0.185 0 0)`     | Permukaan kartu (`Card`), kartu produk katalog, panel kalender, ringkasan pesanan, dan panel tabel. |
-| `--card-foreground`    | `text-card-foreground`                         | `oklch(0.145 0 0)`     | `oklch(0.985 0 0)`     | Teks standar di dalam komponen `Card`.                                                              |
-| `--popover`            | `bg-popover`                                   | `oklch(1 0 0)`         | `oklch(0.185 0 0)`     | Latar `DropdownMenu`, `SelectContent`, dan `Tooltip`.                                               |
-| `--popover-foreground` | `text-popover-foreground`                      | `oklch(0.145 0 0)`     | `oklch(0.985 0 0)`     | Teks di dalam popover dan menu dropdown.                                                            |
-| `--primary`            | `bg-primary`, `text-primary`, `border-primary` | `oklch(0.205 0 0)`     | `oklch(0.985 0 0)`     | Aksi utama per layar (`Cek Ketersediaan`, `Pesan Sekarang`, `Setujui`, `Simpan`), tanggal dipilih.  |
-| `--primary-foreground` | `text-primary-foreground`                      | `oklch(0.985 0 0)`     | `oklch(0.205 0 0)`     | Teks dan ikon di atas latar `bg-primary`.                                                           |
-| `--secondary`          | `bg-secondary`, `text-secondary-foreground`    | `oklch(0.97 0 0)`      | `oklch(0.269 0 0)`     | Tombol sekunder (`Batal`, aksi pendukung), badge status netral (`cancelled`, `expired`, nonaktif).  |
-| `--muted`              | `bg-muted`                                     | `oklch(0.97 0 0)`      | `oklch(0.269 0 0)`     | Wadah sekunder, placeholder foto unit, header tabel, dan *skeleton loading*.                        |
-| `--muted-foreground`   | `text-muted-foreground`                        | `oklch(0.556 0 0)`     | `oklch(0.708 0 0)`     | Teks sekunder, spesifikasi pendukung, placeholder input, timestamp WIB, dan metadata.               |
-| `--accent`             | `bg-accent`, `text-accent-foreground`          | `oklch(0.97 0 0)`      | `oklch(0.269 0 0)`     | State hover pada item menu, baris tabel/daftar yang bisa diklik, dan tombol `ghost`/`outline`.      |
-| `--border`             | `border-border`                                | `oklch(0.922 0 0)`     | `oklch(0.269 0 0)`     | Garis batas kartu, pemisah seksi (`Separator`), sel kalender, dan garis tabel.                      |
-| `--input`              | `border-input`                                 | `oklch(0.922 0 0)`     | `oklch(0.269 0 0)`     | Border untuk `Input`, `SelectTrigger`, `Textarea`, dan `Checkbox`.                                  |
-| `--ring`               | `ring-ring`                                    | `oklch(0.708 0 0)`     | `oklch(0.439 0 0)`     | Outline fokus keyboard (`focus-visible:ring-ring/50`) pada seluruh kontrol interaktif.              |
+| Token CSS              | Class Tailwind                                 | Nilai Light (`:root`) | Nilai Dark (`.dark`) | Kapan Dipakai                                                                                       |
+| :--------------------- | :--------------------------------------------- | :-------------------- | :------------------- | :-------------------------------------------------------------------------------------------------- |
+| `--background`         | `bg-background`                                | `oklch(1 0 0)`        | `oklch(0.145 0 0)`   | Latar belakang utama halaman (`<body>`, kanvas publik & dashboard admin).                           |
+| `--foreground`         | `text-foreground`                              | `oklch(0.145 0 0)`    | `oklch(0.985 0 0)`   | Teks utama, judul halaman, nama unit booth/backdrop, dan nominal total.                             |
+| `--card`               | `bg-card`                                      | `oklch(1 0 0)`        | `oklch(0.185 0 0)`   | Permukaan kartu (`Card`), kartu produk katalog, panel kalender, ringkasan pesanan, dan panel tabel. |
+| `--card-foreground`    | `text-card-foreground`                         | `oklch(0.145 0 0)`    | `oklch(0.985 0 0)`   | Teks standar di dalam komponen `Card`.                                                              |
+| `--popover`            | `bg-popover`                                   | `oklch(1 0 0)`        | `oklch(0.185 0 0)`   | Latar `DropdownMenu`, `SelectContent`, dan `Tooltip`.                                               |
+| `--popover-foreground` | `text-popover-foreground`                      | `oklch(0.145 0 0)`    | `oklch(0.985 0 0)`   | Teks di dalam popover dan menu dropdown.                                                            |
+| `--primary`            | `bg-primary`, `text-primary`, `border-primary` | `oklch(0.205 0 0)`    | `oklch(0.985 0 0)`   | Aksi utama per layar (`Cek Ketersediaan`, `Pesan Sekarang`, `Setujui`, `Simpan`), tanggal dipilih.  |
+| `--primary-foreground` | `text-primary-foreground`                      | `oklch(0.985 0 0)`    | `oklch(0.205 0 0)`   | Teks dan ikon di atas latar `bg-primary`.                                                           |
+| `--secondary`          | `bg-secondary`, `text-secondary-foreground`    | `oklch(0.97 0 0)`     | `oklch(0.269 0 0)`   | Tombol sekunder (`Batal`, aksi pendukung), badge status netral (`cancelled`, `expired`, nonaktif).  |
+| `--muted`              | `bg-muted`                                     | `oklch(0.97 0 0)`     | `oklch(0.269 0 0)`   | Wadah sekunder, placeholder foto unit, header tabel, dan _skeleton loading_.                        |
+| `--muted-foreground`   | `text-muted-foreground`                        | `oklch(0.556 0 0)`    | `oklch(0.708 0 0)`   | Teks sekunder, spesifikasi pendukung, placeholder input, timestamp WIB, dan metadata.               |
+| `--accent`             | `bg-accent`, `text-accent-foreground`          | `oklch(0.97 0 0)`     | `oklch(0.269 0 0)`   | State hover pada item menu, baris tabel/daftar yang bisa diklik, dan tombol `ghost`/`outline`.      |
+| `--border`             | `border-border`                                | `oklch(0.922 0 0)`    | `oklch(0.269 0 0)`   | Garis batas kartu, pemisah seksi (`Separator`), sel kalender, dan garis tabel.                      |
+| `--input`              | `border-input`                                 | `oklch(0.922 0 0)`    | `oklch(0.269 0 0)`   | Border untuk `Input`, `SelectTrigger`, `Textarea`, dan `Checkbox`.                                  |
+| `--ring`               | `ring-ring`                                    | `oklch(0.708 0 0)`    | `oklch(0.439 0 0)`   | Outline fokus keyboard (`focus-visible:ring-ring/50`) pada seluruh kontrol interaktif.              |
 
 ### 2.2 Token Warna Semantik Status (_Semantic Status Tokens_)
 
 Seluruh status pesanan, pembayaran, inventaris, dan kalender ketersediaan wajib memakai empat kelompok token semantik berikut (dilarang memakai class mentah `emerald-*`, `amber-*`, `red-*`, `blue-*`):
 
-| Token Semantik                               | Class Tailwind                                             | Makna & Kapan Dipakai di MAUSEWABOOTH                                                                                                                                   |
-| :------------------------------------------- | :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Token Semantik                               | Class Tailwind                                             | Makna & Kapan Dipakai di MAUSEWABOOTH                                                                                                                                  |
+| :------------------------------------------- | :--------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--success` / `--success-foreground`         | `bg-success`, `text-success`, `border-success`             | **Tersedia / Valid / Selesai:** Tanggal kalender **Tersedia**, status pesanan **`completed`**, status pembayaran **`valid`**, unit inventaris **Aktif**.               |
 | `--warning` / `--warning-foreground`         | `bg-warning`, `text-warning`, `border-warning`             | **Menunggu / Sisa Sedikit:** Tanggal kalender **Sisa Sedikit**, status pesanan **`pending_confirmation`**, status pembayaran **`pending`**, peringatan batas 1×24 jam. |
 | `--destructive` / `--destructive-foreground` | `bg-destructive`, `text-destructive`, `border-destructive` | **Penuh / Ditolak / Bahaya:** Tanggal kalender **Penuh / Terkunci**, status pesanan **`rejected`**, status pembayaran **`rejected`**, tombol hapus/tolak, error form.  |
@@ -151,16 +151,16 @@ Seluruh status pesanan, pembayaran, inventaris, dan kalender ketersediaan wajib 
 
 ### 2.3 Token Sidebar, Pengaturan Appearance & Opsi Tema Pasca-MVP
 
-| Token CSS              | Class Tailwind                                        | Kapan Dipakai                                                                                  |
-| :--------------------- | :---------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
-| `--sidebar`            | `bg-sidebar`                                          | Latar belakang sidebar pada `tenant-layout` & `app-layout` serta latar kanvas `SidebarInset`.  |
-| `--sidebar-foreground` | `text-sidebar-foreground`                             | Teks menu navigasi di sidebar penyewa maupun Admin/Owner.                                      |
-| `--sidebar-primary`    | `bg-sidebar-primary`                                  | Latar ikon logo (`AppLogo`) di sidebar.                                                        |
-| `--sidebar-accent`     | `bg-sidebar-accent`, `text-sidebar-accent-foreground` | Item menu sidebar yang sedang aktif atau di-hover.                                             |
-| `--sidebar-border`     | `border-sidebar-border`                               | Garis pemisah header/footer di dalam sidebar.                                                  |
+| Token CSS              | Class Tailwind                                        | Kapan Dipakai                                                                                 |
+| :--------------------- | :---------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| `--sidebar`            | `bg-sidebar`                                          | Latar belakang sidebar pada `tenant-layout` & `app-layout` serta latar kanvas `SidebarInset`. |
+| `--sidebar-foreground` | `text-sidebar-foreground`                             | Teks menu navigasi di sidebar penyewa maupun Admin/Owner.                                     |
+| `--sidebar-primary`    | `bg-sidebar-primary`                                  | Latar ikon logo (`AppLogo`) di sidebar.                                                       |
+| `--sidebar-accent`     | `bg-sidebar-accent`, `text-sidebar-accent-foreground` | Item menu sidebar yang sedang aktif atau di-hover.                                            |
+| `--sidebar-border`     | `border-sidebar-border`                               | Garis pemisah header/footer di dalam sidebar.                                                 |
 
 - **Mode Tampilan (Light / Dark / System):** Dikelola lewat halaman pengaturan Appearance (`resources/js/pages/settings/appearance.tsx`) dan toggle mode gelap yang menambahkan/menghapus class `.dark` pada elemen `<html>`.
-- **Tema Warna Merek (Opsional — Pasca-MVP):** Setelah seluruh fitur MVP selesai, aktivasi palet merek (seperti *Bold Event*: Oranye `#F97316` / Navy `#1E1B4B` di `docs/DESIGN-landing-page.md`) cukup dilakukan dengan memperbarui nilai `--primary`, `--ring`, dan `--sidebar-*` di `resources/css/app.css` tanpa mengubah komponen React.
+- **Tema Warna Merek (Opsional — Pasca-MVP):** Setelah seluruh fitur MVP selesai, aktivasi palet merek (seperti _Bold Event_: Oranye `#F97316` / Navy `#1E1B4B` di `docs/DESIGN-landing-page.md`) cukup dilakukan dengan memperbarui nilai `--primary`, `--ring`, dan `--sidebar-*` di `resources/css/app.css` tanpa mengubah komponen React.
 
 ### 2.4 Tipografi & Skala Ukuran Teks
 
@@ -169,30 +169,30 @@ Seluruh status pesanan, pembayaran, inventaris, dan kalender ketersediaan wajib 
 - **Skala Ukuran Teks (Dilarang memakai `text-[10px]` atau `text-[11px]`):**
   Token `--text-2xs: 0.6875rem` (`11px`, line-height `1rem`) didefinisikan di `@theme` pada `resources/css/app.css` untuk label mikro (mis. keterangan sisa stok di sel kalender atau badge kompak di layar 360 px).
 
-| Peran Tipografi                      | Class Standar                                          | Penggunaan                                                                                |
-| :----------------------------------- | :----------------------------------------------------- | :---------------------------------------------------------------------------------------- |
-| **Hero / Display Publik**            | `text-3xl font-bold tracking-tight md:text-4xl`        | Judul utama halaman landing/katalog publik.                                               |
-| **Judul Seksi Publik**               | `text-2xl font-semibold tracking-tight md:text-3xl`    | Judul seksi katalog, kalender ketersediaan, cara sewa, FAQ.                               |
-| **Judul Halaman (`Heading`)**        | `text-xl font-semibold tracking-tight`                 | Judul utama halaman back-office Admin/Owner dan sub-halaman penyewa (`<Heading />`).      |
-| **Judul Kartu / Dialog**             | `text-base font-semibold` atau `text-lg font-semibold` | `CardTitle`, `DialogTitle`, dan judul sub-bagian form.                                    |
-| **Judul Item / Kartu Unit**          | `text-sm font-semibold leading-snug`                   | Nama booth/backdrop di kartu katalog dan baris tabel inventaris/pesanan.                  |
-| **Teks Isi (Body)**                  | `text-sm text-foreground`                              | Isi tabel, label form (`Label`), input, spesifikasi unit, dan deskripsi dialog.           |
-| **Teks Pendukung (Secondary)**       | `text-xs text-muted-foreground`                        | Sub-judul, metadata pesanan (tanggal setup/teardown WIB), keterangan bantuan input.       |
-| **Label Mikro / Sel Kalender**       | `text-2xs font-medium` (`11px`)                        | Keterangan sisa stok pada sel kalender, badge status kompak di layar 360 px.              |
-| **Nominal Uang (Rupiah)**            | `font-semibold tabular-nums`                           | Harga sewa per hari, subtotal, total pesanan, dan angka ringkasan laporan keuangan.       |
+| Peran Tipografi                | Class Standar                                          | Penggunaan                                                                           |
+| :----------------------------- | :----------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| **Hero / Display Publik**      | `text-3xl font-bold tracking-tight md:text-4xl`        | Judul utama halaman landing/katalog publik.                                          |
+| **Judul Seksi Publik**         | `text-2xl font-semibold tracking-tight md:text-3xl`    | Judul seksi katalog, kalender ketersediaan, cara sewa, FAQ.                          |
+| **Judul Halaman (`Heading`)**  | `text-xl font-semibold tracking-tight`                 | Judul utama halaman back-office Admin/Owner dan sub-halaman penyewa (`<Heading />`). |
+| **Judul Kartu / Dialog**       | `text-base font-semibold` atau `text-lg font-semibold` | `CardTitle`, `DialogTitle`, dan judul sub-bagian form.                               |
+| **Judul Item / Kartu Unit**    | `text-sm font-semibold leading-snug`                   | Nama booth/backdrop di kartu katalog dan baris tabel inventaris/pesanan.             |
+| **Teks Isi (Body)**            | `text-sm text-foreground`                              | Isi tabel, label form (`Label`), input, spesifikasi unit, dan deskripsi dialog.      |
+| **Teks Pendukung (Secondary)** | `text-xs text-muted-foreground`                        | Sub-judul, metadata pesanan (tanggal setup/teardown WIB), keterangan bantuan input.  |
+| **Label Mikro / Sel Kalender** | `text-2xs font-medium` (`11px`)                        | Keterangan sisa stok pada sel kalender, badge status kompak di layar 360 px.         |
+| **Nominal Uang (Rupiah)**      | `font-semibold tabular-nums`                           | Harga sewa per hari, subtotal, total pesanan, dan angka ringkasan laporan keuangan.  |
 
 ### 2.5 Corner Radius (`--radius`)
 
 Nilai dasar `--radius` adalah `0.625rem` (`10px`). Jangan pernah menulis arbitrary radius (`rounded-[10px]`, `rounded-[12px]`, `rounded-[16px]`); gunakan skala token berikut:
 
-| Class Tailwind | Ukuran Aktual                        | Penggunaan Standar                                                                     |
-| :------------- | :----------------------------------- | :------------------------------------------------------------------------------------- |
-| `rounded-2xl`  | `16px` (`calc(var(--radius) + 6px)`) | Kartu produk unggulan publik, kontainer hero/kalender utama.                           |
-| `rounded-xl`   | `14px` (`calc(var(--radius) + 4px)`) | Komponen `Card` standar, kartu katalog, kartu ringkasan dashboard Admin.               |
-| `rounded-lg`   | `10px` (`var(--radius)`)             | `DialogContent`, ikon/logo (`size-8 rounded-lg`), kotak pencarian, banner alert.       |
-| `rounded-md`   | `8px` (`calc(var(--radius) - 2px)`)  | `Button`, `Input`, `SelectTrigger`, `Textarea`, `Badge`, `DropdownMenuContent`.        |
-| `rounded-sm`   | `6px` (`calc(var(--radius) - 4px)`)  | `Checkbox`, sel tanggal kalender, chip filter kecil.                                   |
-| `rounded-full` | `9999px`                             | Pill filter kategori (`Booth` / `Backdrop`), `Avatar`, indikator titik legend status.  |
+| Class Tailwind | Ukuran Aktual                        | Penggunaan Standar                                                                    |
+| :------------- | :----------------------------------- | :------------------------------------------------------------------------------------ |
+| `rounded-2xl`  | `16px` (`calc(var(--radius) + 6px)`) | Kartu produk unggulan publik, kontainer hero/kalender utama.                          |
+| `rounded-xl`   | `14px` (`calc(var(--radius) + 4px)`) | Komponen `Card` standar, kartu katalog, kartu ringkasan dashboard Admin.              |
+| `rounded-lg`   | `10px` (`var(--radius)`)             | `DialogContent`, ikon/logo (`size-8 rounded-lg`), kotak pencarian, banner alert.      |
+| `rounded-md`   | `8px` (`calc(var(--radius) - 2px)`)  | `Button`, `Input`, `SelectTrigger`, `Textarea`, `Badge`, `DropdownMenuContent`.       |
+| `rounded-sm`   | `6px` (`calc(var(--radius) - 4px)`)  | `Checkbox`, sel tanggal kalender, chip filter kecil.                                  |
+| `rounded-full` | `9999px`                             | Pill filter kategori (`Booth` / `Backdrop`), `Avatar`, indikator titik legend status. |
 
 ### 2.6 Spacing, Kontainer & Target Sentuh
 
@@ -230,7 +230,7 @@ flowchart TD
 
 ### 3.1 `tenant-layout` (`resources/js/layouts/tenant-layout.tsx`)
 
-Layout khusus pengunjung publik dan penyewa (`role: tenant`), memakai pola sidebar `variant="inset"` yang konsisten dengan `app-layout` namun dengan menu terpisah dari back-office Admin, *mobile-first* (360 px tanpa scroll horizontal), dan tanpa footer:
+Layout khusus pengunjung publik dan penyewa (`role: tenant`), memakai pola sidebar `variant="inset"` yang konsisten dengan `app-layout` namun dengan menu terpisah dari back-office Admin, _mobile-first_ (360 px tanpa scroll horizontal), dan tanpa footer:
 
 - **Sidebar Penyewa (`Sidebar` `collapsible="icon"` `variant="inset"`):**
     - **Header Sidebar:** Logo (`AppLogo`) yang mengarah ke Katalog via Wayfinder.
@@ -262,14 +262,14 @@ Seluruh fitur wajib merakit UI dari komponen dasar di `resources/js/components/u
 
 ### 4.1 Tombol (`Button` — `components/ui/button.tsx`)
 
-| Varian (`variant`)  | Kapan Dipakai                                                             | Contoh di MAUSEWABOOTH                                                               |
-| :------------------ | :------------------------------------------------------------------------ | :----------------------------------------------------------------------------------- |
-| `default` (Primary) | **Maksimal 1 per tampilan/dialog** untuk aksi utama positif.              | `"Cek Ketersediaan"`, `"Pesan Sekarang"`, `"Setujui Pesanan"`, `"Simpan"`.           |
-| `secondary`         | Aksi sekunder yang setara atau tombol tutup/batal di dalam dialog.        | `"Batal"` di `DialogFooter`, `"Simpan Draf"`.                                        |
-| `outline`           | Aksi alternatif, filter, ekspor dokumen, atau tautan sekunder.            | `"Unduh Invoice (PDF)"`, `"Cetak Surat Jalan"`, `"Export Excel"`, `"Chat WhatsApp"`. |
-| `ghost`             | Aksi berintensitas rendah di dalam baris tabel/kartu atau bar navigasi.   | Tombol kembali, tombol ikon lihat detail/edit, navigasi bulan kalender (`<` / `>`).  |
-| `destructive`       | Aksi berbahaya atau penolakan permanen.                                   | `"Tolak Pesanan"`, `"Batalkan Pesanan"`, `"Nonaktifkan Unit"`, `"Hapus"`.            |
-| `link`              | Tautan aksi tekstual sekunder.                                            | `"Lihat rincian biaya"`, `"Lihat bukti transfer"`.                                   |
+| Varian (`variant`)  | Kapan Dipakai                                                           | Contoh di MAUSEWABOOTH                                                               |
+| :------------------ | :---------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| `default` (Primary) | **Maksimal 1 per tampilan/dialog** untuk aksi utama positif.            | `"Cek Ketersediaan"`, `"Pesan Sekarang"`, `"Setujui Pesanan"`, `"Simpan"`.           |
+| `secondary`         | Aksi sekunder yang setara atau tombol tutup/batal di dalam dialog.      | `"Batal"` di `DialogFooter`, `"Simpan Draf"`.                                        |
+| `outline`           | Aksi alternatif, filter, ekspor dokumen, atau tautan sekunder.          | `"Unduh Invoice (PDF)"`, `"Cetak Surat Jalan"`, `"Export Excel"`, `"Chat WhatsApp"`. |
+| `ghost`             | Aksi berintensitas rendah di dalam baris tabel/kartu atau bar navigasi. | Tombol kembali, tombol ikon lihat detail/edit, navigasi bulan kalender (`<` / `>`).  |
+| `destructive`       | Aksi berbahaya atau penolakan permanen.                                 | `"Tolak Pesanan"`, `"Batalkan Pesanan"`, `"Nonaktifkan Unit"`, `"Hapus"`.            |
+| `link`              | Tautan aksi tekstual sekunder.                                          | `"Lihat rincian biaya"`, `"Lihat bukti transfer"`.                                   |
 
 **Ukuran (`size`):**
 
@@ -296,7 +296,7 @@ Seluruh fitur wajib merakit UI dari komponen dasar di `resources/js/components/u
 ### 4.4 Kartu (`Card` — `components/ui/card.tsx`)
 
 - Komponen `Card` menggunakan `bg-card text-card-foreground rounded-xl border border-border shadow-xs`.
-- **Aturan Padding:** Dilarang menambahkan padding manual (`p-*`, `px-*`, `py-*`) pada `<Card>`, `<CardHeader>`, `<CardContent>`, atau `<CardFooter>` karena komponen sudah memiliki padding bawaan (mencegah *double padding*).
+- **Aturan Padding:** Dilarang menambahkan padding manual (`p-*`, `px-*`, `py-*`) pada `<Card>`, `<CardHeader>`, `<CardContent>`, atau `<CardFooter>` karena komponen sudah memiliki padding bawaan (mencegah _double padding_).
 - **Kartu Produk Katalog:** Foto unit wajib memakai rasio konsisten `aspect-4/3` (`object-cover`) dengan `loading="lazy"` dan `alt` deskriptif.
 
 ### 4.5 Dialog & Sheet (`components/ui/dialog.tsx`, `components/ui/sheet.tsx`)
@@ -310,19 +310,19 @@ Seluruh fitur wajib merakit UI dari komponen dasar di `resources/js/components/u
 
 Komponen `Badge` menyediakan 7 varian resmi: `default`, `secondary`, `outline`, `destructive`, **`success`**, **`warning`**, dan **`info`**. Pemetaan wajib mengikuti PHP backed enum di `app/Enums/`:
 
-| Varian `Badge` | Style Token                                                     | Penggunaan Standar di MAUSEWABOOTH                                                                                                          |
-| :------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| `warning`      | `border-warning/30 bg-warning/15 text-warning`                  | Order **`Menunggu Konfirmasi`** (`pending_confirmation`), Payment **`Menunggu Validasi`** (`pending`), Kalender **`Sisa Sedikit`**.         |
-| `info`         | `border-info/30 bg-info/15 text-info`                           | Order **`Disetujui`** (`approved` — stok terkunci, siap setup), indikator dokumen **`Invoice / Surat Jalan Terbit`**.                       |
-| `success`      | `border-success/30 bg-success/15 text-success`                  | Order **`Selesai`** (`completed`), Payment **`Valid`** (`valid`), Kalender **`Tersedia`**, status unit **`Aktif`**.                         |
-| `destructive`  | `border-transparent bg-destructive text-destructive-foreground` | Order **`Ditolak`** (`rejected`), Payment **`Ditolak`** (`rejected`), Kalender **`Penuh / Terkunci`**.                                      |
-| `secondary`    | `border-transparent bg-secondary text-secondary-foreground`     | Order **`Dibatalkan`** (`cancelled`), Order **`Kedaluwarsa`** (`expired`), status unit **`Nonaktif`**.                                      |
-| `outline`      | `border-border text-foreground`                                 | Label kategori (`Booth`, `Backdrop`), ukuran dimensi unit, kode dokumen (`MSB-...`, `INV-...`, `SJ-...`).                                   |
-| `default`      | `border-transparent bg-primary text-primary-foreground`         | Penanda sorotan utama (mis. tanggal terpilih pada kalender, jumlah item aktif di filter).                                                   |
+| Varian `Badge` | Style Token                                                     | Penggunaan Standar di MAUSEWABOOTH                                                                                                  |
+| :------------- | :-------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| `warning`      | `border-warning/30 bg-warning/15 text-warning`                  | Order **`Menunggu Konfirmasi`** (`pending_confirmation`), Payment **`Menunggu Validasi`** (`pending`), Kalender **`Sisa Sedikit`**. |
+| `info`         | `border-info/30 bg-info/15 text-info`                           | Order **`Disetujui`** (`approved` — stok terkunci, siap setup), indikator dokumen **`Invoice / Surat Jalan Terbit`**.               |
+| `success`      | `border-success/30 bg-success/15 text-success`                  | Order **`Selesai`** (`completed`), Payment **`Valid`** (`valid`), Kalender **`Tersedia`**, status unit **`Aktif`**.                 |
+| `destructive`  | `border-transparent bg-destructive text-destructive-foreground` | Order **`Ditolak`** (`rejected`), Payment **`Ditolak`** (`rejected`), Kalender **`Penuh / Terkunci`**.                              |
+| `secondary`    | `border-transparent bg-secondary text-secondary-foreground`     | Order **`Dibatalkan`** (`cancelled`), Order **`Kedaluwarsa`** (`expired`), status unit **`Nonaktif`**.                              |
+| `outline`      | `border-border text-foreground`                                 | Label kategori (`Booth`, `Backdrop`), ukuran dimensi unit, kode dokumen (`MSB-...`, `INV-...`, `SJ-...`).                           |
+| `default`      | `border-transparent bg-primary text-primary-foreground`         | Penanda sorotan utama (mis. tanggal terpilih pada kalender, jumlah item aktif di filter).                                           |
 
 ### 4.7 Skeleton Loading (`Skeleton` — `components/ui/skeleton.tsx`)
 
-Wajib digunakan saat memuat ketersediaan kalender *real-time* (NFQ01, target respons ≤ 2–3 detik) dan daftar katalog/laporan agar tidak terjadi *layout shift* (CLS).
+Wajib digunakan saat memuat ketersediaan kalender _real-time_ (NFQ01, target respons ≤ 2–3 detik) dan daftar katalog/laporan agar tidak terjadi _layout shift_ (CLS).
 
 ---
 
@@ -340,6 +340,7 @@ Wajib digunakan saat memuat ketersediaan kalender *real-time* (NFQ01, target res
 ### 5.2 Alur Pemesanan Maksimal 5 Langkah (F02, NFQ04)
 
 Gunakan komponen stepper (horizontal di desktop `>= 768px`, vertikal/ringkas di mobile `< 768px`) yang memandu penyewa melewati maksimal 5 langkah:
+
 1. Pilih Unit Booth/Backdrop
 2. Pilih Tanggal & Cek Ketersediaan
 3. Isi Data Acara & Lokasi
@@ -377,15 +378,15 @@ Saat katalog, daftar pesanan, atau laporan belum memiliki data, gunakan pola `Ca
 
 ## 6. Do's and Don'ts (Panduan Wajib untuk Developer & AI Agent)
 
-| ✅ Lakukan (Do)                                                                                                                                      | ❌ Jangan Lakukan (Don't)                                                                                                              |
-| :--------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| Gunakan token warna semantik (`bg-background`, `bg-card`, `text-success`, `bg-warning/10`, `text-destructive`) yang adaptif Light & Dark Mode.       | Jangan memakai warna hex (`#F97316`, `#16A34A`) atau palet mentah Tailwind (`text-emerald-600`, `bg-orange-500`, `border-red-200`).    |
-| Gunakan `<Badge variant="warning">` / `info` / `success` / `destructive` sesuai pemetaan enum `OrderStatus` & `PaymentStatus`.                       | Jangan merakit class warna badge status secara manual dan berbeda-beda di tiap halaman.                                                |
-| Gunakan skala radius token (`rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`).                                                  | Jangan menulis arbitrary radius seperti `rounded-[10px]`, `rounded-[12px]`, atau `rounded-[16px]`.                                     |
-| Gunakan `text-xs` (`12px`) atau token `text-2xs` (`11px`) yang didefinisikan di `@theme`.                                                            | Jangan menyebar `text-[10px]`, `text-[11px]`, atau `text-[9px]` di komponen.                                                           |
-| Gunakan `<TenantLayout>` untuk halaman publik/penyewa, `<AppLayout>` untuk Admin/Owner, dan `<AuthLayout>` untuk autentikasi.                        | Jangan mencampur menu/akses Admin ke sidebar penyewa atau membuat header/sidebar copy-paste per halaman.                               |
-| Gunakan `<Checkbox />`, `<Select />`, `<ToggleGroup />`, dan `<Skeleton />` dari `@/components/ui/`.                                                 | Jangan memakai `<input type="checkbox">` atau `<select>` HTML mentah, atau membiarkan kalender tanpa *skeleton loading*.               |
-| Tambahkan `items-start` pada `<div className="grid items-start gap-4 sm:grid-cols-2">` di form.                                                      | Jangan biarkan grid multi-kolom memakai `items-stretch` default yang merusak tata letak saat error validasi muncul.                    |
-| Gunakan helper format rupiah di `@/lib/` dan class `tabular-nums` untuk setiap tampilan nominal uang (integer bulat).                                | Jangan memformat uang dengan `toLocaleString()` manual atau memakai angka float/desimal.                                               |
-| Gunakan `<Card>`, `<CardHeader>`, dan `<CardContent>` dengan padding bawaan komponen.                                                                | Jangan menambahkan padding manual (`p-*`, `px-*`, `py-*`) pada `<Card>` atau `<CardContent>` yang menyebabkan *double padding*.        |
-| Gunakan font `font-mono` untuk nomor dokumen (`MSB-...`, `INV-...`, `SJ-...`) dan pastikan semua teks UI memakai bahasa Indonesia (`lang/id/`).      | Jangan meng-hardcode teks UI bahasa Inggris atau mengetik path URL manual tanpa Wayfinder.                                             |
+| ✅ Lakukan (Do)                                                                                                                                 | ❌ Jangan Lakukan (Don't)                                                                                                           |
+| :---------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| Gunakan token warna semantik (`bg-background`, `bg-card`, `text-success`, `bg-warning/10`, `text-destructive`) yang adaptif Light & Dark Mode.  | Jangan memakai warna hex (`#F97316`, `#16A34A`) atau palet mentah Tailwind (`text-emerald-600`, `bg-orange-500`, `border-red-200`). |
+| Gunakan `<Badge variant="warning">` / `info` / `success` / `destructive` sesuai pemetaan enum `OrderStatus` & `PaymentStatus`.                  | Jangan merakit class warna badge status secara manual dan berbeda-beda di tiap halaman.                                             |
+| Gunakan skala radius token (`rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`).                                             | Jangan menulis arbitrary radius seperti `rounded-[10px]`, `rounded-[12px]`, atau `rounded-[16px]`.                                  |
+| Gunakan `text-xs` (`12px`) atau token `text-2xs` (`11px`) yang didefinisikan di `@theme`.                                                       | Jangan menyebar `text-[10px]`, `text-[11px]`, atau `text-[9px]` di komponen.                                                        |
+| Gunakan `<TenantLayout>` untuk halaman publik/penyewa, `<AppLayout>` untuk Admin/Owner, dan `<AuthLayout>` untuk autentikasi.                   | Jangan mencampur menu/akses Admin ke sidebar penyewa atau membuat header/sidebar copy-paste per halaman.                            |
+| Gunakan `<Checkbox />`, `<Select />`, `<ToggleGroup />`, dan `<Skeleton />` dari `@/components/ui/`.                                            | Jangan memakai `<input type="checkbox">` atau `<select>` HTML mentah, atau membiarkan kalender tanpa _skeleton loading_.            |
+| Tambahkan `items-start` pada `<div className="grid items-start gap-4 sm:grid-cols-2">` di form.                                                 | Jangan biarkan grid multi-kolom memakai `items-stretch` default yang merusak tata letak saat error validasi muncul.                 |
+| Gunakan helper format rupiah di `@/lib/` dan class `tabular-nums` untuk setiap tampilan nominal uang (integer bulat).                           | Jangan memformat uang dengan `toLocaleString()` manual atau memakai angka float/desimal.                                            |
+| Gunakan `<Card>`, `<CardHeader>`, dan `<CardContent>` dengan padding bawaan komponen.                                                           | Jangan menambahkan padding manual (`p-*`, `px-*`, `py-*`) pada `<Card>` atau `<CardContent>` yang menyebabkan _double padding_.     |
+| Gunakan font `font-mono` untuk nomor dokumen (`MSB-...`, `INV-...`, `SJ-...`) dan pastikan semua teks UI memakai bahasa Indonesia (`lang/id/`). | Jangan meng-hardcode teks UI bahasa Inggris atau mengetik path URL manual tanpa Wayfinder.                                          |
