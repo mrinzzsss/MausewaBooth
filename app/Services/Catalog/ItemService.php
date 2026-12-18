@@ -47,6 +47,30 @@ class ItemService
     }
 
     /**
+     * List active catalog items for the public catalog with optional category and search filters (FR-05).
+     *
+     * @param  array{search?: string|null, category_id?: int|null}  $filters
+     * @return Collection<int, Item>
+     */
+    public function listPublic(array $filters = []): Collection
+    {
+        $search = isset($filters['search']) ? trim($filters['search']) : '';
+        $categoryId = $filters['category_id'] ?? null;
+
+        return Item::query()
+            ->active()
+            ->with('category')
+            ->when($search !== '', function ($query) use ($search): void {
+                $query->where('name', 'like', '%'.$search.'%');
+            })
+            ->when($categoryId !== null, function ($query) use ($categoryId): void {
+                $query->where('category_id', $categoryId);
+            })
+            ->orderBy('name')
+            ->get();
+    }
+
+    /**
      * Create a new catalog item and store its optional public photo.
      *
      * @param  array{
