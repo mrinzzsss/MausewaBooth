@@ -1,6 +1,6 @@
 # MAUSEWABOOTH
 
-Versi 1.2 · 11 Desember 2026 · Perubahan terakhir: sinkronisasi status Open Issues bagian 9 (`OI-01`, `OI-02`, `OI-03`, `OI-09`, `OI-10`) serta NFR-03/NFR-04 dengan keputusan 11 Desember 2026 di [catatan.md](catatan.md) dan status Accepted [ADR-001](adr/ADR-001-arsitektur.md) & [ADR-002](adr/ADR-002-file-bersama-per-modul.md). Isi bersumber dari [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md), [db-schema.md](db-schema.md), [catatan.md](catatan.md), [ADR-001](adr/ADR-001-arsitektur.md), [ADR-002](adr/ADR-002-file-bersama-per-modul.md), dan [DESIGN-landing-page.md](DESIGN-landing-page.md). Pemecahan task ada di [TASKS.md](TASKS.md). Riwayat versi ada di [bagian 12](#12-riwayat-versi).
+Versi 1.3 · 12 Desember 2026 · Perubahan terakhir: sinkronisasi rujukan sistem desain ke [DESIGN.md](../DESIGN.md) (root repo) sebagai acuan visual MVP (monokrom netral Light & Dark Mode) dengan [DESIGN-landing-page.md](DESIGN-landing-page.md) sebagai acuan struktur halaman penyewa dan opsi palet merek pasca-MVP. Isi bersumber dari [PPL - Agen Mossad.md](PPL%20-%20Agen%20Mossad.md), [db-schema.md](db-schema.md), [catatan.md](catatan.md), [ADR-001](adr/ADR-001-arsitektur.md), [ADR-002](adr/ADR-002-file-bersama-per-modul.md), [DESIGN.md](../DESIGN.md), dan [DESIGN-landing-page.md](DESIGN-landing-page.md). Pemecahan task ada di [TASKS.md](TASKS.md). Riwayat versi ada di [bagian 12](#12-riwayat-versi).
 
 > **Ringkasan Eksekutif**
 > MAUSEWABOOTH adalah sistem informasi penyewaan *booth* dan *backdrop* berbasis web dengan konsep *self-service* (B2C) untuk usaha MAU SEWA BOOTH. Penyewa melihat katalog, mengecek ketersediaan unit lewat kalender, memesan, membayar lunas lewat transfer bank manual, dan mengunggah bukti transfer tanpa chat WhatsApp. Admin/Owner memvalidasi pesanan dan pembayaran. Saat pesanan disetujui, sistem mengunci stok per tanggal lalu menerbitkan invoice dan surat jalan (PDF) secara otomatis. Tim logistik tidak punya akun dan hanya menerima surat jalan.
@@ -245,7 +245,7 @@ Password disimpan sebagai hash (bcrypt atau argon2). Dashboard dilindungi autent
 Penguncian stok bersifat atomik: di dalam `DB::transaction()`, baris barang dikunci dengan `lockForUpdate()` (diurutkan menurut `id`), lalu sisa stok dihitung ulang sebelum baris kunci disisipkan. Logika berada di satu service dan wajib punya *concurrency test* sebelum rilis.
 
 ### NFR-08 — Kemudahan penggunaan (NFQ04)
-Proses dari memilih booth sampai mengunggah bukti bayar selesai dalam maksimal 5 langkah. Cek stok memakai *skeleton loading*. Kebutuhan visual mengikuti [DESIGN-landing-page.md](DESIGN-landing-page.md).
+Proses dari memilih booth sampai mengunggah bukti bayar selesai dalam maksimal 5 langkah. Cek stok memakai *skeleton loading*. Kebutuhan sistem desain dan token visual mengikuti [DESIGN.md](../DESIGN.md) (monokrom netral Light & Dark Mode untuk MVP), sedangkan struktur halaman penyewa dan opsi palet merek pasca-MVP mengacu ke [DESIGN-landing-page.md](DESIGN-landing-page.md).
 
 ### NFR-09 — Akurasi nilai uang dan waktu
 Nilai uang disimpan sebagai bilangan bulat rupiah (BIGINT), bukan float. Seluruh tanggal sewa dan batas 24 jam memakai zona waktu Asia/Jakarta (WIB).
@@ -355,6 +355,7 @@ Pemecahan tahap ini menjadi task, workstream (W0, W1, W2), dan dependensi ada di
 
 ## 12. Riwayat Versi
 
+- Versi 1.3 · 12 Desember 2026: sinkronisasi rujukan sistem desain di header dan `NFR-08` ke [DESIGN.md](../DESIGN.md) (root repo) sebagai acuan visual MVP (monokrom netral Light & Dark Mode), sementara [DESIGN-landing-page.md](DESIGN-landing-page.md) tetap menjadi acuan struktur halaman penyewa dan opsi palet merek pasca-MVP.
 - Versi 1.2 · 11 Desember 2026: sinkronisasi Open Issues bagian 9 (`OI-01` merujuk [ADR-001](adr/ADR-001-arsitektur.md) & [ADR-002](adr/ADR-002-file-bersama-per-modul.md) berstatus Accepted; `OI-02` & `OI-03` ditangguhkan/opsional untuk pemakaian localhost jaringan/LAN beserta catatan pada NFR-03 & NFR-04; `OI-09` berstatus On Hold sebelum `SETUP-03`/`FR-02`; `OI-10` mencatat alternatif `phpoffice/phpspreadsheet` untuk Laravel 13) mengikuti keputusan 11 Desember 2026 di [catatan.md](catatan.md), serta penyelarasan rujukan `DB-OI-03`/`DB-OI-04` agar tidak bentrok dengan `OI-01`–`OI-12` PRD.
 - Versi 1.1 · 8 Desember 2026: OI-12 diputuskan (jadwal pengembangan mengikuti PRD, 1–30 Desember 2026); rujukan ke [TASKS.md](TASKS.md) di header dan bagian 11; header tidak lagi merujuk dokumen acuan proyek lain; bagian Riwayat Versi ditambahkan.
 - Versi 1.0 · 3 Desember 2026: draf awal, disusun dari proposal PPL (F01–F06, NFT01–NFT04, NFQ01–NFQ04), [db-schema.md](db-schema.md), [catatan.md](catatan.md), dan [ADR-001](adr/ADR-001-arsitektur.md).
