@@ -12,7 +12,8 @@ Route::get('/', function () {
         return redirect()->route($user->role->homeRoute());
     }
 
-    return redirect()->route('catalog.index');
+    // Temporary until FR-05 (public catalog) is ready: guests on `/` go to `/login` (`/katalog` stays public).
+    return redirect()->route('login');
 })->name('home');
 
 // One route file per module (ADR-002). Add module routes in their own file, not here.

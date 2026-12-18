@@ -1,52 +1,46 @@
-import { Head, Link, usePage } from '@inertiajs/react';
-import { login, register } from '@/routes';
-import type { Auth } from '@/types';
+import { Head } from '@inertiajs/react';
+import { Package } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import TenantLayout from '@/layouts/tenant-layout';
+import { index as catalogIndex } from '@/routes/catalog';
+import type { BreadcrumbItem } from '@/types';
 
-type PageProps = {
-    auth: {
-        user: Auth['user'] | null;
-    };
-};
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Katalog',
+        href: catalogIndex(),
+    },
+];
 
 export default function CatalogIndex() {
-    const { auth } = usePage<PageProps>().props;
-
     return (
-        <div className="min-h-screen bg-background p-6 text-foreground">
+        <TenantLayout breadcrumbs={breadcrumbs}>
             <Head title="Katalog" />
 
-            <div className="mx-auto max-w-5xl space-y-6">
-                <header className="flex items-center justify-between border-b pb-4">
-                    <h1 className="text-xl font-semibold">MAUSEWABOOTH</h1>
-                    <nav className="flex items-center gap-4 text-sm">
-                        {auth.user ? (
-                            <span>{auth.user.name}</span>
-                        ) : (
-                            <>
-                                <Link
-                                    href={login()}
-                                    className="underline underline-offset-4"
-                                >
-                                    Masuk
-                                </Link>
-                                <Link
-                                    href={register()}
-                                    className="underline underline-offset-4"
-                                >
-                                    Daftar
-                                </Link>
-                            </>
-                        )}
-                    </nav>
-                </header>
-
-                <main>
+            <section className="space-y-6">
+                <div className="space-y-1">
+                    <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                        Katalog Booth &amp; Backdrop
+                    </h1>
                     <p className="text-sm text-muted-foreground">
-                        Katalog publik booth dan backdrop akan ditampilkan di
-                        sini (FR-05).
+                        Pilih unit booth atau backdrop dan cek ketersediaan
+                        tanggal acara Anda.
                     </p>
-                </main>
-            </div>
-        </div>
+                </div>
+
+                <Card className="flex flex-col items-center justify-center text-center text-muted-foreground">
+                    <CardContent className="flex flex-col items-center">
+                        <Package className="mb-2 size-10 stroke-1 text-muted-foreground/60" />
+                        <p className="font-medium text-foreground">
+                            Katalog publik sedang disiapkan
+                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            Daftar unit booth dan backdrop aktif akan
+                            ditampilkan di halaman ini (FR-05).
+                        </p>
+                    </CardContent>
+                </Card>
+            </section>
+        </TenantLayout>
     );
 }

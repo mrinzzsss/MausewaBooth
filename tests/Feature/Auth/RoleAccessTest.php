@@ -44,13 +44,13 @@ class RoleAccessTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $admin = User::where('email', 'admin@mausewabooth.test')->first();
+        $admin = User::where('email', 'admin@gmail.com')->first();
         $this->assertNotNull($admin);
         $this->assertSame(Role::Admin, $admin->role);
         $this->assertSame(2, User::where('role', Role::Tenant)->count());
 
         $response = $this->post(route('login.store'), [
-            'email' => 'admin@mausewabooth.test',
+            'email' => 'admin@gmail.com',
             'password' => 'password',
         ]);
 
