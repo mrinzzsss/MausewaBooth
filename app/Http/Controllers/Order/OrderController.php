@@ -52,6 +52,6 @@ class OrderController extends Controller
             'message' => __('order.messages.order_created'),
         ]);
 
-        return to_route('orders.create')->with('created_order_code', $order->code);
+        return to_route('orders.payment.create', $order);
     }
 }
