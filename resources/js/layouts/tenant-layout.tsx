@@ -58,10 +58,7 @@ function TenantGuestFooter() {
         <SidebarMenu>
             <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip={{ children: 'Masuk' }}>
-                    <Link
-                        href={login()}
-                        onClick={() => setOpenMobile(false)}
-                    >
+                    <Link href={login()} onClick={() => setOpenMobile(false)}>
                         <LogIn />
                         <span>Masuk</span>
                     </Link>
